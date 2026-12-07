@@ -1,19 +1,19 @@
 {
-  "name": "لعبة مراجعات الرياضيات — أ/ حميد العجة",
-  "short_name": "مراجعات الرياضيات",
-  "description": "لعبة أسئلة موضوعية لمراجعة الرياضيات للصفوف السادس إلى التاسع.",
+  "name": "لعبة مراجعة الرياضيات — أ/ حميد العجة",
+  "short_name": "مراجعة الرياضيات",
+  "description": "لعبة الأسئلة الموضوعية لمراجعة الرياضيات للصفوف السادس إلى التاسع — قناة Hameed Math.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#fff9ed",
-  "theme_color": "#193657",
+  "background_color": "#f6f2e7",
+  "theme_color": "#13254a",
   "icons": [
-    { "src": "./icons/icon-180.png?v=2", "sizes": "180x180", "type": "image/png", "purpose": "any" },
-    { "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" },
+    { "src": "./icons/icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
     { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

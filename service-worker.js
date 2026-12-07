@@ -1,24 +1,16 @@
-const CACHE_NAME = "mathgame-pwa-v9";
-const APP_FILES = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon.svg", "./icons/icon-180.png", "./icons/icon-192.png", "./icons/icon-512.png"];
-self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)).then(() => self.skipWaiting()));
+const CACHE_NAME = "mathgame-v10-2026-12-07";
+const APP_FILES = ["./", "./index.html", "./manifest.webmanifest", "./fonts/arabic-500.woff2", "./fonts/arabic-700.woff2", "./fonts/arabic-800.woff2", "./fonts/latin-500.woff2", "./fonts/latin-700.woff2", "./fonts/latin-800.woff2", "./icons/icon-180.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png", "./img/6/q2.webp", "./img/6/q23.webp", "./img/6/q24.webp", "./img/6/q25a.webp", "./img/6/q25b.webp", "./img/6/q25c.webp", "./img/6/q25d.webp", "./img/6/q26a.webp", "./img/6/q26b.webp", "./img/6/q26c.webp", "./img/6/q26d.webp", "./img/6/q27.webp", "./img/6/q28.webp", "./img/6/q29.webp", "./img/6/q30.webp", "./img/6/q31.webp", "./img/6/q4.webp", "./img/6/q5.webp", "./img/6/q6.webp", "./img/7/q12.webp", "./img/7/q13.webp", "./img/7/q14.webp", "./img/7/q16.webp", "./img/7/q17.webp", "./img/7/q18.webp", "./img/7/q20.webp", "./img/7/q21.webp", "./img/7/q22.webp", "./img/7/q23.webp", "./img/7/q35.webp", "./img/7/q37.webp", "./img/7/q39.webp", "./img/7/q40.webp", "./img/7/q41a.webp", "./img/7/q41b.webp", "./img/7/q41c.webp", "./img/7/q41d.webp", "./img/7/q42.webp", "./img/7/q44.webp", "./img/7/q46.webp", "./img/7/q9.webp", "./img/8/q14.webp", "./img/8/q21.webp", "./img/8/q21a.webp", "./img/8/q21b.webp", "./img/8/q21c.webp", "./img/8/q21d.webp", "./img/8/q23.webp", "./img/8/q24.webp", "./img/8/q25a.webp", "./img/8/q25b.webp", "./img/8/q25c.webp", "./img/8/q25d.webp", "./img/8/q26.webp", "./img/8/q27.webp", "./img/8/q31.webp", "./img/8/q35.webp", "./img/8/q7.webp", "./img/8/q8.webp", "./img/9/q22.webp", "./img/9/q23.webp", "./img/9/q43.webp", "./img/9/q44.webp", "./img/9/q46.webp", "./img/9/q48.webp", "./img/badge.webp"];
+self.addEventListener("install", e => {
+  e.waitUntil(caches.open(CACHE_NAME).then(c => Promise.all(APP_FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting()));
 });
-self.addEventListener("activate", event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+self.addEventListener("activate", e => {
+  e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE_NAME).map(x => caches.delete(x)))).then(() => self.clients.claim()));
 });
-self.addEventListener("fetch", event => {
-  const request = event.request;
-  if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
-  if (request.mode === "navigate") {
-    event.respondWith(fetch(request).then(response => {
-      const copy = response.clone();
-      caches.open(CACHE_NAME).then(cache => cache.put("./index.html", copy));
-      return response;
-    }).catch(() => caches.match("./index.html")));
-    return;
-  }
-  event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => {
-    if (response.ok) caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone()));
-    return response;
-  })));
+self.addEventListener("fetch", e => {
+  const r = e.request;
+  if (r.method !== "GET" || new URL(r.url).origin !== self.location.origin) return;
+  e.respondWith(fetch(r).then(res => {
+    if (res.ok) { const c = res.clone(); caches.open(CACHE_NAME).then(x => x.put(r, c)); }
+    return res;
+  }).catch(() => caches.match(r).then(m => m || (r.mode === "navigate" ? caches.match("./index.html") : undefined))));
 });

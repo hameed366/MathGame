@@ -1,466 +1,251 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#193657">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="مراجعات الرياضيات">
-<link rel="manifest" href="./manifest.webmanifest?v=2">
-<link rel="icon" type="image/svg+xml" href="./icons/icon.svg?v=2">
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=2">
-<link rel="apple-touch-icon" sizes="180x180" type="image/png" href="./icons/icon-180.png?v=2">
-<title>لعبة مراجعات الرياضيات — الصفوف ٦ إلى ٩</title>
+<title>لعبة مراجعة الرياضيات — أ/ حميد العجة</title>
+<meta name="claude:search" content="لعبة مراجعة رياضيات عربية للصفوف السادس إلى التاسع. يختار الطالب الصف والوحدة ويجيب عن بنود صح وخطأ واختيار من متعدد مع تصحيح فوري وشرح لكل إجابة. واجهة بنفسجية بأزرار بارزة وبومة متخرجة ونجوم ونقاط وسلاسل إجابات.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#13254a">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مراجعة الرياضيات">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <style>
-:root{--navy:#193657;--blue:#28547c;--gold:#c38a25;--gold2:#e0b85d;--cream:#fff9ed;--ink:#17263b;--green:#378a54;--red:#b94c3d;--magic1:#6945a5;--magic2:#257ca1;--magic3:#cf68a5;--shadow:0 15px 38px #10233c44}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 50% 14%,#6e5234 0 9%,transparent 9.5%),linear-gradient(180deg,#a98555 0,#543a26 10%,#f1dfbd 10.5%,#fff8eb 72%,#583c27 72.5%,#39291e 100%);background-attachment:fixed;overflow-x:hidden}
-body{background-image:radial-gradient(ellipse at 12% 18%,color-mix(in srgb,var(--magic1) 20%,transparent),transparent 34%),radial-gradient(ellipse at 88% 45%,color-mix(in srgb,var(--magic2) 17%,transparent),transparent 36%),radial-gradient(ellipse at 50% 14%,#6e5234 0 9%,transparent 9.5%),linear-gradient(180deg,#a98555 0,#543a26 10%,#f1dfbd 10.5%,#fff8eb 72%,#583c27 72.5%,#39291e 100%);background-size:160% 160%,170% 170%,auto,auto;animation:magicBackdrop 20s ease-in-out infinite alternate}
-body[data-magic="ocean"]{--magic1:#168d9d;--magic2:#4366c7;--magic3:#57c9c2}
-body[data-magic="rose"]{--magic1:#a342b1;--magic2:#e05d92;--magic3:#f2ae69}
-body[data-magic="emerald"]{--magic1:#148c70;--magic2:#78a83b;--magic3:#39bcb8}
-body[data-magic="gold"]{--magic1:#b67a1d;--magic2:#d14c65;--magic3:#f0bf4f}
-@keyframes magicBackdrop{0%{background-position:0% 0%,100% 100%,center,center}100%{background-position:100% 100%,0% 0%,center,center}}
-body:before{content:"";position:fixed;inset:0;z-index:-1;opacity:.3;background:repeating-linear-gradient(90deg,transparent 0 22%,#2c1d13 22.5% 23%,transparent 23.5% 48%),linear-gradient(180deg,transparent 0 73%,#21170f 73% 75%,transparent 75% 86%,#21170f 86% 88%,transparent 88%)}
-.topbar{position:sticky;top:0;z-index:5;padding:12px max(14px,env(safe-area-inset-right)) 12px max(14px,env(safe-area-inset-left));display:flex;justify-content:center;align-items:center;background:linear-gradient(110deg,var(--magic1),#7343a1,var(--magic2),var(--magic3));background-size:260% 260%;animation:magicFlow 11s ease infinite;color:white;font-size:18px;font-weight:900;box-shadow:0 5px 20px #0003}.teacher{padding:9px 24px;border:1px solid #ffffff70;border-radius:99px;background:#ffffff1b;box-shadow:inset 0 0 16px #fff2}.magic-toggle{position:absolute;left:max(12px,env(safe-area-inset-left));top:50%;transform:translateY(-50%);width:42px;height:42px;border:1px solid #ffffff90;border-radius:50%;background:#ffffff24;color:white;font-size:21px;cursor:pointer;box-shadow:0 0 16px #fff5}
-.actionbar{width:min(760px,calc(100% - 24px));margin:12px auto -10px;display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative;z-index:3;direction:ltr}.action-group{display:flex;gap:7px;direction:ltr}.action-button{width:42px;height:42px;display:grid;place-items:center;border:2px solid #795027;border-radius:50%;background:#fff8e8;color:var(--navy);font-size:20px;box-shadow:0 4px 10px #0003;cursor:pointer}.action-button:active{transform:scale(.95)}
-button{transition:transform .2s ease,box-shadow .25s ease,filter .25s ease}button:not(:disabled):hover{filter:brightness(1.06);transform:translateY(-2px);box-shadow:0 0 0 3px #f6d47b88,0 8px 22px #6b3fa344}button:not(:disabled):active{transform:scale(.96)}.answer:not(:disabled):hover,.primary:hover,.navbtn:hover,.toolbtn:hover,.action-button:hover{box-shadow:0 0 0 3px #f4d27c99,0 0 24px color-mix(in srgb,var(--magic2) 55%,transparent)}
-.shell{width:min(760px,calc(100% - 24px));margin:24px auto 42px;padding:clamp(16px,4vw,30px);background:#fff9edee;border:5px solid #f8ead1;border-radius:28px;box-shadow:var(--shadow),0 0 0 2px #8d572a,0 0 26px color-mix(in srgb,var(--magic1) 38%,transparent);backdrop-filter:blur(7px);animation:softGlow 6s ease-in-out infinite alternate}
-.hero{text-align:center;padding:24px 12px 26px;border-radius:28px;background:linear-gradient(115deg,#1b3556,var(--magic1),#294d74,var(--magic2));background-size:280% 280%;animation:magicFlow 14s ease infinite;color:white;box-shadow:inset 0 0 0 2px #e5c580,0 10px 22px #182a4230;position:relative;overflow:hidden}.hero:after{content:"✦　·　✧　　·　✦";position:absolute;top:8px;left:-35%;width:170%;font-size:22px;letter-spacing:35px;color:#fff8;white-space:nowrap;pointer-events:none;animation:sparkleDrift 16s linear infinite}
-@keyframes magicFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-@keyframes sparkleDrift{0%{transform:translateX(-8%);opacity:.15}50%{opacity:.65}100%{transform:translateX(8%);opacity:.15}}
-@keyframes softGlow{from{box-shadow:var(--shadow),0 0 0 2px #8d572a,0 0 15px color-mix(in srgb,var(--magic1) 24%,transparent)}to{box-shadow:var(--shadow),0 0 0 2px #8d572a,0 0 32px color-mix(in srgb,var(--magic2) 38%,transparent)}}
-.dua{font-family:serif;font-size:clamp(17px,4.5vw,24px);line-height:1.7;color:#ffe8b5;margin:0 auto 19px;max-width:620px}.verse-display{transition:opacity .45s ease,transform .45s ease}.verse-display.ayah-fade{opacity:0;transform:translateY(7px)}.hero p.verse-ref{font-size:clamp(13px,3.3vw,16px);line-height:1.4;color:#e5c77e;margin:-14px auto 19px;font-weight:750}.hero h1{font-size:clamp(25px,6vw,36px);margin:8px 0;color:#fff}.hero p{font-size:clamp(16px,4vw,20px);margin:8px 0;color:#f7e7c7}.hero .teacherline{color:#f3c85d;font-weight:900;font-size:clamp(18px,4.8vw,25px);margin-top:13px}
-.primary,.secondary,.answer,.navbtn,.unit-card{font:inherit;cursor:pointer;transition:transform .15s,filter .15s,box-shadow .15s}.primary:active,.secondary:active,.answer:active,.navbtn:active,.unit-card:active{transform:scale(.98)}button:focus-visible{outline:3px solid #f2c451;outline-offset:3px}
-.primary{border:0;border-radius:999px;padding:15px 30px;color:white;background:linear-gradient(135deg,#98601d,#d28c17);font-size:20px;font-weight:900;box-shadow:0 8px 18px #40250c44;margin-top:14px}.contact-button{display:inline-flex;align-items:center;justify-content:center;margin:12px auto 0;padding:12px 20px;border:2px solid #49a978;border-radius:999px;background:linear-gradient(135deg,#168f66,#24a879);color:#fff;text-decoration:none;font-size:16px;font-weight:900;box-shadow:0 6px 16px #0a593c44}.contact-button:hover,.contact-nav:hover{filter:brightness(1.08)}.contact-nav{background:#18875f;color:#fff;text-decoration:none;white-space:nowrap}.toolbar{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:0 auto 16px;max-width:680px}.toolbtn{border:2px solid #805022;border-radius:50%;width:46px;height:46px;background:#fff9eb;color:var(--navy);font-size:19px;box-shadow:0 4px 10px #0002;cursor:pointer}.page-title{text-align:center;color:#a16c12;font-weight:900;font-size:clamp(23px,5vw,31px);margin:12px 0}.hint{text-align:center;font-size:17px;margin:8px 0 20px}
-.grade-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px auto;max-width:680px}.grade-card{min-height:130px;border:3px solid #bd8a37;border-radius:22px;background:linear-gradient(145deg,#fffdf8,#f4e4c3);color:var(--navy);font:inherit;font-size:clamp(19px,5vw,27px);font-weight:950;box-shadow:0 7px 0 #9d6427,0 0 18px #dfb34b55;cursor:pointer}.grade-card span{display:block;font-size:15px;margin-top:8px;color:#815b25}.grade-card:hover{background:linear-gradient(140deg,#fff9df,#f6d987);transform:translateY(-3px) scale(1.02)}@media(max-width:380px){.grade-grid{grid-template-columns:1fr}}.unit-heading{background:linear-gradient(90deg,#193657,#315d86);color:white;border-radius:18px;padding:15px 18px;margin:24px 0 12px;font-weight:900;font-size:clamp(19px,4vw,24px);box-shadow:0 5px 10px #142d481c}.unit-card{width:100%;display:flex;align-items:center;gap:15px;text-align:right;background:#fffdf7;border:3px solid #ad6c2b;border-radius:22px;padding:15px;margin:12px 0;box-shadow:0 6px 0 #ad6c2b;min-height:100px;color:var(--ink)}.unit-num{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:white;font-size:21px;font-weight:900}.unit-card strong{display:block;font-size:clamp(17px,4vw,22px)}.unit-card small{display:block;margin-top:7px;font-size:15px;color:#49515b}
-.question-figure{width:min(440px,100%);margin:8px auto 22px;padding:10px;border:2px solid #dfc58c;border-radius:18px;background:linear-gradient(145deg,#fffdf8,#f4ead6);box-shadow:0 8px 20px #30445a20}.question-figure svg{display:block;width:100%;height:auto;max-height:260px}.quiz-card{background:#fffdf7;border:3px solid #a66a2b;border-radius:25px;padding:clamp(16px,4vw,28px);box-shadow:0 8px 0 #a66a2b}.quiz-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;color:var(--navy);font-weight:850;font-size:16px}.topic{font-size:clamp(18px,4.5vw,24px);font-weight:900;color:var(--navy);margin:16px 0 8px}.progress{height:13px;border:2px solid #795027;border-radius:99px;overflow:hidden;background:#eee0c5;margin:14px 0 22px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#6cac3c,#d5c834);transition:width .3s}.kind{display:inline-block;background:#b48414;color:white;border-radius:99px;padding:5px 12px;font-size:14px;font-weight:850}.question{font-size:clamp(20px,5vw,27px);font-weight:850;line-height:1.8;margin:13px 0 22px}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.answer{min-height:76px;border:3px solid #a66a2b;border-radius:18px;background:#fff9e9;color:#1d2430;padding:12px;font-size:clamp(17px,4.3vw,21px);font-weight:800;box-shadow:0 5px 0 #a66a2b}.answer.mc-answer{display:flex;align-items:center;justify-content:center;gap:10px;direction:rtl;text-align:center}.choice-letter{flex:0 0 34px;min-height:34px;display:grid;place-items:center;border:1.5px solid #b48a45;border-radius:10px;background:#fff0c5;color:var(--navy);font-size:.83em;font-weight:950;line-height:1}.choice-content{min-width:0;direction:rtl;unicode-bidi:plaintext}.answer:hover{filter:brightness(.98)}.answer.correct{background:#e4f4dd;border-color:#438449;box-shadow:0 5px 0 #438449}.answer.wrong{background:#ffe5df;border-color:#bb5647;box-shadow:0 5px 0 #bb5647}.feedback{display:none;padding:13px 15px;border-radius:15px;margin-top:16px;background:#e8f3e3;color:#205b31;font-weight:750;line-height:1.7}.feedback.show{display:block}.quiz-controls{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.secondary,.navbtn{border:2px solid #795027;border-radius:15px;background:#fffdf6;padding:11px 17px;font-weight:850;color:var(--ink)}.secondary:disabled{opacity:.45;cursor:default}.navstrip{position:sticky;bottom:0;z-index:4;background:#fff9edee;backdrop-filter:blur(10px);padding:10px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:flex;justify-content:center;gap:8px;box-shadow:0 -5px 20px #2d1d0d20}.navbtn{min-width:0;font-size:15px}.navbtn.dark{color:white;background:#784b22}.result{text-align:center;padding:24px 10px}.score{font-size:54px;font-weight:1000;color:#ae7716;margin:5px}.stars{font-size:34px;letter-spacing:4px;color:#d39a16}.note{line-height:1.8;color:#4f5864}.hidden{display:none!important}.radical{display:inline-flex;direction:rtl;flex-direction:row;unicode-bidi:isolate;vertical-align:middle;align-items:stretch;white-space:nowrap}.radicand{border-top:1.5px solid currentColor;padding:0 .12em}.radical-mark{line-height:1;font-size:1.08em}.power{display:inline-flex;flex-direction:row;direction:rtl;unicode-bidi:isolate;vertical-align:middle;align-items:flex-start;white-space:nowrap}.power-base{white-space:nowrap}.power sup{font-size:.68em;line-height:0;position:relative;top:-.22em;margin-inline-start:-.08em}.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1;font-size:.82em;margin:0 .09em;direction:rtl;unicode-bidi:isolate;white-space:nowrap}.frac>span{direction:rtl;unicode-bidi:isolate}.mixed-number{display:inline-flex;flex-direction:row;direction:ltr;unicode-bidi:isolate;vertical-align:middle;align-items:center;gap:.12em;white-space:nowrap}.whole-number{direction:rtl;unicode-bidi:isolate}.coordinate-pair{display:inline-flex;direction:rtl;unicode-bidi:isolate;align-items:baseline;gap:.06em;white-space:nowrap;vertical-align:baseline}.coordinate-pair:before{content:"("}.coordinate-pair:after{content:")"}.coordinate-comma{padding:0 .04em}.coord-value{display:inline-flex;direction:ltr;unicode-bidi:isolate;align-items:baseline;white-space:nowrap}.coord-sign{direction:ltr;unicode-bidi:isolate}.degree-value{display:inline-flex;flex-direction:row;direction:ltr;unicode-bidi:isolate;vertical-align:baseline;align-items:baseline;gap:.015em;white-space:nowrap}.degree-mark,.degree-number{direction:ltr;unicode-bidi:isolate}.measure-pair{display:inline-flex;flex-direction:row;direction:rtl;unicode-bidi:isolate;vertical-align:baseline;align-items:baseline;gap:.18em;white-space:nowrap}.measure-number{direction:ltr;unicode-bidi:isolate;white-space:nowrap}.measure-unit{direction:rtl;unicode-bidi:isolate;white-space:nowrap}.pi-measure{display:inline-flex;flex-direction:row;direction:rtl;unicode-bidi:isolate;vertical-align:middle;align-items:baseline;gap:.12em;white-space:nowrap}.pi-number,.pi-symbol{direction:ltr;unicode-bidi:isolate;white-space:nowrap}.pi-unit{direction:rtl;unicode-bidi:isolate;white-space:nowrap}.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .12em .08em}.frac>span:last-child{padding:.08em .12em 0}.source{font-size:12px;color:#67727e;text-align:center;margin:20px 0 0}.fireworks{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}.firework-spark{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--spark);box-shadow:0 0 12px 4px var(--spark),0 0 26px 7px var(--spark);animation:fireworkBurst 1.8s cubic-bezier(.14,.75,.32,1) var(--delay,0s) forwards}.firework-flash{position:absolute;width:28px;height:28px;border:3px solid #fff4b5;border-radius:50%;box-shadow:0 0 22px 10px #ffd64d;transform:translate(-50%,-50%);animation:fireworkFlash .75s ease-out var(--delay,0s) forwards}@keyframes fireworkFlash{0%{opacity:1;scale:.2}35%{opacity:1;scale:1.5}100%{opacity:0;scale:3}}@keyframes fireworkBurst{0%{transform:translate(0,0) scale(.12);opacity:1}55%{opacity:1;scale:1}100%{transform:translate(var(--dx),var(--dy)) scale(.05);opacity:0}}@media(prefers-reduced-motion:reduce){.firework-spark,.firework-flash{animation-duration:1.15s}}.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#203c5e;color:white;padding:10px 16px;border-radius:99px;z-index:9;box-shadow:var(--shadow)}
-.modal-wrap{position:fixed;inset:0;z-index:20;background:#050b18b8;display:grid;place-items:center;padding:18px;backdrop-filter:blur(5px)}.modal{width:min(600px,100%);max-height:min(88vh,850px);overflow:auto;background:#101a32f5;border:3px solid #526782;border-radius:28px;color:white;padding:clamp(20px,5vw,34px);text-align:center;box-shadow:0 20px 70px #0009,inset 0 0 0 2px #ffffff18}.modal h2{font-size:clamp(23px,6vw,34px);margin:0 0 18px}.share-url{width:100%;direction:ltr;text-align:left;padding:14px;border:2px solid #5d789f;border-radius:15px;background:#1b2a46;color:white;font-size:15px}.qr{display:block;width:min(250px,70vw);aspect-ratio:1;margin:16px auto;border:10px solid white;border-radius:14px;background:white;object-fit:contain}.modal-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:14px 0}.modal-action{border:2px solid #647d9c;border-radius:16px;background:linear-gradient(#536f94,#243954);color:white;padding:12px 16px;font:inherit;font-weight:850;cursor:pointer}.modal-close{margin-top:8px;width:100%;border:2px solid #4c617f;border-radius:99px;background:transparent;color:#9dc9ff;padding:12px;font:inherit;font-weight:800;cursor:pointer}.install-steps{text-align:right;font-size:clamp(17px,4vw,21px);line-height:1.9}.install-steps li{margin:6px 0}.modal-hint{color:#abc7e8;font-size:14px;margin:8px 0}
-@media(max-width:480px){.shell{width:calc(100% - 16px);margin:14px auto 22px;border-radius:23px;border-width:4px}.choices{gap:9px}.answer{min-height:70px}.navstrip{gap:5px}.navbtn{padding:10px 8px;font-size:14px}.unit-card{min-height:88px}.unit-num{width:52px;height:52px}}
-</style>
-</head>
+@font-face{font-family:"Baloo Bhaijaan 2";font-weight:500;font-display:swap;src:url(fonts/arabic-500.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:"Baloo Bhaijaan 2";font-weight:700;font-display:swap;src:url(fonts/arabic-700.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:"Baloo Bhaijaan 2";font-weight:800;font-display:swap;src:url(fonts/arabic-800.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:"Baloo Bhaijaan 2";font-weight:500;font-display:swap;src:url(fonts/latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:"Baloo Bhaijaan 2";font-weight:700;font-display:swap;src:url(fonts/latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:"Baloo Bhaijaan 2";font-weight:800;font-display:swap;src:url(fonts/latin-800.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+/* VOICE: calm, confident study tool in Hameed Math's house style
+   IDEA: the navy-and-gold Hameed Math card on squared exercise paper
+   PICTURE: his Hameed Math badge in a tilted gold frame inside a navy hero card
+   COLOUR and TYPE: cream squared paper, deep navy, gold; Baloo Bhaijaan 2
+   LAYOUT: one column, phone first; hero, grade tiles with navy hexagons, question card, answer pads */
+:root{color-scheme:light dark;--z:1;
+--bg:light-dark(#f6f2e7,#0b1730);--grid:light-dark(rgba(19,37,74,.07),rgba(255,255,255,.05));
+--card:light-dark(#ffffff,#132650);--ink:light-dark(#13254a,#f4ecd8);
+--line:light-dark(#ddd4bf,#28407a);--lineD:light-dark(#e9e2d1,#08122a);
+--pad:light-dark(#f4efe3,#1b3366);--muted:light-dark(#6c7690,#aab6d3);
+--slot:light-dark(#fbf1d4,#2c2a1c);--slotInk:light-dark(#8a6411,#e9c46a);
+--chip:light-dark(#13254a,#c9a040);--chipInk:light-dark(#c9a040,#13254a);--btn:light-dark(#13254a,#24448a);--navy:#13254a;--navyD:#0a1630;--gold:#c9a040;--goldD:#a07d28;--goldL:#e5c06a;
+--good:#1f9d61;--goodD:#13703f;--bad:#d64045;--badD:#9b2328}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:calc(16px*var(--z))}
+body{margin:0;min-height:100vh;font-family:"Baloo Bhaijaan 2","Segoe UI",Tahoma,system-ui,sans-serif;color:var(--ink);background-color:var(--bg);
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+.wrap{max-width:46rem;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) max(4vw,14px) calc(40px + env(safe-area-inset-bottom))}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer;border:0;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn{border-radius:1rem;padding:.7rem 1.4rem;min-height:3.4rem;font-size:1.25rem;font-weight:800;background:var(--btn);color:#fff;box-shadow:0 6px 0 var(--gold);transition:transform .08s,box-shadow .08s;display:inline-flex;align-items:center;justify-content:center;gap:.5rem}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--gold)}
+.btn.deep{background:var(--gold);color:var(--navy);box-shadow:0 6px 0 var(--goldD)}.btn.deep:active{box-shadow:0 1px 0 var(--goldD)}
+.btn.soft{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 6px 0 var(--lineD)}.btn.soft:active{box-shadow:0 1px 0 var(--lineD)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.top{display:flex;justify-content:flex-end;gap:.45rem;flex-wrap:wrap;margin-bottom:.7rem}
+.icon{width:2.9rem;height:2.9rem;border-radius:.9rem;background:var(--card);color:var(--ink);border:2px solid var(--line);font-size:1.1rem;font-weight:800;display:grid;place-items:center;box-shadow:0 4px 0 var(--lineD)}
+.icon:active{transform:translateY(3px);box-shadow:0 1px 0 var(--lineD)}
+.hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:1.1rem;background:var(--navy);color:#fff;border-radius:1.2rem;padding:1.3rem 1.2rem 1.1rem;margin:0 0 1.4rem;box-shadow:8px 9px 0 var(--gold);
+background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px}
+.hero .owlbox{width:clamp(104px,27vw,150px);flex:none;padding:.35rem;border:3px solid var(--gold);border-radius:1.1rem;transform:rotate(-4deg);background:rgba(255,255,255,.04)}
+.hero .htxt{flex:1}
+.chan{color:var(--goldL);font-weight:800;font-size:1rem}
+h1{margin:.1rem 0 0;color:#fff;font-size:clamp(2rem,7.5vw,3rem);line-height:1.08;font-weight:800;text-wrap:balance}
+.sub{color:#dfe5f3;font-size:1.05rem;font-weight:700;margin:.4rem 0 0}
+.hfoot{border-top:2px dashed rgba(201,160,64,.55);margin-top:.9rem;padding-top:.6rem;color:var(--goldL);font-weight:800;font-size:1.15rem}
+.card{background:var(--card);border:2px solid var(--line);border-radius:1.2rem;padding:clamp(1rem,3.5vw,1.5rem);box-shadow:0 7px 0 var(--lineD);margin-bottom:1.1rem}
+h2{font-size:1.45rem;margin:0 0 .8rem;font-weight:800;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;color:var(--ink)}
+h2.dia::before{content:'';width:.85rem;height:.85rem;background:var(--gold);transform:rotate(45deg);border-radius:.15rem;flex:none}
+.grades{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.grade{border-radius:1.1rem;min-height:9rem;background:var(--card);border:2px solid var(--line);color:var(--ink);box-shadow:0 7px 0 var(--lineD);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.25rem;padding:1rem 1.1rem;text-align:start;transition:transform .08s,box-shadow .08s}
+.grade:active{transform:translateY(5px);box-shadow:0 1px 0 var(--lineD)}
+.hex{width:3.6rem;height:4rem;background:var(--chip);color:var(--chipInk);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center;font-size:1.9rem;font-weight:800;line-height:1;margin-bottom:.3rem}
+.grade b{font-size:1.4rem;line-height:1.2;white-space:nowrap}.grade span:not(.hex){font-size:.95rem;color:var(--muted);font-weight:700}
+.back{background:none;color:var(--ink);font-weight:800;font-size:1.1rem;padding:.3rem 0;margin-bottom:.3rem}
+.uhead{margin:0 0 1rem;font-size:clamp(1.8rem,6vw,2.4rem)}
+.unit{display:flex;align-items:center;gap:.9rem;width:100%;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:1.1rem;padding:1rem 1.1rem;margin-bottom:.9rem;box-shadow:0 7px 0 var(--lineD);transition:transform .08s,box-shadow .08s}
+.unit:active{transform:translateY(6px);box-shadow:0 1px 0 var(--lineD)}
+.unit .n{flex:none;width:3.1rem;height:3.5rem;background:var(--chip);color:var(--chipInk);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);font-size:1.6rem;font-weight:800;display:grid;place-items:center}
+.unit .t{flex:1}.unit .t b{display:block;font-size:1.15rem;line-height:1.45}.unit .t small{color:var(--muted);font-weight:700;font-size:.95rem}
+.unit .st{flex:none;display:flex;gap:2px}.unit .st svg{width:1.3rem;height:1.3rem;fill:var(--pad);stroke:var(--line);stroke-width:1.4}.unit .st svg.on{fill:var(--gold);stroke:var(--goldD)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;background:var(--card);border:2px solid var(--line);padding:.35rem;border-radius:1rem;margin-bottom:1rem}
+.seg button{border-radius:.75rem;min-height:2.9rem;font-size:1.1rem;font-weight:800;background:none;color:var(--ink)}
+.seg button.on{background:var(--btn);color:var(--goldL);box-shadow:0 4px 0 var(--gold)}
+/* play */
+.hud{display:flex;align-items:center;gap:.45rem;margin-bottom:.7rem;flex-wrap:wrap}
+.pill{background:var(--card);border:2px solid var(--line);border-radius:.9rem;padding:.25rem .8rem;font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:.35rem;white-space:nowrap}
+.pill small{font-size:.85rem;color:var(--muted);font-weight:700}
+.pill.fire{background:var(--chip);color:var(--chipInk);border-color:var(--chip)}
+.hud .sp{flex:1}
+.hud .icon{width:2.6rem;height:2.6rem}
+.track{height:.75rem;background:var(--lineD);border:1px solid var(--line);border-radius:1rem;overflow:hidden;margin-bottom:.9rem}
+.bar{height:100%;background:var(--gold);border-radius:1rem;transition:width .3s}
+.qcard{position:relative;background:var(--card);border:2px solid var(--line);border-radius:1.2rem;padding:1.1rem 1rem 1.2rem;box-shadow:0 7px 0 var(--lineD);margin-bottom:1.1rem;transition:box-shadow .2s,border-color .2s}
+.qtop{display:flex;align-items:center;gap:.7rem}
+.qcard .owlbox{width:clamp(54px,14vw,74px);flex:none}
+.qmain{flex:1}
+.kind{display:inline-block;background:var(--slot);color:var(--slotInk);font-weight:800;font-size:.9rem;border-radius:.6rem;padding:0 .6rem;margin-bottom:.25rem}
+.q{font-size:clamp(1.25rem,4.6vw,1.55rem);line-height:2;font-weight:700}
+.qcard.good{border-color:var(--good);box-shadow:0 0 0 3px var(--good),0 7px 0 var(--lineD)}
+.qcard.bad{border-color:var(--bad);box-shadow:0 0 0 3px var(--bad),0 7px 0 var(--lineD);animation:shake .4s}
+.pts{position:absolute;top:.5rem;inset-inline-end:1.2rem;font-size:1.8rem;font-weight:800;color:var(--good);animation:rise .9s forwards;pointer-events:none}
+.fig{margin-top:.4rem}
+.fig svg{direction:ltr;display:block;margin:0 auto;width:min(17rem,100%);height:auto}
+.fig text{fill:currentColor;font-family:inherit;font-size:15px;font-weight:700}
+.choices{display:grid;gap:.8rem}
+.choices.two{grid-template-columns:1fr 1fr}
+.opt{position:relative;display:flex;align-items:center;gap:.7rem;min-height:4.2rem;border-radius:1rem;padding:.55rem .9rem;font-size:clamp(1.2rem,4.6vw,1.45rem);font-weight:800;text-align:start;background:var(--card);border:2px solid var(--line);color:var(--ink);box-shadow:0 6px 0 var(--lineD);transition:transform .08s,box-shadow .08s,background .15s}
+.opt:active{transform:translateY(5px);box-shadow:0 1px 0 var(--lineD)}
+.opt .k{flex:none;width:2.3rem;height:2.3rem;border-radius:50%;background:var(--chip);color:var(--chipInk);display:grid;place-items:center;font-size:1.1rem}
+.opt .v{flex:1;line-height:1.7;overflow-x:auto}
+.opt.right{background:var(--good);border-color:var(--good);color:#fff;box-shadow:0 6px 0 var(--goodD)}
+.opt.wrong{background:var(--bad);border-color:var(--bad);color:#fff;box-shadow:0 6px 0 var(--badD)}
+.opt.right .k,.opt.wrong .k{background:rgba(255,255,255,.25);color:#fff}
+.opt.dim{opacity:.55}
+.opt:disabled{cursor:default;transform:none}
+.fb{border-radius:1rem;padding:.8rem 1rem;margin-top:1rem;line-height:2;font-size:1.1rem;font-weight:600;border:2px solid transparent}
+.fb.ok{background:light-dark(#e3f6ea,#0f3b25);color:light-dark(#14532d,#bbf7d0);border-color:light-dark(#b7e4c7,#1f6b43)}.fb.no{background:light-dark(#fdeaea,#4a1218);color:light-dark(#7f1d1d,#fecaca);border-color:light-dark(#f3c1c1,#7a2a30)}
+.fb b{font-size:1.2rem;font-weight:800}
+.nav{display:grid;grid-template-columns:1fr 2fr;gap:.8rem}
+/* end */
+.end{text-align:center}
+.end .owlbox{width:7.5rem;margin:0 auto .3rem}
+.stars{display:flex;justify-content:center;gap:.6rem;margin:.3rem 0}
+.stars svg{width:3.6rem;height:3.6rem;fill:var(--pad);stroke:var(--line);stroke-width:1.2}
+.stars svg.on{fill:var(--gold);stroke:var(--goldD);animation:starIn .5s both}
+.stars svg:nth-child(2){transform:translateY(-10px);width:4.4rem;height:4.4rem}
+.etitle{font-size:clamp(2rem,7vw,2.7rem);font-weight:800;margin:0;line-height:1.15}
+.rec{display:inline-block;background:var(--gold);color:var(--navy);font-weight:800;border-radius:.7rem;padding:.05rem .9rem;margin-top:.5rem}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.1rem 0}
+.stat{background:var(--pad);border:2px solid var(--line);border-radius:1rem;padding:.6rem .3rem}
+.stat b{display:block;font-size:1.7rem;line-height:1.2}.stat span{font-size:.85rem;color:var(--muted);font-weight:700}
+.btns{display:grid;gap:.9rem;margin-top:1rem}
+/* badge */
+.bdg{display:block;width:100%;height:auto;border-radius:50%}
+.owlbox.happy .bdg{animation:hop .55s}.owlbox.sad .bdg{animation:shake .45s}
+.rev{text-align:start}
+.rev .it{border-top:2px dashed var(--pad);padding:.7rem 0;line-height:1.9}
+.rev .it:first-of-type{border-top:0}
+.rev .it .a{color:var(--good);font-weight:800}
+/* math — Kuwaiti textbook conventions */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;line-height:1.15;font-size:.92em}
+.fr i{font-style:normal;padding:0 .2em}.fr i:first-child{border-bottom:.08em solid currentColor}
+.mx{display:inline-flex;align-items:center;gap:.12em;direction:ltr;unicode-bidi:isolate;vertical-align:middle}
+.ng{display:inline-flex;direction:ltr;gap:.28em;unicode-bidi:isolate;white-space:nowrap}
+sup{font-size:.62em;line-height:0;unicode-bidi:isolate}
+.rt{display:inline-flex;align-items:flex-start;direction:rtl;unicode-bidi:isolate;vertical-align:middle}
+.rt .rs{display:inline-block;transform:scaleX(-1);line-height:1.2}
+.rt .rad{border-top:.08em solid currentColor;padding:0 .12em;line-height:1.35;margin-top:.12em}
+.fig.pic img{display:block;margin:0 auto;max-width:min(100%,24rem);max-height:15rem;background:#fff;border-radius:.8rem;padding:.4rem}
+.oimg img{display:block;max-width:100%;max-height:6.5rem;width:auto;background:#fff;border-radius:.6rem;padding:.25rem}
+.ln{position:relative;display:inline-block;border-top:.08em solid currentColor;margin-top:.35em;padding:0 .1em}.ln::before,.ln::after{position:absolute;top:-.78em;font-size:.62em;line-height:1}.ln::before{content:'◀';left:-.55em}.ln::after{content:'▶';right:-.55em}
+.nw{display:inline-block;white-space:nowrap;max-width:100%;overflow-x:auto;vertical-align:middle}
+.ov{border-top:.08em solid currentColor;padding-top:.05em}
+.hat{display:inline-block;position:relative}.hat::before{content:'^';position:absolute;top:-.85em;left:50%;transform:translateX(-50%);font-size:.9em;font-weight:800}
+.rt .ri{font-size:.55em;line-height:1;align-self:flex-start;margin-top:-.1em;margin-inline-end:-.2em}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:9}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--navy);color:var(--gold);padding:.5rem 1.2rem;border-radius:1rem;font-weight:800;z-index:10;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+@keyframes hop{30%{transform:translateY(-16px) rotate(4deg)}60%{transform:translateY(0)}80%{transform:translateY(-5px)}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes rise{to{transform:translateY(-44px);opacity:0}}
+@keyframes starIn{from{transform:scale(0) rotate(-40deg)}}
+@media(max-width:560px){.stats{grid-template-columns:1fr 1fr}.hero{gap:.6rem}}
+@media(max-width:380px){.choices.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
 <body>
-<div class="topbar"><button class="magic-toggle" title="بدّل الألوان السحرية" aria-label="بدّل الألوان السحرية" onclick="cycleMagic()">🎨</button><span class="teacher">أ/ حميد العجة</span></div>
-<div class="actionbar" aria-label="أدوات اللعبة">
-  <div class="action-group"><button class="action-button" title="مشاركة اللعبة" onclick="openShare()">⤴</button><button class="action-button" title="طريقة تثبيت اللعبة" onclick="openInstall()">⬇</button><button class="action-button" title="تكبير" onclick="changeZoom(.05)">＋</button><button class="action-button" title="تصغير" onclick="changeZoom(-.05)">－</button></div>
-  <div class="action-group"><button class="action-button" title="ملء الشاشة" onclick="toggleFullscreen()">⛶</button><button class="action-button" title="إعادة اللعبة" onclick="resetGame()">⟳</button><button class="action-button" title="بدّل الألوان" onclick="cycleMagic()">🎨</button></div>
-</div>
-<main class="shell">
-  <section id="home" class="hero">
-    <div class="verse-display" id="verseDisplay" aria-live="polite">
-      <p class="dua" id="verseText">﴿ وَاصْبِرْ عَلَىٰ مَا يَقُولُونَ وَاهْجُرْهُمْ هَجْرًا جَمِيلًا ﴾</p>
-      <p class="verse-ref" id="verseRef">سورة المزمل — الآية ١٠</p>
-    </div>
-    <h1>🎮 لعبة الأسئلة الموضوعية</h1>
-    <p>رياضيات الصفوف السادس إلى التاسع — الفصل الدراسي الأول</p>
-    <p class="teacherline">إعداد أ/ حميد العجة</p>
-    <button class="primary" onclick="showGrades()">اختر الصف وابدأ 🚪</button>
-    <a class="contact-button" href="https://wa.me/96565659952?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%84%D8%B9%D8%A8%D8%A9%20%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA." target="_blank" rel="noopener noreferrer">💬 التواصل مع مطوّر اللعبة عبر واتساب</a>
-  </section>
-  <section id="grades" class="hidden">
-    <div class="toolbar"><button class="toolbtn" title="الرئيسية" onclick="showHome()">⌂</button><button class="toolbtn" title="قراءة العنوان" onclick="speak('اختر الصف الدراسي')">🔊</button><button class="toolbtn" title="ملء الشاشة" onclick="toggleFullscreen()">⛶</button></div>
-    <h2 class="page-title">اختر الصف الدراسي</h2>
-    <p class="hint">اختر صفك لتظهر مراجعات وحداته 👇</p>
-    <div class="grade-grid" id="gradeList"></div>
-  </section>
-  <section id="index" class="hidden">
-    <div class="toolbar"><button class="toolbtn" title="الرئيسية" onclick="showHome()">⌂</button><button class="toolbtn" title="قراءة العنوان" onclick="speak('فهرس مراجعات الرياضيات للصف السابع')">🔊</button><button class="toolbtn" title="ملء الشاشة" onclick="toggleFullscreen()">⛶</button></div>
-    <h2 class="page-title" id="gradePageTitle">قسم الرياضيات — أ/ حميد العجة</h2>
-    <p class="hint">👇 اختر الوحدة لتبدأ التحدي</p>
-    <div id="unitList"></div>
-    <p class="source">الأسئلة مأخوذة من صفحات مراجعات الوحدات المرسلة فقط.</p>
-  </section>
-  <section id="play" class="hidden">
-    <div class="toolbar"><button class="toolbtn" title="الفهرس" onclick="showIndex()">☷</button><button class="toolbtn" title="قراءة السؤال" onclick="speakCurrent()">🔊</button><button class="toolbtn" title="إعادة الوحدة" onclick="restartUnit()">⟳</button></div>
-    <div class="quiz-card">
-      <div class="quiz-meta"><span id="topicTag">📘</span><span id="qCount">السؤال ١ من ٨</span><span>⭐ <b id="scoreNow">٠</b></span><span>🔥 <b id="streakNow">٠</b></span></div>
-      <div class="progress"><span id="progressBar"></span></div>
-      <span class="kind" id="kindTag">اختيار من متعدد</span>
-      <div class="question" id="questionText"></div>
-      <div class="question-figure hidden" id="questionFigure" aria-label="رسم توضيحي للسؤال"></div>
-      <div class="choices" id="choices"></div>
-      <div class="feedback" id="feedback"></div>
-      <div class="quiz-controls"><button class="secondary" id="backBtn" onclick="previousQuestion()">السابق ◀</button><button class="secondary" id="nextBtn" onclick="nextQuestion()" disabled>التالي ▶</button></div>
-    </div>
-  </section>
-  <section id="finish" class="hidden result">
-    <div class="stars" id="stars">☆☆☆</div><h2 class="page-title">أحسنت! انتهى التحدي 🎉</h2>
-    <div class="score"><span id="finalScore">٠</span></div><p id="scoreSummary" class="note"></p>
-    <button class="primary" onclick="restartUnit()">أعد التحدي 🔁</button><button class="secondary" onclick="showIndex()">العودة إلى الفهرس</button>
-  </section>
-</main>
-<nav class="navstrip" id="bottomNav"><button class="navbtn dark" onclick="nextQuestion()">التالي ➡</button><button class="navbtn" onclick="showHome()">الواجهة 🏠</button><button class="navbtn" onclick="showIndex()">الفهرس 📋</button><button class="navbtn" onclick="previousQuestion()">⬅ السابق</button><a class="navbtn contact-nav" href="https://wa.me/96565659952?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%84%D8%B9%D8%A8%D8%A9%20%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA." target="_blank" rel="noopener noreferrer">💬 المطوّر</a></nav>
-<div id="toast" class="toast hidden"></div>
-<div id="modalWrap" class="modal-wrap hidden" onclick="if(event.target===this)closeModal()"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h2 id="modalTitle"></h2><div id="modalBody"></div><button class="modal-close" onclick="closeModal()">إغلاق</button></div></div>
+<div class="wrap" id="app"></div><canvas id="cf"></canvas>
 <script>
-const gradeUnits={6:[
- {title:'الوحدة الأولى: الأعداد الكلية والأعداد العشرية والعمليات عليها',tag:'١',questions:[
-  {type:'tf',text:'٤ × ٧ × ٢٥ = ٧٠٠',options:['صحيح','غير صحيح'],answer:0,why:'٤ × ٢٥ = ١٠٠، ثم ١٠٠ × ٧ = ٧٠٠.'},
-  {type:'tf',text:'٣ ÷ ١٫٥ = ٠٫٢',options:['صحيح','غير صحيح'],answer:1,why:'٣ ÷ ١٫٥ = ٢.'},
-  {type:'tf',text:'٨٫٤ − ٢٫١ > ٥ + ١٫٣',options:['صحيح','غير صحيح'],answer:1,why:'الطرفان يساويان ٦٫٣؛ لذلك العبارة التي تتضمن > غير صحيحة.'},
-  {type:'mc',text:'أي عدد يقع بين ٠٫١٨ و٠٫٣؟',options:['١٫٩','٠٫٣٥','٠٫٢٢','٠٫١٧'],answer:2,why:'٠٫٢٢ أكبر من ٠٫١٨ وأصغر من ٠٫٣.'},
-  {type:'mc',text:'ناتج ٠٫٨ − ٠٫٤ × ٠٫٥ يساوي:',options:['١','٠٫٨','٠٫٦','٠٫٤'],answer:2,why:'نحسب الضرب أولًا: ٠٫٤ × ٠٫٥ = ٠٫٢، ثم ٠٫٨ − ٠٫٢ = ٠٫٦.'},
-  {type:'mc',text:'ناتج ٠٫٠٣ × ٠٫٠٠٨ يساوي:',options:['٠٫٠٢٤','٠٫٠٠٢٤','٠٫٠٠٠٢٤','٠٫٠٠٠٠٢٤'],answer:2,why:'٣ × ٨ = ٢٤، ومجموع المنازل العشرية خمس؛ الناتج ٠٫٠٠٠٢٤.'},
-  {type:'mc',text:'أفضل تقدير لناتج ٢٤ × ٥٨ هو:',options:['٢٠','٦٠','١٢٠','١٢٠٠'],answer:3,why:'نقرّب ٢٤ إلى ٢٠ و٥٨ إلى ٦٠؛ فيكون التقدير ٢٠ × ٦٠ = ١٢٠٠.'},
-  {type:'mc',text:'ناتج ١٣ + ٥٤ ÷ ٩ يساوي:',options:['٦','١٩','٢٢','٦٧'],answer:1,why:'نحسب القسمة أولًا: ٥٤ ÷ ٩ = ٦، ثم ١٣ + ٦ = ١٩.'},
-  {type:'mc',text:'ناتج ٤٨٠٠ ÷ ٦٠ يساوي:',options:['٨','٨٠','٨٠٠','٢٨٨٠٠'],answer:1,why:'نقسم العددين على ١٠؛ ٤٨٠ ÷ ٦ = ٨٠.'},
-  {type:'mc',text:'اشترت سارة ٣ دفاتر بسعر ٠٫٧٥ دينار للدفتر. المبلغ الكلي:',options:['١٫٥٠','٢٫٠٠','٢٫٢٥','٣٫٧٥'],answer:2,why:'٣ × ٠٫٧٥ = ٢٫٢٥ دينار.'},
-  {type:'tf',text:'العدد ١٢٫٠٤ أكبر من ١٢٫٤.',options:['صحيح','غير صحيح'],answer:1,why:'١٢٫٠٤ أصغر من ١٢٫٤٠.'},
-
-  {type:'mc',text:'ناتج ٢٫٤ ÷ ٠٫٠٦ يساوي:',options:['٤','٤٠','٠٫٤','٤٠٠'],answer:1,why:'نضرب المقسوم والمقسوم عليه في ١٠٠؛ ٢٤٠ ÷ ٦ = ٤٠.'},
-  {type:'mc',text:'أي الأعداد الآتية أقرب إلى ٥٠؟',options:['٤٩٫٦','٥٠٫٨','٤٨٫٩','٥١٫٥'],answer:0,why:'المسافة بين ٤٩٫٦ و٥٠ هي ٠٫٤، وهي الأصغر.'},
-  {type:'tf',text:'ناتج ٣٫٦ × ٠٫٢٥ يساوي ٠٫٩.',options:['صحيح','غير صحيح'],answer:0,why:'٣٫٦ × ٠٫٢٥ = ٣٫٦ ÷ ٤ = ٠٫٩.'},
-  {type:'mc',text:'ناتج ٦٠ − ٢٤ ÷ ٦ يساوي:',options:['٦','٥٦','٣٦','٢'],answer:1,why:'نحسب القسمة أولًا: ٢٤ ÷ ٦ = ٤؛ ثم ٦٠ − ٤ = ٥٦.'},
-
- ]},
- {title:'الوحدة الثانية: الهندسة',tag:'٢',questions:[
-  {type:'tf',text:'القطر هو قطعة مستقيمة تمر بالمركز ويقع طرفاها على الدائرة.',options:['صحيح','غير صحيح'],answer:0,why:'هذا هو تعريف قطر الدائرة.'},
-  {type:'tf',text:'مجموع قياسات زوايا الشكل الرباعي يساوي ١٨٠°.',options:['صحيح','غير صحيح'],answer:1,why:'مجموع زوايا الشكل الرباعي يساوي ٣٦٠°.'},
-  {type:'tf',text:'إذا أُجريت حركة إزاحة على الشكل (ا)، ينتج الشكل (ب) المطابق له.',options:['صحيح','غير صحيح'],answer:0,why:'الشكلان لهما الشكل والحجم والاتجاه نفسه، وقد انتقل أحدهما فقط.'},
-  {type:'tf',text:'الشكل الرباعي الذي له زوج واحد من الأضلاع المتوازية يمكن أن يكون شبه منحرف.',options:['صحيح','غير صحيح'],answer:0,why:'شبه المنحرف شكل رباعي له زوج من الأضلاع المتوازية.'},
-  {type:'mc',text:'في زاوية مستقيمة، إذا كانت الزاوية بين الشعاعين الأيسر والمائل ٢٠°، فما قياس الزاوية بين الشعاع المائل والشعاع الأيمن؟',options:['٢٠°','٧٠°','١٦٠°','١٨٠°'],answer:2,why:'الزاويتان متجاورتان على خط مستقيم؛ ١٨٠° − ٢٠° = ١٦٠°.'},
-  {type:'mc',text:'أي شكل مما يلي ليس له خط تناظر؟',options:['مثلث متساوي الأضلاع','مربع','مستطيل','متوازي أضلاع مائل'],answer:3,why:'متوازي الأضلاع المائل لا يملك خط تناظر.'},
-  {type:'mc',text:'أي شكل رباعي مما يلي لا يمثل متوازي أضلاع؟',options:['مربع','شبه منحرف قائم','مستطيل','متوازي أضلاع'],answer:1,why:'شبه المنحرف القائم له زوج واحد فقط من الأضلاع المتوازية.'},
-  {type:'mc',text:'في مثلث قياس زاويته ٦٠°، فإن مجموع قياسي الزاويتين الأخريين يساوي:',diagram:`<svg viewBox="0 0 320 170" role="img" aria-label="مثلث إحدى زواياه ٦٠ درجة"><path d="M48 145L160 25L272 145Z" fill="#fff2cf" stroke="#244869" stroke-width="4"/><text x="146" y="59" font-size="19" fill="#17263b">٦٠°</text><text x="78" y="137" font-size="16" fill="#17263b">؟</text><text x="230" y="137" font-size="16" fill="#17263b">؟</text></svg>`,options:['٦٠°','١٢٠°','١٨٠°','٢٤٠°'],answer:1,why:'مجموع زوايا المثلث ١٨٠°؛ إذن ١٨٠° − ٦٠° = ١٢٠°.'},
-  {type:'mc',text:'في الرسم، قياس الزاوية س يساوي:',diagram:`<svg viewBox="0 0 340 180" role="img" aria-label="زاويتان على خط مستقيم، إحداهما ٦٥ درجة"><path d="M35 132H305M170 132L245 38" fill="none" stroke="#244869" stroke-width="5"/><path d="M204 132A34 34 0 0 0 191 105" fill="none" stroke="#b47a23" stroke-width="3"/><text x="158" y="91" font-size="20" fill="#17263b">٦٥°</text><text x="229" y="111" font-size="20" fill="#17263b">س</text></svg>`,options:['٢٥°','٦٥°','١١٥°','١٨٠°'],answer:2,why:'الزاويتان على خط مستقيم ومجموعهما ١٨٠°؛ س = ١٨٠° − ٦٥° = ١١٥°.'},
-  {type:'mc',text:'محيط مستطيل طوله ٩ سم وعرضه ٤ سم يساوي:',options:['١٣ سم','٢٦ سم','٣٦ سم','٧٢ سم'],answer:1,why:'المحيط = ٢ × (٩ + ٤) = ٢٦ سم.'},
-  {type:'tf',text:'للمربع أربعة خطوط تماثل.',options:['صحيح','غير صحيح'],answer:0,why:'للمربع أربعة خطوط تماثل: أفقي ورأسي والقطران.'},
-
-  {type:'mc',text:'في الرسم، قياس الزاوية المجهولة يساوي:',diagram:`<svg viewBox="0 0 340 180" role="img" aria-label="مثلث فيه زاويتان ٥٠ و٦٠ درجة"><path d="M55 145L170 35L285 145Z" fill="#e8f1fa" stroke="#244869" stroke-width="4"/><text x="77" y="131" font-size="18" fill="#17263b">٥٠°</text><text x="225" y="131" font-size="18" fill="#17263b">٦٠°</text><text x="162" y="72" font-size="18" fill="#17263b">؟</text></svg>`,options:['٦٠°','٧٠°','٨٠°','١٢٠°'],answer:1,why:'مجموع زوايا المثلث ١٨٠°؛ الزاوية المجهولة = ١٨٠° − ٥٠° − ٦٠° = ٧٠°.'},
-  {type:'mc',text:'شكل رباعي له أربعة أضلاع متساوية وأربع زوايا قائمة هو:',options:['معين','مستطيل','مربع','شبه منحرف'],answer:2,why:'المربع يجمع بين تساوي الأضلاع الأربعة ووجود أربع زوايا قائمة.'},
-  {type:'tf',text:'للشكل السداسي المنتظم ستة أضلاع متساوية.',options:['صحيح','غير صحيح'],answer:0,why:'من تعريف المضلع المنتظم أن أضلاعه وزواياه متساوية.'},
-  {type:'mc',text:'دوران ربع دورة كاملة يساوي:',options:['٤٥°','٩٠°','١٨٠°','٢٧٠°'],answer:1,why:'الدورة الكاملة ٣٦٠°؛ وربعها ٣٦٠° ÷ ٤ = ٩٠°.'},
-
- ]},
- {title:'الوحدة الثالثة: نظرية الأعداد وإدراك مفهوم الكسور',tag:'٣',questions:[
-  {type:'tf',text:'٠٫٣² = ٠٫٠٩',options:['صحيح','غير صحيح'],answer:0,why:'٠٫٣ × ٠٫٣ = ٠٫٠٩.'},
-  {type:'tf',text:'العامل المشترك الأكبر للأعداد ٨، ٢٤، ٣٦ هو ٨.',options:['صحيح','غير صحيح'],answer:1,why:'العوامل المشتركة الأكبر لهذه الأعداد هي ٤.'},
-  {type:'tf',text:'٤² = ٨',options:['صحيح','غير صحيح'],answer:1,why:'٤² تعني ٤ × ٤، والناتج ١٦.'},
-  {type:'tf',text:'العدد ٣٣٣ يقبل القسمة على ٩.',options:['صحيح','غير صحيح'],answer:0,why:'مجموع أرقام العدد ٣٣٣ هو ٩؛ لذلك يقبل القسمة على ٩.'},
-  {type:'tf',text:'المضاعف المشترك الأصغر للعددين ٩ و١٥ هو ٣² × ٥.',options:['صحيح','غير صحيح'],answer:0,why:'٣² × ٥ = ٤٥، وهو أصغر مضاعف مشترك للعددين.'},
-  {type:'tf',text:'الكسران ٢⁄٣ و١٨⁄٢٧ متكافئان.',options:['صحيح','غير صحيح'],answer:0,why:'نبسّط ١٨⁄٢٧ بقسمة البسط والمقام على ٩ فنحصل على ٢⁄٣.'},
-  {type:'mc',text:'العدد الذي له أكبر عدد من العوامل فيما يلي هو:',options:['٦','٨','١٢','١٥'],answer:2,why:'عوامل ١٢ هي ١، ٢، ٣، ٤، ٦، ١٢؛ وعددها ٦.'},
-  {type:'mc',text:'أي الكسور الآتية في أبسط صورة؟',options:['٣⁄٩','٩⁄١٢','٧⁄١٤','٥⁄٨'],answer:3,why:'القاسم المشترك الأكبر لـ ٥ و٨ هو ١؛ لذلك ٥⁄٨ في أبسط صورة.'},
-  {type:'mc',text:'تحليل العدد ٦٠ إلى عوامله الأولية هو:',options:['٢ × ٣ × ١٠','٢² × ٣ × ٥','٣ × ٢٠','٢ × ٣ × ٥'],answer:1,why:'٦٠ = ٤ × ١٥ = ٢² × ٣ × ٥.'},
-  {type:'mc',text:'الكسر المكافئ لـ ⟦٣;٤⟧ ومقامه ٢٠ هو:',options:['⟦١٢;٢٠⟧','⟦١٥;٢٠⟧','⟦١٦;٢٠⟧','⟦٣;٢٠⟧'],answer:1,why:'نضرب البسط والمقام في ٥؛ فيكون الكسر ⟦١٥;٢٠⟧.'},
-  {type:'tf',text:'العدد ٤٩ عدد أولي.',options:['صحيح','غير صحيح'],answer:1,why:'٤٩ = ٧ × ٧؛ لذلك ليس عددًا أوليًا.'},
-
-  {type:'mc',text:'العامل المشترك الأكبر للعددين ٣٦ و٤٨ هو:',options:['٦','٨','١٢','٢٤'],answer:2,why:'عوامل ٣٦ و٤٨ المشتركة أكبرها ١٢.'},
-  {type:'mc',text:'العدد ٠٫٦ في صورة كسر اعتيادي في أبسط صورة هو:',options:['⟦٣;٥⟧','⟦٦;١٠٠⟧','⟦٢;٥⟧','⟦١;٦⟧'],answer:0,why:'٠٫٦ = ⟦٦;١٠⟧، وبالتبسيط بقسمة البسط والمقام على ٢ نحصل على ⟦٣;٥⟧.'},
-  {type:'tf',text:'العدد ٥١ عدد أولي.',options:['صحيح','غير صحيح'],answer:1,why:'٥١ يقبل القسمة على ٣؛ لأن مجموع رقميه ٦، و٥١ = ٣ × ١٧.'},
-  {type:'mc',text:'أصغر مضاعف مشترك للعددين ٦ و٨ هو:',options:['١٢','١٦','٢٤','٤٨'],answer:2,why:'مضاعفات ٦ و٨ المشتركة تبدأ بـ٢٤؛ فهو المضاعف المشترك الأصغر.'},
-
- ]},
- {title:'الوحدة الرابعة: العمليات على الكسور',tag:'٤',questions:[
-  {type:'tf',text:'٢ ٢⁄١١ + ٩⁄١١ = ٣',options:['صحيح','غير صحيح'],answer:0,why:'٢ ٢⁄١١ + ٩⁄١١ = ٢ ١١⁄١١ = ٣.'},
-  {type:'tf',text:'٧ − ٢ ١⁄٦ = ٥ ١⁄٦',options:['صحيح','غير صحيح'],answer:1,why:'٧ − ٢ ١⁄٦ = ٤ ٥⁄٦.'},
-  {type:'tf',text:'٢ ١⁄٢ × ٣ ١⁄٣ = ٨ ١⁄٣',options:['صحيح','غير صحيح'],answer:0,why:'نحوّل إلى كسرين غير فعليين: ٥⁄٢ × ١٠⁄٣ = ٢٥⁄٣ = ٨ ١⁄٣.'},
-  {type:'tf',text:'٦⁄٧ ÷ ٣⁄٧ = ٢',options:['صحيح','غير صحيح'],answer:0,why:'٦⁄٧ × ٧⁄٣ = ٢.'},
-  {type:'tf',text:'٣٠ ÷ ٣⁄٥ = ٥٠',options:['صحيح','غير صحيح'],answer:0,why:'القسمة على ٣⁄٥ تعني الضرب في مقلوبه: ٣٠ × ٥⁄٣ = ٥٠.'},
-  {type:'mc',text:'ناتج ٢⁄٥ + ١⁄١٠ + ١⁄١٠ يساوي:',options:['٢⁄٥','٣⁄٥','١⁄٥','٤⁄١٠'],answer:1,why:'٢⁄٥ = ٤⁄١٠؛ وبالإضافة إلى ١⁄١٠ + ١⁄١٠ يكون الناتج ٦⁄١٠ = ٣⁄٥.'},
-  {type:'mc',text:'ناتج ٧⁄٩ − ٢⁄٣ يساوي:',options:['١ ٤⁄٩','٦⁄٩','٧⁄٩','١⁄٩'],answer:3,why:'٢⁄٣ = ٦⁄٩؛ إذن ٧⁄٩ − ٦⁄٩ = ١⁄٩.'},
-  {type:'mc',text:'ناتج ٦⁄٧ ÷ ١⁄٣ في صورة عدد كسري هو:',options:['٢ ٤⁄٧','٤ ٢⁄٧','٢ ٢⁄٧','١٨⁄٧'],answer:0,why:'٦⁄٧ × ٣⁄١ = ١٨⁄٧ = ٢ ٤⁄٧.'},
-  {type:'mc',text:'ناتج ⟦٢;٣⟧ + ⟦١;٦⟧ يساوي:',options:['⟦٣;٩⟧','⟦٥;٦⟧','⟦١;٢⟧','⟦٣;٦⟧'],answer:1,why:'⟦٢;٣⟧ = ⟦٤;٦⟧؛ ثم ⟦٤;٦⟧ + ⟦١;٦⟧ = ⟦٥;٦⟧.'},
-  {type:'mc',text:'ناتج ٣ ⟦١;٤⟧ − ١ ⟦٣;٤⟧ يساوي:',options:['١ ⟦١;٢⟧','٢','٢ ⟦١;٢⟧','١ ⟦٣;٤⟧'],answer:0,why:'نحوّل ٣ ⟦١;٤⟧ إلى ٢ ⟦٥;٤⟧؛ والفرق ١ ⟦٢;٤⟧ = ١ ⟦١;٢⟧.'},
-  {type:'tf',text:'⟦٣;٥⟧ ÷ ٢ = ⟦٣;١٠⟧.',options:['صحيح','غير صحيح'],answer:0,why:'القسمة على ٢ تعني الضرب في ⟦١;٢⟧؛ فيكون الناتج ⟦٣;١٠⟧.'},
-
-  {type:'mc',text:'ناتج ⟦٥;٦⟧ − ⟦١;٤⟧ يساوي:',options:['⟦١;٣⟧','⟦٧;١٢⟧','⟦٤;١٠⟧','⟦١;٢⟧'],answer:1,why:'⟦٥;٦⟧ = ⟦١٠;١٢⟧ و⟦١;٤⟧ = ⟦٣;١٢⟧؛ الفرق ⟦٧;١٢⟧.'},
-  {type:'mc',text:'ناتج ⟦٣;٧⟧ × ⟦١٤;٩⟧ يساوي:',options:['⟦٢;٣⟧','⟦٤٢;٦٣⟧','⟦٣;٢⟧','٢'],answer:0,why:'نضرب البسطين والمقامين ثم نبسّط: ٤٢⁄٦٣ = ٢⁄٣.'},
-  {type:'tf',text:'٢ ⟦١;٣⟧ ÷ ⟦٧;٩⟧ = ٣.',options:['صحيح','غير صحيح'],answer:0,why:'٢ ⟦١;٣⟧ = ⟦٧;٣⟧؛ والقسمة على ⟦٧;٩⟧ تعطي ⟦٧;٣⟧ × ⟦٩;٧⟧ = ٣.'},
-  {type:'mc',text:'ناتج ⟦٣;٨⟧ + ⟦٥;١٢⟧ يساوي:',options:['⟦٨;٢٠⟧','⟦١٩;٢٤⟧','⟦٨;١٢⟧','⟦١;٢⟧'],answer:1,why:'المضاعف المشترك الأصغر للمقامين ٢٤؛ فيكون المجموع ٩⁄٢٤ + ١٠⁄٢٤ = ١٩⁄٢٤.'},
-
- ]}
-],7:[
- {title:'الوحدة الأولى: الأعداد الكلية والأعداد العشرية والعمليات عليها',tag:'١-١',questions:[
-  {type:'tf',text:'تقريب ٥٢٫٧٦١ إلى أقرب جزء من عشرة هو ٥٢٫٨.',options:['صحيح','غير صحيح'],answer:0,why:'منزلة الجزء من مئة هي ٦؛ لذلك نزيد منزلة الجزء من عشرة لتصبح ٨.'},
-  {type:'tf',text:'٠٫٣ × ٠٫٤ = ١٫٢',options:['صحيح','غير صحيح'],answer:1,why:'ناتج ٠٫٣ × ٠٫٤ هو ٠٫١٢.'},
-  {type:'mc',text:'رمز العدد «ستة صحيح وخمسة أجزاء من ألف» هو:',options:['٦٫٠٠٥','٦٫٠٥','٥٫٠٠٠٦','٥٫٠٠٦'],answer:0,why:'خمسة أجزاء من ألف تكتب ٠٫٠٠٥، فيكون العدد ٦٫٠٠٥.'},
-  {type:'mc',text:'أي الأعداد الآتية يقع بين ٢٫٤٢ و٢٫٤٥؟',options:['٢٫٤١','٢٫٤٤','٢٫٤٧','٢٫٥٤'],answer:1,why:'٢٫٤٤ أكبر من ٢٫٤٢ وأصغر من ٢٫٤٥.'},
-  {type:'mc',text:'القيمة المكانية للرقم ٥ في العدد ٧٫٣٥١ هي:',options:['٠٫٠٠٥','٠٫٠٥','٠٫٥','٥'],answer:1,why:'الرقم ٥ يقع في منزلة الجزء من مئة.'},
-  {type:'mc',text:'ناتج ٥٫٤٩ − ٣ يساوي:',options:['٨٫٤٩','٥٫٤٦','٥٫١٩','٢٫٤٩'],answer:3,why:'٥٫٤٩ − ٣٫٠٠ = ٢٫٤٩.'},
-  {type:'mc',text:'ناتج ٢٤٥ ÷ ١٠٠٠٠ يساوي:',options:['٠٫٠٢٤٥','٠٫٢٤٥','٢٤٥٠','٤٥٠٠٠'],answer:0,why:'نقل الفاصلة أربع منازل إلى اليسار يعطي ٠٫٠٢٤٥.'},
-  {type:'mc',text:'ناتج ٢٫٥ × ٠٫٣١ يساوي:',options:['٧٫٧٥','٧٧٫٥','٠٫٧٧٥','٠٫٠٧٧٥'],answer:2,why:'٢٥ × ٣١ = ٧٧٥، ومع ثلاث منازل عشرية يكون الناتج ٠٫٧٧٥.'},
-  {type:'mc',text:'ناتج ١٢٫٦ ÷ ٠٫٣ يساوي:',options:['٤٫٢','٤٢','٠٫٤٢','٣٧٫٨'],answer:1,why:'نضرب المقسوم والمقسوم عليه في ١٠: ١٢٦ ÷ ٣ = ٤٢.'},
-  {type:'mc',text:'قُرّب العدد ٨٫٤٩٦ إلى أقرب جزء من مئة:',options:['٨٫٤٠','٨٫٤٩','٨٫٥٠','٨٫٦٠'],answer:2,why:'منزلة الجزء من ألف ٦؛ فنزيد منزلة الجزء من مئة واحدًا، فيصبح ٨٫٥٠.'},
-  {type:'tf',text:'−٨ + ١٣ = −٥.',options:['صحيح','غير صحيح'],answer:1,why:'−٨ + ١٣ = ٥.'},
-
-  {type:'mc',text:'قُرّب ١٧٫٨٦ إلى أقرب عدد كلي:',options:['١٧','١٨','١٧٫٩','٢٠'],answer:1,why:'الجزء العشري ٠٫٨٦ أكبر من ٠٫٥؛ فنقرّب إلى ١٨.'},
-  {type:'mc',text:'ناتج ٠٫٧٢ × ١٠٠ يساوي:',options:['٠٫٠٠٧٢','٠٫٧٢','٧٫٢','٧٢'],answer:3,why:'عند الضرب في ١٠٠ تتحرك الفاصلة منزلتين إلى اليمين.'},
-  {type:'tf',text:'٠٫٤٥ أكبر من ٠٫٥.',options:['صحيح','غير صحيح'],answer:1,why:'٠٫٤٥ أصغر من ٠٫٥٠.'},
-  {type:'mc',text:'ناتج ٦٫٣ ÷ ٠٫٩ يساوي:',options:['٠٫٧','٧','٧٠','٥٫٦٧'],answer:1,why:'نضرب العددين في ١٠؛ ٦٣ ÷ ٩ = ٧.'},
-
- ]},
- {title:'الوحدة الثانية: ربط الحساب بالجبر',tag:'٢-١',questions:[
-  {type:'tf',text:'ثلاثة مطروحًا من أربعة أمثال العدد ن يُعبَّر عنه بـ ٤ن − ٣.',options:['صحيح','غير صحيح'],answer:0,why:'أربعة أمثال ن هي ٤ن، وثلاثة مطروحة منها تعطي ٤ن − ٣.'},
-  {type:'tf',text:'٧١ مليارًا بالصورة العلمية هو ٧٫١ × ١٠¹⁰.',options:['صحيح','غير صحيح'],answer:0,why:'٧١٬٠٠٠٬٠٠٠٬٠٠٠ = ٧٫١ × ١٠¹⁰.'},
-  {type:'tf',text:'−١٢ ÷ (−٤) = ٣.',options:['صحيح','غير صحيح'],answer:0,why:'قسمة عددين سالبين تعطي عددًا موجبًا، و١٢ ÷ ٤ = ٣.'},
-  {type:'mc',text:'إذا كانت ن = ١٫٤، فأي معادلة تحققها؟',options:['ن + ٢٫٤ = ٤','ن − ١٫٣ = ٠٫١','ن − ٥٫٨ = ٣٫٤','ن + ٠٫٦ = ٧٫٤'],answer:1,why:'بالتعويض: ١٫٤ − ١٫٣ = ٠٫١.'},
-  {type:'mc',text:'لدى خالد ١٦٠ علبة عسل، منها ٣٢ علبة سدر والباقي س علبة. المعادلة المناسبة:',options:['س + ٣٢ = ١٦٠','س − ٣٢ = ١٦٠','س × ١٦٠ = ٣٢','س ÷ ٣٢ = ١٦٠'],answer:0,why:'عدد علب السدر زائد العلب الأخرى يساوي مجموع العلب.'},
-  {type:'mc',text:'قيمة س التي تحقق المعادلة ٥س = −١٠ هي:',options:['−٥','−٢','٢','٥٠'],answer:1,why:'بقسمة الطرفين على ٥ نحصل على س = −٢.'},
-  {type:'mc',text:'طول ضلع مربع مساحته س يساوي:',options:['٢س','٤س','√س','س²'],answer:2,why:'مساحة المربع = (طول الضلع)²؛ لذلك طول الضلع = √س.'},
-  {type:'mc',text:'غاص بدر ١٢ مترًا تحت سطح البحر، ثم صعد ٣ أمتار. موقعه الآن بالنسبة إلى سطح البحر:',options:['−٣٦ مترًا','−١٥ مترًا','−٩ أمتار','٩ أمتار'],answer:2,why:'−١٢ + ٣ = −٩ أمتار.'},
-  {type:'mc',text:'إذا كان ٤ن + ٣ = ٢٣، فإن ن يساوي:',options:['٤','٥','٦','٨'],answer:1,why:'نطرح ٣ ثم نقسم على ٤: ن = ٢٠ ÷ ٤ = ٥.'},
-  {type:'mc',text:'قيمة ٢س − ٣ص عندما س = ٥، ص = ٢ هي:',options:['٤','١٠','١٦','١٣'],answer:0,why:'٢ × ٥ − ٣ × ٢ = ١٠ − ٦ = ٤.'},
-  {type:'tf',text:'المقدار ٣(س + ٢) يكافئ ٣س + ٦.',options:['صحيح','غير صحيح'],answer:0,why:'باستخدام خاصية التوزيع: ٣ × س + ٣ × ٢ = ٣س + ٦.'},
-
-  {type:'mc',text:'بسّط المقدار ٥س + ٣س − ٤:',options:['٨س − ٤','٨س + ٤','٥س − ١','٤س'],answer:0,why:'نجمع الحدود المتشابهة: ٥س + ٣س = ٨س.'},
-  {type:'mc',text:'حل المعادلة ٣س − ٥ = ١٠ هو:',options:['٣','٥','١٥','−٥'],answer:1,why:'نضيف ٥ للطرفين فنحصل على ٣س = ١٥؛ إذن س = ٥.'},
-  {type:'tf',text:'قيمة −٤² تساوي ١٦.',options:['صحيح','غير صحيح'],answer:1,why:'−٤² تعني سالب ٤²، أي −١٦.'},
-  {type:'mc',text:'أي عبارة تمثل «سبعة أقل من مثلي العدد ن»؟',options:['٧ − ٢ن','٢ن − ٧','٧ن − ٢','٢(ن − ٧)'],answer:1,why:'مثلا العدد ٢ن، وسبعة أقل منه تعني ٢ن − ٧.'},
-
- ]},
- {title:'الوحدة الثالثة: القياس والمجسمات',tag:'٣-١',questions:[
-  {type:'tf',text:'إذا كانت مساحة مثلث ٢٠ سم²، فإن مساحة متوازي أضلاع له القاعدة والارتفاع نفسيهما تساوي ١٠ سم².',options:['صحيح','غير صحيح'],answer:1,why:'متوازي الأضلاع يساوي ضعف مساحة المثلث ذي القاعدة والارتفاع نفسيهما؛ أي ٤٠ سم².'},
-  {type:'tf',text:'إذا كانت مساحة سطح مكعب ٥٤ سم²، فإن طول ضلعه ٣ سم.',options:['صحيح','غير صحيح'],answer:0,why:'للمكعب ٦ أوجه متطابقة؛ مساحة الوجه ٥٤ ÷ ٦ = ٩ سم²، وطول الضلع ٣ سم.'},
-  {type:'tf',text:'مساحة مثلث قاعدته ١٢ سم وارتفاعه ٥ سم تساوي ٣٠ سم².',diagram:`<svg viewBox="0 0 340 190" role="img" aria-label="مثلث قاعدته ١٢ سم وارتفاعه ٥ سم"><path d="M45 155L250 155L205 35Z" fill="#eaf3df" stroke="#244869" stroke-width="4"/><path d="M205 35V155" stroke="#b47a23" stroke-width="3" stroke-dasharray="7 5"/><path d="M193 143H205V155" fill="none" stroke="#b47a23" stroke-width="2"/><text x="120" y="180" font-size="17" fill="#17263b">١٢ سم</text><text x="213" y="105" font-size="17" fill="#17263b">٥ سم</text></svg>`,options:['صحيح','غير صحيح'],answer:0,why:'المساحة = ١٢ × ٥ ÷ ٢ = ٣٠ سم².'},
-  {type:'tf',text:'مساحة سطح أسطوانة نصف قطرها ٧ سم وارتفاعها ٣ سم تساوي ٤٤٠ سم²، باعتبار π = ٢٢⁄٧.',options:['صحيح','غير صحيح'],answer:0,why:'المساحة الكلية = ٢πنق(نق + ع) = ٢ × ٢٢⁄٧ × ٧ × ١٠ = ٤٤٠ سم².'},
-  {type:'tf',text:'مساحة شبه منحرف قاعدتاه ٢٢ مم و٢٨ مم وارتفاعه ١٤ مم تساوي ٣٥٠ مم².',options:['صحيح','غير صحيح'],answer:0,why:'المساحة = (٢٢ + ٢٨) × ١٤ ÷ ٢ = ٣٥٠ مم².'},
-  {type:'mc',text:'متوازي أضلاع قاعدته ٥ سم وارتفاعه ٢٫٣ سم. مساحته:',options:['٢٫٨ سم²','١٤٫٦ سم²','١١٫٥ سم²','١١٥ سم²'],answer:2,why:'المساحة = القاعدة × الارتفاع = ٥ × ٢٫٣ = ١١٫٥ سم².'},
-  {type:'mc',text:'محيط شكل ثماني منتظم طول ضلعه ١٫٣ سم يساوي:',options:['٢ سم','٩٫٢ سم','٩٫٦ سم','١٠٫٤ سم'],answer:3,why:'للشكل الثماني ٨ أضلاع؛ ٨ × ١٫٣ = ١٠٫٤ سم.'},
-  {type:'mc',text:'محيط دائرة قطرها ٢٠ سم، باعتبار π = ٣٫١٤، يساوي:',options:['٠٫٦٢٨ سم','٦٫٢٨ سم','٦٢٫٨ سم','٠٫٣١٤ سم'],answer:2,why:'محيط الدائرة = π × القطر = ٣٫١٤ × ٢٠ = ٦٢٫٨ سم.'},
-  {type:'mc',text:'منشور مستطيل أبعاده ٤ سم و٣ سم و٥ سم. حجمه:',diagram:`<svg viewBox="0 0 360 200" role="img" aria-label="منشور مستطيل أبعاده ٤ و٣ و٥ سنتيمترات"><path d="M75 72L235 72L290 108L130 108Z M75 72V155L130 184V108 M130 184L290 148V108 M235 72V148" fill="#e8f1fa" fill-opacity=".75" stroke="#244869" stroke-width="4"/><text x="143" y="60" font-size="18" fill="#17263b">٤ سم</text><text x="48" y="119" font-size="18" fill="#17263b">٥ سم</text><text x="246" y="174" font-size="18" fill="#17263b">٣ سم</text></svg>`,options:['١٢ سم³','٢٠ سم³','٤٧ سم³','٦٠ سم³'],answer:3,why:'الحجم = الطول × العرض × الارتفاع = ٤ × ٣ × ٥ = ٦٠ سم³.'},
-  {type:'mc',text:'مساحة دائرة نصف قطرها ٣ سم، باعتبار π = ٣٫١٤، تساوي تقريبًا:',options:['٩٫٤٢ سم²','١٨٫٨٤ سم²','٢٨٫٢٦ سم²','٣٧٫٦٨ سم²'],answer:2,why:'المساحة = π نق² = ٣٫١٤ × ٣² = ٢٨٫٢٦ سم².'},
-  {type:'tf',text:'مساحة سطح مكعب طول حرفه ٤ سم تساوي ٩٦ سم².',options:['صحيح','غير صحيح'],answer:0,why:'مساحة سطح المكعب = ٦ × ٤² = ٩٦ سم².'},
-
-  {type:'mc',text:'شبه منحرف قاعدتاه ٨ سم و١٢ سم وارتفاعه ٥ سم. مساحته:',diagram:`<svg viewBox="0 0 360 200" role="img" aria-label="شبه منحرف قاعدتاه ٨ و١٢ سم وارتفاعه ٥ سم"><path d="M95 48H250L300 150H45Z" fill="#eaf3df" stroke="#244869" stroke-width="4"/><path d="M95 48V150" stroke="#b47a23" stroke-width="3" stroke-dasharray="7 5"/><text x="151" y="35" font-size="18" fill="#17263b">٨ سم</text><text x="150" y="178" font-size="18" fill="#17263b">١٢ سم</text><text x="103" y="108" font-size="18" fill="#17263b">٥ سم</text></svg>`,options:['٤٠ سم²','٥٠ سم²','٦٠ سم²','١٠٠ سم²'],answer:1,why:'المساحة = (٨ + ١٢) × ٥ ÷ ٢ = ٥٠ سم².'},
-  {type:'mc',text:'حجم مكعب طول حرفه ٦ سم يساوي:',options:['٣٦ سم³','٧٢ سم³','٢١٦ سم³','١٢٩٦ سم³'],answer:2,why:'حجم المكعب = ٦³ = ٦ × ٦ × ٦ = ٢١٦ سم³.'},
-  {type:'tf',text:'محيط دائرة نصف قطرها ٥ سم يساوي ١٠π سم.',options:['صحيح','غير صحيح'],answer:0,why:'محيط الدائرة = ٢π نق = ٢π × ٥ = ١٠π سم.'},
-  {type:'mc',text:'مساحة مثلث قاعدته ١٤ سم وارتفاعه ٨ سم تساوي:',options:['٥٦ سم²','١١٢ سم²','٢٢ سم²','٤٨ سم²'],answer:0,why:'مساحة المثلث = القاعدة × الارتفاع ÷ ٢ = ١٤ × ٨ ÷ ٢ = ٥٦ سم².'},
-
- ]},
- {title:'الوحدة الرابعة: هندسة التحويلات — علم الإحصاء',tag:'٤-١',questions:[
-  {type:'tf',text:'قياس الزاوية التي تمثل ربع دورة كاملة يساوي ٢٧٠°.',options:['صحيح','غير صحيح'],answer:1,why:'ربع الدورة الكاملة يساوي ٣٦٠° ÷ ٤ = ٩٠°.'},
-  {type:'tf',text:'في مخطط الساق والأوراق الوارد في المراجعة، المنوال هو ٢٤.',options:['صحيح','غير صحيح'],answer:1,why:'القيمة الأكثر تكرارًا في المخطط هي ٤٢، لا ٢٤.'},
-  {type:'mc',text:'زاوية التماثل الدوراني لمتوازي الأضلاع حول مركزه هي:',options:['٩٠°','١٨٠°','٢٧٠°','٣٦٠°'],answer:1,why:'ينطبق متوازي الأضلاع على نفسه عند دوران نصف دورة، أي ١٨٠°.'},
-  {type:'mc',text:'عدد خطوط تماثل الشكل الخماسي الشبيه بالبيت الظاهر في المراجعة هو:',options:['١','٢','٣','٤'],answer:0,why:'للشكل خط تماثل رأسي واحد.'},
-  {type:'mc',text:'مدى مجموعة البيانات ٢٤، ٢٤، ٧٧، ٨٠، ٩٥ هو:',options:['٢٤','٦٠','٧١','٧٧'],answer:2,why:'المدى = أكبر قيمة − أصغر قيمة = ٩٥ − ٢٤ = ٧١.'},
-  {type:'mc',text:'إذا كانت مجموعة من ٥ قيم متوسطها الحسابي ٣٠، فمجموع القيم يساوي:',options:['٦','٢٥','٣٥','١٥٠'],answer:3,why:'المجموع = المتوسط × عدد القيم = ٣٠ × ٥ = ١٥٠.'},
-  {type:'mc',text:'المتوسط الحسابي للأعداد ١٦، ٢٤، ٢٩، ٣١ هو:',options:['٤','١٨','٢٥','٥٫٣٦'],answer:2,why:'مجموع الأعداد ١٠٠، وبالقسمة على ٤ يكون المتوسط ٢٥.'},
-  {type:'mc',text:'الوسيط لمجموعة البيانات ١٧، ٢٥، ٩، ٣، ١٢ هو:',options:['٩','١٢','١٣','٢٢'],answer:1,why:'بعد ترتيبها: ٣، ٩، ١٢، ١٧، ٢٥؛ القيمة الوسطى ١٢.'},
-  {type:'mc',text:'انعكاس النقطة (٣، −٢) في محور السينات هو:',options:['(−٣، −٢)','(٣، ٢)','(−٣، ٢)','(٢، ٣)'],answer:1,why:'الانعكاس في محور السينات يغيّر إشارة الإحداثي الصادي فقط.'},
-  {type:'mc',text:'القيمة الأكثر تكرارًا في البيانات ٢، ٤، ٤، ٥، ٧ هي:',options:['٢','٤','٥','٧'],answer:1,why:'المنوال هو القيمة الأكثر تكرارًا، وهي ٤.'},
-  {type:'tf',text:'الدوران حول نقطة يحافظ على أطوال أضلاع الشكل.',options:['صحيح','غير صحيح'],answer:0,why:'الدوران تحويل يحافظ على الأطوال وقياسات الزوايا.'},
-
-  {type:'mc',text:'صورة النقطة (٤، −٣) بالانعكاس في محور السينات هي:',options:['(−٤، −٣)','(٤، ٣)','(−٤، ٣)','(٣، ٤)'],answer:1,why:'ينعكس الإحداثي الصادي وتتغير إشارته، بينما يبقى السيني كما هو.'},
-  {type:'mc',text:'الوسيط للبيانات ٣، ٨، ٥، ١٠، ٦ هو:',options:['٥','٦','٨','١٠'],answer:1,why:'بعد الترتيب ٣، ٥، ٦، ٨، ١٠؛ القيمة الوسطى ٦.'},
-  {type:'tf',text:'الانسحاب يغيّر شكل المضلع وأطوال أضلاعه.',options:['صحيح','غير صحيح'],answer:1,why:'الانسحاب يغيّر موضع الشكل فقط، ويحافظ على شكله وأطوال أضلاعه.'},
-  {type:'mc',text:'مدى البيانات ١٢، ١٨، ٢١، ٢٧ يساوي:',options:['٩','١٢','١٥','٢٧'],answer:2,why:'المدى = أكبر قيمة − أصغر قيمة = ٢٧ − ١٢ = ١٥.'},
-
- ]}
-],8:[
- {title:'الوحدة الأولى: المجموعات والعلاقة',tag:'١',questions:[
-  {type:'tf',text:'إذا كانت س مجموعة جزئية من ص، فإن س ∪ ص = ص.',options:['صحيح','غير صحيح'],answer:0,why:'اتحاد المجموعة الجزئية مع المجموعة التي تحتويها يساوي المجموعة الأكبر.'},
-  {type:'tf',text:'إذا كان س ∩ ص = ∅، فإن س − ص = س.',options:['صحيح','غير صحيح'],answer:0,why:'المجموعتان لا تشتركان في عناصر؛ لذا لا نحذف أي عنصر من س.'},
-  {type:'mc',text:'إذا كانت س = {١، ٢، ٣}، وص = {٢، ٣، ٥}، فإن س − ص يساوي:',options:['{١}','{٢، ٣}','{٥}','∅'],answer:0,why:'الفرق س − ص يضم عناصر س التي لا تنتمي إلى ص؛ وهي ١.'},
-  {type:'mc',text:'إذا كانت س = {١، ٢، ٣}، فأي المجموعات الآتية مجموعة جزئية من س؟',options:['{١، ٢}','{١، ٤}','{٢، ٥}','{٠}'],answer:0,why:'كل عناصر المجموعة {١، ٢} موجودة في س.'},
-  {type:'mc',text:'المجموعة {ن ∈ ط : ٢ ≤ ن < ٦} تساوي:',options:['{٢، ٣، ٤، ٥}','{١، ٢، ٣، ٤، ٥، ٦}','{٣، ٤، ٥، ٦}','{٢، ٤، ٦}'],answer:0,why:'الأعداد الصحيحة التي تحقق ٢ ≤ ن < ٦ هي ٢، ٣، ٤، ٥.'},
-  {type:'mc',text:'إذا كانت المجموعة الشاملة عوامل العدد ٤، وس = {١، ٢}، فإن متممة س هي:',options:['{٤}','{١، ٢}','∅','{١، ٢، ٤}'],answer:0,why:'المجموعة الشاملة {١، ٢، ٤}؛ والعنصر غير الموجود في س هو ٤.'},
-  {type:'mc',text:'إذا كانت س = {ن ∈ ص : −٢ ≤ ن ≤ ٥}، فإن عدد عناصر س × س هو:',options:['٨','١٦','٦٤','١٠'],answer:2,why:'تحتوي س على ٨ أعداد صحيحة، وعدد عناصر س × س يساوي ٨ × ٨ = ٦٤.'},
-  {type:'mc',text:'إذا كانت س = {١، ٢، ٣}، فإن عدد عناصر س × س يساوي:',options:['٣','٦','٩','١٢'],answer:2,why:'عدد الأزواج المرتبة في س × س يساوي ٣ × ٣ = ٩.'},
-  {type:'mc',text:'إذا كانت س = {١، ٢، ٣، ٤}، وص = {٣، ٤، ٥}، فإن س ∩ ص يساوي:',options:['{١، ٢}','{٣، ٤}','{١، ٢، ٣، ٤، ٥}','∅'],answer:1,why:'التقاطع يضم العناصر المشتركة بين المجموعتين، وهي ٣ و٤.'},
-  {type:'mc',text:'العلاقة {(١، ٢)، (٢، ٣)، (٣، ٤)} تمثل دالة لأن:',options:['كل عنصر أول له صورة واحدة','كل عنصر ثانٍ مختلف','المجال والمدى متساويان','كل الصور أعداد زوجية'],answer:0,why:'شرط الدالة أن يرتبط كل عنصر من المجال بصورة واحدة فقط.'},
-  {type:'tf',text:'إذا كان عدد عناصر المجموعة س يساوي ٥، فإن عدد عناصر مجموعة أجزائها يساوي ٣٢.',options:['صحيح','غير صحيح'],answer:0,why:'عدد المجموعات الجزئية = ٢⁵ = ٣٢.'},
-
-  {type:'mc',text:'إذا كانت س = {أ، ب}، وص = {١، ٢، ٣}، فإن عدد عناصر س × ص يساوي:',options:['٢','٣','٥','٦'],answer:3,why:'عدد عناصر حاصل الضرب الديكارتي = ٢ × ٣ = ٦.'},
-  {type:'mc',text:'إذا كانت د = {(١، ٤)، (٢، ٤)، (٣، ٥)}، فما مدى الدالة؟',options:['{١، ٢، ٣}','{٤، ٥}','{١، ٤، ٥}','{٣، ٤، ٥}'],answer:1,why:'المدى هو مجموعة القيم الثانية في الأزواج المرتبة دون تكرار.'},
-  {type:'tf',text:'إذا كانت س = {١، ٢، ٣}، فإن عدد المجموعات الجزئية لها ٨.',options:['صحيح','غير صحيح'],answer:0,why:'عدد المجموعات الجزئية = ٢ⁿ؛ أي ٢³ = ٨.'},
-  {type:'mc',text:'متممة المجموعة {٢، ٤} في المجموعة الشاملة {١، ٢، ٣، ٤، ٥} هي:',options:['{١، ٣، ٥}','{٢، ٤}','{١، ٢، ٣، ٤، ٥}','∅'],answer:0,why:'المتممة تضم عناصر المجموعة الشاملة التي لا تنتمي إلى المجموعة.'},
-
- ]},
- {title:'الوحدة الثانية: الأعداد النسبية',tag:'٢',questions:[
-  {type:'tf',text:'المعكوس الضربي للعدد ٧⁄١٠ هو ١٠⁄٧.',options:['صحيح','غير صحيح'],answer:0,why:'نبدّل البسط والمقام للحصول على المعكوس الضربي: ١٠⁄٧.'},
-  {type:'tf',text:'٠٫٥ + (−٠٫١٥) = ٠٫٢',options:['صحيح','غير صحيح'],answer:1,why:'٠٫٥٠ − ٠٫١٥ = ٠٫٣٥.'},
-  {type:'tf',text:'الجذر التربيعي للعدد ٩٠٠ يساوي ٣٠.',options:['صحيح','غير صحيح'],answer:0,why:'٣٠ × ٣٠ = ٩٠٠.'},
-  {type:'mc',text:'ناتج ٢⁄٥ × ٥⁄٧ × ٧⁄٩ يساوي:',options:['٢⁄٩','٥⁄٩','٧⁄٩','٥⁄٧'],answer:0,why:'نختصر ٥ مع ٥ و٧ مع ٧، فيتبقى ٢⁄٩.'},
-  {type:'mc',text:'ناتج ∛(٢٧⁄٨) يساوي:',options:['١⁄٨','٣⁄٢','٣⁄٨','٩⁄٤'],answer:1,why:'∛٢٧ = ٣ و∛٨ = ٢؛ إذن ∛(٢٧⁄٨) = ٣⁄٢.'},
-  {type:'mc',text:'العددان الصحيحان المتتاليان اللذان يقع بينهما √٧ هما:',options:['٦ و٨','٣ و٤','٢ و٣','١ و٢'],answer:2,why:'٢² = ٤ و٣² = ٩؛ وبما أن ٤ < ٧ < ٩ فإن ٢ < √٧ < ٣.'},
-  {type:'mc',text:'أي الأعداد الآتية أكبر؟',options:['−٣⁄٤','−٢⁄٣','−٠٫٥','−١'],answer:2,why:'بين الأعداد السالبة، الأقرب إلى الصفر هو الأكبر؛ و−٠٫٥ هو الأكبر.'},
-  {type:'mc',text:'الكسر ١⁄٤ في صورة عدد عشري يساوي:',options:['٠٫٢٥','٠٫٤','٠٫١٤','٢٫٥'],answer:0,why:'١ ÷ ٤ = ٠٫٢٥.'},
-  {type:'mc',text:'ناتج −⟦٣;٤⟧ + ⟦٥;٨⟧ يساوي:',options:['−⟦١;٨⟧','⟦١;٨⟧','−⟦١;٢⟧','⟦١;٢⟧'],answer:0,why:'−⟦٣;٤⟧ = −⟦٦;٨⟧؛ وبجمع ⟦٥;٨⟧ يكون الناتج −⟦١;٨⟧.'},
-  {type:'mc',text:'الجذر التربيعي للعدد ١٤٤ يساوي:',options:['١٠','١١','١٢','١٤'],answer:2,why:'١٢ × ١٢ = ١٤٤.'},
-  {type:'tf',text:'−٢٫٧ أكبر من −٢٫٣.',options:['صحيح','غير صحيح'],answer:1,why:'−٢٫٧ أصغر من −٢٫٣ لأنه أبعد عن الصفر في الاتجاه السالب.'},
-
-  {type:'mc',text:'ناتج −⟦٣;٤⟧ × ⟦٨;٩⟧ يساوي:',options:['−⟦٢;٣⟧','⟦٢;٣⟧','−⟦٣;٢⟧','−⟦٢٤;٣٦⟧'],answer:0,why:'−٣⁄٤ × ٨⁄٩ = −٢٤⁄٣٦ = −٢⁄٣.'},
-  {type:'mc',text:'قيمة ∛(−٦٤) تساوي:',options:['−٨','−٤','٤','٨'],answer:1,why:'−٤ × −٤ × −٤ = −٦٤؛ إذن الجذر التكعيبي −٤.'},
-  {type:'tf',text:'العدد −⟦٥;٨⟧ يقع إلى يسار −⟦٣;٨⟧ على خط الأعداد.',options:['صحيح','غير صحيح'],answer:0,why:'−٥⁄٨ أصغر من −٣⁄٨، لذا يقع إلى يساره.'},
-  {type:'mc',text:'ناتج ⟦٣;٤⟧ ÷ ⟦٩;١٦⟧ يساوي:',options:['⟦٣;٤⟧','⟦٤;٣⟧','⟦١٢;٣٦⟧','١'],answer:1,why:'⟦٣;٤⟧ × ⟦١٦;٩⟧ = ٤٨⁄٣٦ = ٤⁄٣.'},
-
- ]},
- {title:'الوحدة الثالثة: الهندسة والقياس',tag:'٣',questions:[
-  {type:'tf',text:'المثلث الذي أطوال أضلاعه ٣ و٤ و٥ وحدات مثلث قائم الزاوية.',options:['صحيح','غير صحيح'],answer:0,why:'٣² + ٤² = ٩ + ١٦ = ٢٥ = ٥²؛ إذن المثلث قائم.'},
-  {type:'tf',text:'إذا كان حجم أسطوانة دائرية قائمة ٩٩ وحدة مكعبة، فإن حجم مخروط له القاعدة والارتفاع نفسيهما يساوي ٣٣ وحدة مكعبة.',options:['صحيح','غير صحيح'],answer:0,why:'حجم المخروط يساوي ثلث حجم الأسطوانة التي لها القاعدة والارتفاع نفسيهما؛ ٩٩ ÷ ٣ = ٣٣.'},
-  {type:'tf',text:'إذا تطابق مثلثان، فإن الأضلاع والزوايا المتناظرة فيهما متساوية.',options:['صحيح','غير صحيح'],answer:0,why:'التطابق يعني تساوي الشكلين والحجم، وبالتالي تساوي الأجزاء المتناظرة.'},
-  {type:'mc',text:'مخروط دائري قائم مساحة قاعدته ٣٣ سم² وارتفاعه ١٠ سم. حجمه:',options:['٣٣٠ سم³','١١٠ سم³','١٠٠ سم³','١١ سم³'],answer:1,why:'حجم المخروط = ⅓ × مساحة القاعدة × الارتفاع = ⅓ × ٣٣ × ١٠ = ١١٠ سم³.'},
-  {type:'mc',text:'إذا تساوى ضلعان والزاوية المحصورة بينهما في مثلثين، فإن قاعدة التطابق المناسبة هي:',options:['ضلع، ضلع، ضلع','ضلع، زاوية، ضلع','زاوية، ضلع، زاوية','زاوية، زاوية، زاوية'],answer:1,why:'تساوي ضلعين والزاوية المحصورة بينهما يحقق قاعدة ضلع–زاوية–ضلع.'},
-  {type:'mc',text:'في المثلث القائم، إذا كان الوتر ١٣ سم وأحد الضلعين القائمين ٥ سم، فإن طول الضلع القائم الآخر:',diagram:`<svg viewBox="0 0 340 190" role="img" aria-label="مثلث قائم وتره ١٣ سم وأحد ضلعيه ٥ سم"><path d="M60 155V45L280 155Z" fill="#e8f1fa" stroke="#244869" stroke-width="4"/><path d="M60 135H80V155" fill="none" stroke="#b47a23" stroke-width="3"/><text x="35" y="105" font-size="18" fill="#17263b">٥ سم</text><text x="157" y="178" font-size="18" fill="#17263b">؟</text><text x="181" y="88" font-size="18" fill="#17263b">١٣ سم</text></svg>`,options:['٨ سم','١٢ سم','١٨ سم','١٤ سم'],answer:1,why:'باستخدام فيثاغورس: الضلع الآخر² = ١٣² − ٥² = ١٦٩ − ٢٥ = ١٤٤؛ وطوله ١٢ سم.'},
-  {type:'mc',text:'قطرا شبه المنحرف المتساوي الساقين:',options:['متعامدان دائمًا','متساويان','غير متساويين دائمًا','ينصف كل منهما الآخر'],answer:1,why:'من خواص شبه المنحرف المتساوي الساقين أن قطريه متساويان.'},
-  {type:'mc',text:'مثلثان قائمان تساوى فيهما الوتر وأحد الضلعين القائمين. يتطابق المثلثان وفق قاعدة:',options:['الوتر والضلع','ثلاثة أضلاع','زاويتين وضلع','ضلعين والزاوية المحصورة'],answer:0,why:'في المثلثين القائمين، تساوي الوتر وأحد الضلعين القائمين يكفي للتطابق.'},
-  {type:'mc',text:'في الرسم، طول الوتر المجهول في مثلث قائم يساوي:',diagram:`<svg viewBox="0 0 340 190" role="img" aria-label="مثلث قائم ضلعا قائمته ٦ و٨"><path d="M70 145V45L255 145Z" fill="#e8f1fa" stroke="#244869" stroke-width="4"/><path d="M70 127H88V145" fill="none" stroke="#b47a23" stroke-width="3"/><text x="43" y="99" font-size="19" fill="#17263b">٦</text><text x="154" y="175" font-size="19" fill="#17263b">٨</text><text x="183" y="76" font-size="19" fill="#17263b">؟</text></svg>`,options:['١٠','١٢','١٤','٤'],answer:0,why:'نظرية فيثاغورس: الوتر² = ٦² + ٨² = ١٠٠؛ إذن الوتر ١٠.'},
-  {type:'mc',text:'محيط دائرة قطرها ١٠ سم، باعتبار π = ٣٫١٤، يساوي:',options:['١٥٫٧ سم','٣١٫٤ سم','٦٢٫٨ سم','٧٨٫٥ سم'],answer:1,why:'محيط الدائرة = π × القطر = ٣٫١٤ × ١٠ = ٣١٫٤ سم.'},
-  {type:'tf',text:'حجم أسطوانة نصف قطر قاعدتها نق وارتفاعها ع يساوي π نق² ع.',options:['صحيح','غير صحيح'],answer:0,why:'حجم الأسطوانة يساوي مساحة القاعدة الدائرية مضروبة في الارتفاع.'},
-
-  {type:'mc',text:'مثلثان متشابهان، معامل التشابه من الصغير إلى الكبير ٣. إذا كان ضلع الصغير ٥ سم، فالضلع المناظر في الكبير:',diagram:`<svg viewBox="0 0 360 190" role="img" aria-label="مثلث صغير ضلعه ٥ سم ومثلث مشابه مجهول الضلع المناظر"><path d="M35 150L85 65L135 150Z" fill="#e8f1fa" stroke="#244869" stroke-width="4"/><path d="M195 150L285 28L345 150Z" fill="#eaf3df" stroke="#244869" stroke-width="4"/><text x="54" y="177" font-size="17" fill="#17263b">٥ سم</text><text x="253" y="177" font-size="17" fill="#17263b">؟</text></svg>`,options:['٨ سم','١٠ سم','١٥ سم','٢٠ سم'],answer:2,why:'الضلع المناظر = ٥ × ٣ = ١٥ سم.'},
-  {type:'mc',text:'مساحة دائرة نصف قطرها ٤ سم تساوي:',options:['٨π سم²','١٢π سم²','١٦π سم²','٣٢π سم²'],answer:2,why:'مساحة الدائرة = π نق² = π × ٤² = ١٦π سم².'},
-  {type:'tf',text:'المثلث ذو الأضلاع ٥، ١٢، ١٣ مثلث قائم.',options:['صحيح','غير صحيح'],answer:0,why:'٥² + ١٢² = ٢٥ + ١٤٤ = ١٦٩ = ١٣²؛ إذن هو قائم.'},
-  {type:'mc',text:'حجم مخروط مساحة قاعدته ٢٤ سم² وارتفاعه ٩ سم يساوي:',options:['٧٢ سم³','٢١٦ سم³','٨١ سم³','٣٣ سم³'],answer:0,why:'حجم المخروط = ١⁄٣ × مساحة القاعدة × الارتفاع = ١⁄٣ × ٢٤ × ٩ = ٧٢ سم³.'},
-
- ]},
- {title:'الوحدة الرابعة: النسبة والتناسب والتحويلات الهندسية',tag:'٤',questions:[
-  {type:'tf',text:'إذا قرأ بدر ٢٠٠ صفحة في ٦ ساعات، فإن قراءة ٥٠٠ صفحة بالمعدل نفسه تستغرق ١٥ ساعة.',options:['صحيح','غير صحيح'],answer:0,why:'٥٠٠ صفحة تساوي ٢٫٥ ضعف ٢٠٠؛ لذلك الزمن ٦ × ٢٫٥ = ١٥ ساعة.'},
-  {type:'tf',text:'المربع متناظر حول نقطة التقاء قطريه.',options:['صحيح','غير صحيح'],answer:0,why:'دوران المربع نصف دورة حول مركزه يعيده إلى صورته؛ فمركزه مركز تماثل.'},
-  {type:'tf',text:'استهلاك ٣٠ لترًا لقطع ١٨٠ كم و١٦٠ لترًا لقطع ٩٦٠ كم يمثل تناسبًا عكسيًا.',options:['صحيح','غير صحيح'],answer:1,why:'النسبة ثابتة: ١٨٠ ÷ ٣٠ = ٩٦٠ ÷ ١٦٠ = ٦؛ إذن التناسب طردي.'},
-  {type:'mc',text:'سعر لعبة ٤ دنانير، ورسوم التوصيل ٦٪ من السعر. التعبير الذي يمثل التكلفة الكلية هو:',options:['٤ × ٠٫٠٦','٤ + ٠٫٠٦','٤ + ٠٫٢٤','٤ × ٠٫٢٤'],answer:2,why:'رسوم التوصيل = ٠٫٠٦ × ٤ = ٠٫٢٤ دينار؛ والتكلفة الكلية ٤ + ٠٫٢٤.'},
-  {type:'mc',text:'إذا كان س⁄٩٠ = ٧٥⁄١٥٠، فإن س يساوي:',options:['٤٥','٥','٠٫٤٥','١٨٠'],answer:0,why:'٧٥⁄١٥٠ = ١⁄٢؛ إذن س⁄٩٠ = ١⁄٢، ومنه س = ٤٥.'},
-  {type:'mc',text:'عدد ما ٣٠٪ منه يساوي ٤٥ هو:',options:['١٥','٧٥','١٥٠','٢٥٠'],answer:2,why:'إذا كان ٠٫٣ × العدد = ٤٥، فالعدد = ٤٥ ÷ ٠٫٣ = ١٥٠.'},
-  {type:'mc',text:'إذا كانت مساحة مربع (أ) ذي الضلع ٤ سم، ومربع (ب) ذي الضلع ٦ سم، فإن نسبة الزيادة المئوية في مساحة (ب) عن (أ) هي:',options:['٨٠٪','١٢٥٪','٥٠٪','٥٥٪'],answer:1,why:'المساحتان ١٦ و٣٦؛ الزيادة ٢٠، ونسبتها إلى ١٦ هي ٢٠⁄١٦ × ١٠٠٪ = ١٢٥٪.'},
-  {type:'mc',text:'صورة النقطة (−٢، −٤) بالانعكاس في نقطة الأصل هي:',options:['(٢، −٤)','(−٢، ٤)','(٢، ٤)','(−٤، ٢)'],answer:2,why:'الانعكاس في نقطة الأصل يحول (س، ص) إلى (−س، −ص)، فتكون الصورة (٢، ٤).'},
-  {type:'mc',text:'إذا كان ٣⁄٥ = س⁄٢٠، فإن س يساوي:',options:['٨','١٠','١٢','١٥'],answer:2,why:'نضرب البسط والمقام في ٤؛ فيكون س = ٣ × ٤ = ١٢.'},
-  {type:'mc',text:'صورة النقطة (−٢، ٣) بالانسحاب ٤ وحدات يمينًا ووحدة واحدة إلى أسفل هي:',options:['(٢، ٢)','(−٦، ٤)','(٢، ٤)','(−١، ٧)'],answer:0,why:'نضيف ٤ للإحداثي السيني ونطرح ١ من الصادي؛ فتكون (٢، ٢).'},
-  {type:'tf',text:'إذا زادت كمية بنسبة ٢٠٪، فإن معامل التكبير يساوي ١٫٢.',options:['صحيح','غير صحيح'],answer:0,why:'معامل الزيادة = ١ + ٠٫٢٠ = ١٫٢٠.'},
-
-  {type:'mc',text:'إذا كان ٤⁄٧ = س⁄٢١، فإن س يساوي:',options:['١٢','١٤','١٦','١٨'],answer:0,why:'المقام ٢١ يساوي ٧ × ٣؛ نضرب البسط ٤ في ٣ فنحصل على ١٢.'},
-  {type:'mc',text:'زاد سعر سلعة من ٢٠ إلى ٢٥ دينارًا. نسبة الزيادة المئوية:',options:['٢٠٪','٢٥٪','٥٪','١٢٥٪'],answer:1,why:'مقدار الزيادة ٥؛ ونسبتها = ٥ ÷ ٢٠ × ١٠٠٪ = ٢٥٪.'},
-  {type:'tf',text:'صورة النقطة (٢، −١) بالانسحاب وحدتين إلى اليسار وثلاث وحدات إلى أعلى هي (٠، ٢).',options:['صحيح','غير صحيح'],answer:0,why:'نطرح ٢ من السيني ونضيف ٣ إلى الصادي؛ فتكون الصورة (٠، ٢).'},
-  {type:'mc',text:'في مقياس رسم ١ سم يمثل ٤ كم، فإن ٣٫٥ سم تمثل:',options:['٧ كم','١٢ كم','١٤ كم','١٦ كم'],answer:2,why:'المسافة الحقيقية = ٣٫٥ × ٤ = ١٤ كم.'},
-
- ]}
-],9:[
- {title:'الوحدة الأولى: الأعداد الحقيقية والعمليات عليها',tag:'١',questions:[
-  {type:'tf',text:'√(س + ص) = √س + √ص لجميع س، ص.',options:['صحيح','غير صحيح'],answer:1,why:'الجذر لا يتوزع على الجمع بهذه الصورة؛ مثلًا √(٩ + ١٦) = ٥، بينما √٩ + √١٦ = ٧.'},
-  {type:'tf',text:'مجموعة حل المعادلة |س| = −٣ في ح هي {−٣، ٣}.',options:['صحيح','غير صحيح'],answer:1,why:'القيمة المطلقة لا تكون سالبة؛ لذلك لا يوجد حل حقيقي.'},
-  {type:'tf',text:'إذا كانت س = ٤، فإن |س − ٤| + ٧ = ٧.',options:['صحيح','غير صحيح'],answer:0,why:'|٤ − ٤| + ٧ = ٠ + ٧ = ٧.'},
-  {type:'mc',text:'الفترة التي تمثل الأعداد الحقيقية الأكبر من أو تساوي −٥ والأصغر من ٥ هي:',options:['(−٥، ٥)','[−٥، ٥)','(−٥، ٥]','[−٥، ٥]'],answer:1,why:'الطرف −٥ مشمول، والطرف ٥ غير مشمول؛ لذا الفترة [−٥، ٥).'},
-  {type:'mc',text:'الفترة التي يمثلها خط الأعداد بتظليل إلى يسار ١⁄٢ مع دائرة مفتوحة عند ١⁄٢ هي:',options:['(١⁄٢، ∞)','(−∞، ١⁄٢)','(−∞، ١⁄٢]','[١⁄٢، ∞)'],answer:1,why:'الدائرة المفتوحة تعني أن ١⁄٢ غير مشمول، والتظليل يسارها يعني القيم الأصغر منه.'},
-  {type:'mc',text:'مجموعة حل المتباينة |٢س − ١| < ٣ هي:',options:['(−١، ٢)','(−∞، −١) ∪ (٢، ∞)','[−١، ٢]','(−٢، ١)'],answer:0,why:'−٣ < ٢س − ١ < ٣، ومنه −١ < س < ٢.'},
-  {type:'mc',text:'قيمة ٨ × ٣⁄٢ − ⟦√٢٧;√٣⟧ تساوي:',options:['٩','٣','١ ١⁄٢','−١ ١⁄٢'],answer:0,why:'٨ × ٣⁄٢ = ١٢، و⟦√٢٧;√٣⟧ = √٩ = ٣؛ إذن الناتج ٩.'},
-  {type:'mc',text:'أي الأعداد الآتية غير نسبي؟',options:['√١١','٥⁄٩','١⁄√١٤٤','٠٫٣̅'],answer:0,why:'√١١ غير نسبي لأن ١١ ليس مربعًا كاملًا؛ أما الخيارات الأخرى فأعداد نسبية.'},
-  {type:'mc',text:'مجموعة حل |س| = ٧ هي:',options:['{٧}','{−٧}','{−٧، ٧}','∅'],answer:2,why:'القيمة المطلقة للعددين ٧ و−٧ تساوي ٧.'},
-  {type:'mc',text:'قيمة √١٤٤ + ∛(−٢٧) تساوي:',options:['٩','١٥','−٩','−١٥'],answer:0,why:'√١٤٤ = ١٢ و∛(−٢٧) = −٣؛ المجموع ٩.'},
-  {type:'tf',text:'العدد ٠٫١٢٥ عدد نسبي.',options:['صحيح','غير صحيح'],answer:0,why:'٠٫١٢٥ عدد عشري منتهٍ، ويساوي ⟦١;٨⟧؛ فهو نسبي.'},
-
-  {type:'mc',text:'قيمة √٤٩ − √١٦ تساوي:',options:['٣','١١','−٣','٣٣'],answer:0,why:'√٤٩ = ٧ و√١٦ = ٤؛ والفرق ٣.'},
-  {type:'mc',text:'حل المتباينة ٢س + ١ < ٧ هو:',options:['س < ٣','س > ٣','س < ٤','س > ٤'],answer:0,why:'نطرح ١ ثم نقسم على ٢: ٢س < ٦؛ إذن س < ٣.'},
-  {type:'tf',text:'كل عدد صحيح هو عدد نسبي.',options:['صحيح','غير صحيح'],answer:0,why:'كل عدد صحيح يمكن كتابته على صورة كسر مقامه ١.'},
-  {type:'mc',text:'أي الأعداد الآتية يقع بين ٢ و٣؟',options:['√٣','√٥','√١٠','√١٦'],answer:1,why:'٢² = ٤ < ٥ < ٩ = ٣²؛ إذن ٢ < √٥ < ٣.'},
-
- ]},
- {title:'الوحدة الثانية: التحليل والمعادلات',tag:'٢',questions:[
-  {type:'tf',text:'س³ − ١⁄٢٧ = (س − ١⁄٣)(س² + س⁄٣ + ١⁄٩).',options:['صحيح','غير صحيح'],answer:0,why:'هذا تحليل فرق مكعبين: أ³ − ب³ = (أ − ب)(أ² + أب + ب²).'},
-  {type:'tf',text:'س² + س + ١⁄٤ مربع كامل.',options:['صحيح','غير صحيح'],answer:0,why:'س² + س + ١⁄٤ = (س + ١⁄٢)².'},
-  {type:'tf',text:'س² + س + ١ = (س + ١)².',options:['صحيح','غير صحيح'],answer:1,why:'(س + ١)² = س² + ٢س + ١، وليس س² + س + ١.'},
-  {type:'tf',text:'مجموعة حل المعادلة س² + ٣س = ٠ هي {٠، −٣}.',options:['صحيح','غير صحيح'],answer:0,why:'نحلل: س(س + ٣) = ٠؛ إذن س = ٠ أو س = −٣.'},
-  {type:'mc',text:'تحليل (س − ١)² − ٤ هو:',options:['(س − ٣)(س + ١)','(س − ٢)(س + ١)','(س + ٣)(س − ١)','(س − ١)(س + ٤)'],answer:0,why:'فرق مربعين: (س − ١)² − ٢² = (س − ٣)(س + ١).'},
-  {type:'mc',text:'مجموعة حل المعادلة س(س − ١٢) = ١٣ هي:',options:['{١٣، −١}','{−١٣، ١}','{١٢، −١٣}','{٠، −١٢}'],answer:0,why:'س² − ١٢س − ١٣ = ٠، وتحليلها (س − ١٣)(س + ١) = ٠؛ الجذران ١٣ و−١.'},
-  {type:'mc',text:'قيمة ج التي تجعل س² − ٦س + ج مربعًا كاملًا هي:',options:['−٩','٣','٩','٣٦'],answer:2,why:'نصف معامل س هو −٣، ومربعه ٩؛ إذن س² − ٦س + ٩ = (س − ٣)².'},
-  {type:'mc',text:'تحليل س⁴ + ٠٫٠٢٧س هو:',options:['س(س + ٠٫٣)(س² − ٠٫٣س + ٠٫٠٩)','س(س − ٠٫٣)(س² + ٠٫٣س + ٠٫٠٩)','(س + ٠٫٣)(س − ٠٫٣)','س²(س + ٠٫٠٢٧)'],answer:0,why:'نأخذ س عاملًا مشتركًا، ثم نحلل س³ + ٠٫٠٢٧ باعتباره مجموع مكعبين.'},
-  {type:'mc',text:'تحليل س² − ٢٥ هو:',options:['(س − ٥)(س + ٥)','(س − ٢٥)(س + ١)','(س − ٥)²','(س + ٥)²'],answer:0,why:'فرق مربعين: س² − ٥² = (س − ٥)(س + ٥).'},
-  {type:'mc',text:'جذرا المعادلة س² − ٧س + ١٢ = ٠ هما:',options:['٢ و٦','٣ و٤','−٣ و−٤','١ و١٢'],answer:1,why:'نحلل إلى (س − ٣)(س − ٤) = ٠؛ الجذران ٣ و٤.'},
-  {type:'tf',text:'المعادلة س² + ٤ = ٠ لها حلان حقيقيان.',options:['صحيح','غير صحيح'],answer:1,why:'س² = −٤، ولا يوجد عدد حقيقي مربعه −٤.'},
-
-  {type:'mc',text:'تحليل س² + ٩س + ٢٠ هو:',options:['(س + ٤)(س + ٥)','(س − ٤)(س − ٥)','(س + ٢)(س + ١٠)','(س − ٤)(س + ٥)'],answer:0,why:'عددان حاصل ضربهما ٢٠ ومجموعهما ٩ هما ٤ و٥.'},
-  {type:'mc',text:'حل المعادلة س² = ٤٩ هو:',options:['{٧}','{−٧}','{−٧، ٧}','{٤٩}'],answer:2,why:'الجذران التربيعيان للعدد ٤٩ هما ٧ و−٧.'},
-  {type:'tf',text:'المعادلة س² − ٦س + ٩ = ٠ لها حل واحد هو س = ٣.',options:['صحيح','غير صحيح'],answer:0,why:'س² − ٦س + ٩ = (س − ٣)²؛ إذن الجذر المكرر س = ٣.'},
-  {type:'mc',text:'حل المعادلة (س − ٢)(س + ٥) = ٠ هو:',options:['{٢، ٥}','{−٢، ٥}','{٢، −٥}','{−٢، −٥}'],answer:2,why:'نجعل كل عامل صفرًا؛ س = ٢ أو س = −٥.'},
-
- ]},
- {title:'الوحدة الثالثة: الحدوديات النسبية والهندسة الإحداثية',tag:'٣',questions:[
-  {type:'tf',text:'⟦س − ص;ص − س⟧ = −١، بشرط س ≠ ص.',options:['صحيح','غير صحيح'],answer:0,why:'ص − س = −(س − ص)، لذا قيمة الكسر −١ متى كان المقام غير صفر.'},
-  {type:'tf',text:'إذا كان أ(١، ٢) وب(١، −٥)، فإن القطعة أ ب توازي محور السينات.',options:['صحيح','غير صحيح'],answer:1,why:'الإحداثي السيني ثابت؛ القطعة رأسية وتوازي محور الصادات.'},
-  {type:'mc',text:'إذا كان منتصف أ ب هو (٣، ٥)، وكانت أ(−١، ٣)، فإن ب تساوي:',diagram:`<svg viewBox="0 0 420 190" role="img" aria-label="مستقيم إحداثي يوضح أ ومنتصف أ ب والنقطة ب"><path d="M48 158H390M70 172V18" stroke="#315778" stroke-width="2"/><path d="M78 130L210 88L342 46" fill="none" stroke="#b47a23" stroke-width="4"/><circle cx="78" cy="130" r="7" fill="#244869"/><circle cx="210" cy="88" r="7" fill="#b47a23"/><circle cx="342" cy="46" r="8" fill="#fff" stroke="#244869" stroke-width="3"/><text x="50" y="119" font-size="15" fill="#17263b">أ (−١، ٣)</text><text x="178" y="76" font-size="15" fill="#17263b">م (٣، ٥)</text><text x="343" y="31" font-size="15" fill="#17263b">ب (؟)</text></svg>`,options:['(٧، ٧)','(٥، ٣)','(−٧، −٧)','(٢، ٤)'],answer:0,why:'من صيغة المنتصف: (−١ + س)⁄٢ = ٣ فيكون س = ٧، و(٣ + ص)⁄٢ = ٥ فيكون ص = ٧.'},
-  {type:'mc',text:'ناتج ⟦٢س;س + ٢⟧ × ⟦٣س + ٦;س²⟧ يساوي:',options:['٦⁄س','س⁄٦','٦س','٣⁄س'],answer:0,why:'٣س + ٦ = ٣(س + ٢)، وبعد الاختصار يكون الناتج ٦⁄س.'},
-  {type:'mc',text:'ناتج ⟦٣س;س + ٢⟧ + ⟦٤;س + ٢⟧ يساوي:',options:['(٣س + ٤)⁄(س + ٢)','٣س + ٤','٧⁄(س + ٢)','(٣س − ٤)⁄(س − ٢)'],answer:0,why:'للكسرين المقام نفسه؛ نجمع البسطين ونبقي المقام.'},
-  {type:'mc',text:'ناتج ⟦س²;س − ٢⟧ − ⟦٤;س − ٢⟧، حيث س ≠ ٢، يساوي:',options:['س + ٢','س − ٢','س² − ٤','١'],answer:0,why:'(س² − ٤)⁄(س − ٢) = ((س − ٢)(س + ٢))⁄(س − ٢) = س + ٢.'},
-  {type:'mc',text:'المسافة بين النقطتين (٣، ٠) و(١، ٠) تساوي:',options:['٤ وحدات','٢ وحدتان','√٢ وحدتين','−٢ وحدتين'],answer:1,why:'النقطتان على محور السينات؛ المسافة = |٣ − ١| = ٢.'},
-  {type:'mc',text:'إذا كان أ(١، ٢) وب(١، −٥)، فإن المستقيم أ ب يوازي:',options:['محور الصادات','محور السينات','المستقيم ص = س','لا يوازي أي محور'],answer:0,why:'لأن الإحداثي السيني للنقطتين يساوي ١؛ المستقيم رأسي وموازٍ لمحور الصادات.'},
-  {type:'mc',text:'قيمة ⟦س² − ٩;س − ٣⟧ عندما س = ٥ تساوي:',options:['٢','٥','٨','١٦'],answer:2,why:'نحلل البسط: (س − ٣)(س + ٣)، ثم نختصر؛ عند س = ٥ تكون القيمة ٨.'},
-  {type:'mc',text:'منتصف القطعة بين أ(٢، ٤) وب(٦، ٨) هو:',options:['(٤، ٦)','(٨، ١٢)','(٢، ٢)','(٣، ٤)'],answer:0,why:'الإحداثيان المتوسطان: ((٢ + ٦) ÷ ٢، (٤ + ٨) ÷ ٢) = (٤، ٦).'},
-  {type:'tf',text:'المستقيم المار بالنقطتين (٢، ١) و(٢، ٥) يوازي محور الصادات.',options:['صحيح','غير صحيح'],answer:0,why:'الإحداثي السيني ثابت ويساوي ٢؛ إذن المستقيم رأسي وموازٍ لمحور الصادات.'},
-
-  {type:'mc',text:'بسّط الكسر ⟦س² − ١٦;س − ٤⟧، حيث س ≠ ٤:',options:['س − ٤','س + ٤','س² + ٤','١'],answer:1,why:'س² − ١٦ = (س − ٤)(س + ٤)، ثم نختصر العامل المشترك س − ٤.'},
-  {type:'mc',text:'المسافة بين النقطتين (−٢، ٣) و(٤، ٣) تساوي:',options:['٢','٤','٦','٧'],answer:2,why:'لهما الإحداثي الصادي نفسه؛ المسافة = |٤ − (−٢)| = ٦.'},
-  {type:'tf',text:'المستقيم المار بالنقطتين (١، ٢) و(٥، ٢) يوازي محور السينات.',options:['صحيح','غير صحيح'],answer:0,why:'الإحداثيان الصاديان متساويان؛ لذلك يكون المستقيم أفقيًا وموازيًا لمحور السينات.'},
-  {type:'mc',text:'قيمة ⟦س + ٢;س⟧ عند س = ٤ تساوي:',options:['⟦١;٢⟧','١','⟦٣;٢⟧','٦'],answer:2,why:'بالتعويض: (٤ + ٢) ÷ ٤ = ٦⁄٤ = ٣⁄٢.'},
-
- ]},
- {title:'الوحدة الرابعة: هندسة التحويلات — الإحصاء والاحتمال',tag:'٤',questions:[
-  {type:'tf',text:'الدوران تحويل هندسي يحافظ على الأبعاد.',options:['صحيح','غير صحيح'],answer:0,why:'الدوران يحافظ على أطوال الأضلاع وقياسات الزوايا.'},
-  {type:'tf',text:'التكبير لا يحتوي نقاطًا صامدة.',options:['صحيح','غير صحيح'],answer:1,why:'مركز التكبير نقطة صامدة؛ تبقى صورتها هي النقطة نفسها.'},
-  {type:'tf',text:'مكعب مرقم من ١ إلى ٦: فوز لاعب بالأعداد الأولية وفوز الآخر بالأعداد الزوجية لعبة عادلة.',options:['صحيح','غير صحيح'],answer:0,why:'الأعداد الأولية {٢، ٣، ٥} والزوجية {٢، ٤، ٦}؛ لكل لاعب ٣ نواتج من ٦.'},
-  {type:'mc',text:'مثلث أطوال أضلاعه ٥ سم و٦ سم و٣ سم. محيط صورته بتكبير معاملُه ٢ يساوي:',diagram:`<svg viewBox="0 0 360 190" role="img" aria-label="مثلث بأطوال أضلاع ٣ و٥ و٦ سنتيمترات"><path d="M55 158L135 30L305 158Z" fill="#e8f1fa" stroke="#244869" stroke-width="4"/><text x="72" y="98" font-size="18" fill="#17263b">٥ سم</text><text x="213" y="96" font-size="18" fill="#17263b">٦ سم</text><text x="169" y="180" font-size="18" fill="#17263b">٣ سم</text></svg>`,options:['١٤ سم','٢٨ سم','٢٤ سم','٧ سم'],answer:1,why:'محيط المثلث الأصلي ١٤ سم؛ وعند التكبير بمعامل ٢ يصبح المحيط ٢٨ سم.'},
-  {type:'mc',text:'مركز الفئة الثالثة في الجدول: الفئة ١٤–١٨، ١٨–٢٢، ٢٢–٢٦، ٢٦–٣٠ هو:',options:['١٨','٢٠','٢٤','٢٢'],answer:2,why:'الفئة الثالثة ٢٢–٢٦؛ مركزها (٢٢ + ٢٦) ÷ ٢ = ٢٤.'},
-  {type:'mc',text:'إذا كان مركَزا فئتين متتاليتين ١٥ و٢٥، فإن طول الفئة يساوي:',options:['١٠','١٥','٢٠','٢٥'],answer:0,why:'الفرق بين مركزي فئتين متتاليتين يساوي طول الفئة: ٢٥ − ١٥ = ١٠.'},
-  {type:'mc',text:'إذا كان احتمال وقوع حدث ٥⁄١٣، فإن نسبة الترجيح لصالح الحدث هي:',options:['٥ : ٨','٨ : ٥','٥ : ١٣','١٣ : ٥'],answer:0,why:'عدد النواتج الملائمة ٥، وغير الملائمة ١٣ − ٥ = ٨؛ فالترجيح لصالحه ٥ : ٨.'},
-  {type:'mc',text:'عند رمي مكعب أرقام من ١ إلى ٦، ترجيح ظهور عدد يقبل القسمة على ٣ هو:',options:['١ : ٢','٢ : ١','١ : ٣','٣ : ١'],answer:0,why:'النواتج الملائمة {٣، ٦} وعددها ٢، وغير الملائمة ٤؛ النسبة ٢ : ٤ وتبسط إلى ١ : ٢.'},
-  {type:'mc',text:'صورة النقطة (−٣، ٢) بالانعكاس في محور الصادات هي:',options:['(٣، ٢)','(−٣، −٢)','(٣، −٢)','(٢، −٣)'],answer:0,why:'الانعكاس في محور الصادات يغيّر إشارة الإحداثي السيني فقط.'},
-  {type:'mc',text:'احتمال ظهور عدد أكبر من ٤ عند رمي مكعب أرقام من ١ إلى ٦ يساوي:',options:['⟦١;٦⟧','⟦١;٣⟧','⟦٢;٣⟧','⟦٥;٦⟧'],answer:1,why:'النواتج الملائمة ٥ و٦؛ إذن الاحتمال ٢⁄٦ = ١⁄٣.'},
-  {type:'tf',text:'المتوسط الحسابي للبيانات ٣، ٥، ٧ يساوي ٥.',options:['صحيح','غير صحيح'],answer:0,why:'(٣ + ٥ + ٧) ÷ ٣ = ١٥ ÷ ٣ = ٥.'},
-
-  {type:'mc',text:'احتمال ظهور عدد زوجي عند رمي مكعب أرقام من ١ إلى ٦ يساوي:',options:['⟦١;٦⟧','⟦١;٣⟧','⟦١;٢⟧','⟦٢;٣⟧'],answer:2,why:'الأعداد الزوجية ٢ و٤ و٦؛ الاحتمال ٣⁄٦ = ١⁄٢.'},
-  {type:'mc',text:'صورة النقطة (٣، ١) بدوران ١٨٠° حول نقطة الأصل هي:',options:['(−٣، −١)','(٣، −١)','(−٣، ١)','(١، ٣)'],answer:0,why:'الدوران ١٨٠° حول الأصل يحول (س، ص) إلى (−س، −ص).'},
-  {type:'tf',text:'مركز التماثل الدوراني لمتوازي الأضلاع هو نقطة تقاطع قطريه.',options:['صحيح','غير صحيح'],answer:0,why:'ينطبق متوازي الأضلاع على نفسه عند دوران ١٨٠° حول نقطة تقاطع قطريه.'},
-  {type:'mc',text:'إذا كان متوسط ٤ أعداد يساوي ١٢، فإن مجموعها يساوي:',options:['٣','١٦','٤٨','١٢٤'],answer:2,why:'المجموع = المتوسط × عدد القيم = ١٢ × ٤ = ٤٨.'},
-
- ]}
-]};
-let units=[];
-let activeGrade=0;
-const screens=['home','grades','index','play','finish'];let activeUnit=0,position=0,score=0,streak=0,locked=false;
-const $=id=>document.getElementById(id);function digits(n){return String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])}
-function display(name){screens.forEach(s=>$(s).classList.toggle('hidden',s!==name));$('bottomNav').classList.toggle('hidden',name==='home'||name==='finish'||name==='grades');window.scrollTo({top:0,behavior:'smooth'})}
-function showHome(){display('home')}function showGrades(){renderGrades();display('grades')}function renderGrades(){$('gradeList').innerHTML=[6,7,8,9].map(g=>`<button class="grade-card" onclick="selectGrade(${g})">الصف ${digits(g)}<span>رياضيات — مراجعة الوحدات</span></button>`).join('')}function selectGrade(g){activeGrade=g;units=gradeUnits[g];$('gradePageTitle').textContent=`رياضيات الصف ${digits(g)} — أ/ حميد العجة`;showIndex()}function showIndex(){if(!activeGrade){showGrades();return}renderUnits();display('index')}
-function renderUnits(){$('unitList').innerHTML=units.map((u,i)=>`<button class="unit-card" onclick="startUnit(${i})"><span class="unit-num">${digits(i+1)}</span><span><strong>${u.title}</strong><small>${digits(u.questions.length)} أسئلة موضوعية</small></span></button>`).join('')}
-function startUnit(i){activeUnit=i;position=0;score=0;streak=0;renderQuestion();display('play')}
-function renderFractions(value){
- let s=String(value).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- s=s.replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
- s=s.replace(/\(([−-]?[٠-٩]+(?:[٫.,][٠-٩]+)?)\s*،\s*([−-]?[٠-٩]+(?:[٫.,][٠-٩]+)?)\)/g,(m,x,y)=>{const value=v=>{const neg=/^[−-]/.test(v),n=neg?v.slice(1):v;return `<span class=\"coord-value\" dir=\"ltr\"><span>${n}</span>${neg?'<span class=\"coord-sign\">−</span>':''}</span>`};return `<span class=\"coordinate-pair\" dir=\"rtl\">${value(x)}<span class=\"coordinate-comma\">،</span>${value(y)}</span>`});
- s=s.replace(/[⅓⅔½¼¾⅛⅜⅝⅞⅕⅖⅗⅘⅙⅚⅐⅑⅒]/g,c=>({'⅓':'١⁄٣','⅔':'٢⁄٣','½':'١⁄٢','¼':'١⁄٤','¾':'٣⁄٤','⅛':'١⁄٨','⅜':'٣⁄٨','⅝':'٥⁄٨','⅞':'٧⁄٨','⅕':'١⁄٥','⅖':'٢⁄٥','⅗':'٣⁄٥','⅘':'٤⁄٥','⅙':'١⁄٦','⅚':'٥⁄٦','⅐':'١⁄٧','⅑':'١⁄٩','⅒':'١⁄١٠'}[c]));
- s=s.replace(/([٠-٩]+)\s+([٠-٩]+)⁄([٠-٩]+)/g,'<span class=\"mixed-number\" dir=\"ltr\"><span class=\"whole-number\" dir=\"rtl\">$1</span><span class=\"frac\"><span>$2</span><span>$3</span></span></span>');
- s=s.replace(/([٠-٩]+)\s+⟦([^;⟦]+);([^⟧]+)⟧/g,'<span class=\"mixed-number\" dir=\"ltr\"><span class=\"whole-number\" dir=\"rtl\">$1</span><span class=\"frac\"><span>$2</span><span>$3</span></span></span>');
- s=s.replace(/⟦([^;⟦]+);([^⟧]+)⟧/g,'<span class=\"frac\"><span>$1</span><span>$2</span></span>');
- s=s.replace(/\(([^()]+)\)\s*[\/⁄]\s*\(([^()]+)\)/g,'<span class="frac"><span>$1</span><span>$2</span></span>');
- s=s.replace(/([٠-٩]+)\s*[\/⁄]\s*\(([^()]+)\)/g,'<span class="frac"><span>$1</span><span>$2</span></span>');
- s=s.replace(/([√∛∜])\\(([^()]+)\\)/g,'<span class=\"radical\"><span class=\"radical-mark\">$1</span><span class=\"radicand\">$2</span></span>');
- s=s.replace(/([√∛∜])([٠-٩]+|[ء-ي](?:²|³|⁴|⁵|⁶|⁷|⁸|⁹|⁰)?)/g,'<span class=\"radical\"><span class=\"radical-mark\">$1</span><span class=\"radicand\">$2</span></span>');
- s=s.replace(/\\(([^()]+)\\)⁄\\(([^()]+)\\)/g,'<span class=\"frac\"><span>$1</span><span>$2</span></span>');
- s=s.replace(/((?:[٠-٩]+|[ء-ي](?:²|³|⁴|⁵|⁶|⁷|⁸|⁹|⁰)?))⁄((?:[٠-٩]+|[ء-ي](?:²|³|⁴|⁵|⁶|⁷|⁸|⁹|⁰)?))/g,'<span class=\"frac\"><span>$1</span><span>$2</span></span>');
- s=s.replace(/([٠-٩]+)\s*π\s*(سم)([²³]?)/g,'<span class="pi-measure" dir="rtl"><span class="pi-number" dir="ltr">$1</span><span class="pi-symbol" dir="ltr">π</span><span class="pi-unit" dir="rtl">$2$3</span></span>');
- s=s.replace(/([−-]?[٠-٩]+(?:[.,٫٬][٠-٩]+)?)\s+(سم|مم)([²³]?)/g,'<span class=\"measure-pair\" dir=\"rtl\"><span class=\"measure-number\" dir=\"ltr\">$1</span><span class=\"measure-unit\" dir=\"rtl\">$2$3</span></span>');
- s=s.replace(/(\([^()]+\)|[٠-٩]+(?:[.,٫٬][٠-٩]+)?|[ء-يA-Za-z]+)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g,(m,base,power)=>`<span class="power" dir="rtl"><span class="power-base" dir="${/^[٠-٩]/.test(base)?'ltr':'rtl'}">${base}</span><sup>${[...power].map(c=>({'⁰':'٠','¹':'١','²':'٢','³':'٣','⁴':'٤','⁵':'٥','⁶':'٦','⁷':'٧','⁸':'٨','⁹':'٩'}[c])).join('')}</sup></span>`);
- return s
-}
-function renderQuestion(){const unit=units[activeUnit],q=unit.questions[position];locked=false;$('topicTag').textContent=`📘 ${unit.tag} — ${unit.title}`;$('qCount').textContent=`السؤال ${digits(position+1)} من ${digits(unit.questions.length)}`;$('scoreNow').textContent=digits(score);$('streakNow').textContent=digits(streak);$('progressBar').style.width=`${((position+1)/unit.questions.length)*100}%`;$('kindTag').textContent=q.type==='tf'?'صح أم خطأ':'اختيار من متعدد';$('questionText').innerHTML=renderFractions(q.text);$('questionFigure').innerHTML=q.diagram||'';$('questionFigure').classList.toggle('hidden',!q.diagram);$('feedback').className='feedback';$('feedback').textContent='';$('choices').innerHTML=q.options.map((o,i)=>q.type==='tf'?`<button class="answer tf-answer" onclick="chooseAnswer(${i})">${i===0?'✓ ':'✕ '}${renderFractions(o)}</button>`:`<button class="answer mc-answer" onclick="chooseAnswer(${i})"><span class="choice-letter">${'أبجد'[i]}</span><span class="choice-content">${renderFractions(o)}</span></button>`).join('');$('nextBtn').disabled=true;$('backBtn').disabled=position===0}
-function chooseAnswer(i){if(locked)return;locked=true;const q=units[activeUnit].questions[position],buttons=[...document.querySelectorAll('.answer')],ok=i===q.answer;buttons.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');else if(j===i&&!ok)b.classList.add('wrong')});if(ok){score++;streak++;celebrateFireworks()}else streak=0;$('scoreNow').textContent=digits(score);$('streakNow').textContent=digits(streak);const f=$('feedback');f.className='feedback show';f.style.background=ok?'#e8f3e3':'#fff0e8';f.style.color=ok?'#205b31':'#8b3d2d';f.innerHTML=`${ok?'إجابة صحيحة! أحسنت 🌟':'الإجابة الصحيحة: '+renderFractions(q.options[q.answer])}<br>${renderFractions(q.why)}`;$('nextBtn').disabled=false}
-function celebrateFireworks(){const layer=document.createElement('div');layer.className='fireworks';const colors=['#ffd43b','#ff477e','#36e0c2','#9570ff','#ffffff','#ff8a38','#70dd4b'];const centers=[[50,30],[22,48],[78,48]];centers.forEach(([cx,cy],burstIndex)=>{const delay=burstIndex*.12;const flash=document.createElement('span');flash.className='firework-flash';flash.style.left=cx+'%';flash.style.top=cy+'%';flash.style.setProperty('--delay',delay+'s');layer.appendChild(flash);for(let i=0;i<30;i++){const spark=document.createElement('i');spark.className='firework-spark';spark.style.left=cx+'%';spark.style.top=cy+'%';spark.style.setProperty('--spark',colors[Math.floor(Math.random()*colors.length)]);spark.style.setProperty('--delay',(delay+Math.random()*.12)+'s');const angle=(Math.PI*2*i/30)+Math.random()*.12,distance=75+Math.random()*145;spark.style.setProperty('--dx',Math.cos(angle)*distance+'px');spark.style.setProperty('--dy',Math.sin(angle)*distance+'px');layer.appendChild(spark)}});document.body.appendChild(layer);setTimeout(()=>layer.remove(),2300)}
-function nextQuestion(){if($('play').classList.contains('hidden'))return;if(!locked){toast('اختر إجابتك أولاً');return}if(position<units[activeUnit].questions.length-1){position++;renderQuestion();window.scrollTo({top:0,behavior:'smooth'})}else finishUnit()}
-function previousQuestion(){if($('play').classList.contains('hidden'))return;if(position>0){position--;renderQuestion()}}
-function finishUnit(){display('finish');$('finalScore').textContent=`${digits(score)} / ${digits(units[activeUnit].questions.length)}`;const rate=score/units[activeUnit].questions.length;$('stars').textContent=rate>=.85?'⭐⭐⭐':rate>=.6?'⭐⭐☆':'⭐☆☆';$('scoreSummary').textContent=`أجبت إجابة صحيحة عن ${digits(score)} من ${digits(units[activeUnit].questions.length)} سؤالًا في ${units[activeUnit].title}.`}
-function restartUnit(){startUnit(activeUnit)}function speak(text){if(!('speechSynthesis'in window)){toast('ميزة القراءة الصوتية غير متاحة في هذا المتصفح');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ar';u.rate=.88;speechSynthesis.speak(u)}function speakCurrent(){const q=units[activeUnit].questions[position];speak(q.text+' . '+q.options.join(' . '))}
-function toggleFullscreen(){if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.()}
-function openModal(title,html){$('modalTitle').textContent=title;$('modalBody').innerHTML=html;$('modalWrap').classList.remove('hidden')}
-function closeModal(){$('modalWrap').classList.add('hidden')}
-function gameUrl(){return location.href.split('#')[0]}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function openShare(){const url=gameUrl(),qr='https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data='+encodeURIComponent(url);openModal('مشاركة اللعبة',`<input id="shareUrl" class="share-url" readonly value="${escapeHtml(url)}"><img class="qr" src="${qr}" alt="رمز QR لرابط اللعبة" onerror="this.style.display='none'"><p class="modal-hint">امسح الرمز لفتح اللعبة على جهاز آخر، أو انسخ الرابط وشاركه.</p><div class="modal-actions"><button class="modal-action" onclick="shareNative()">إرسال الرابط 🔗</button><button class="modal-action" onclick="copyGameLink()">نسخ الرابط 📋</button><button class="modal-action" onclick="shareWhatsapp()">واتساب 💬</button></div>`)}
-async function copyGameLink(){try{await navigator.clipboard.writeText(gameUrl());toast('تم نسخ رابط اللعبة')}catch{$('shareUrl')?.select();document.execCommand('copy');toast('تم نسخ الرابط')}}
-async function shareNative(){const data={title:'لعبة مراجعات الرياضيات — الصفوف ٦ إلى ٩',text:'جرب لعبة مراجعات الرياضيات واختر الصف من السادس إلى التاسع',url:gameUrl()};if(navigator.share){try{await navigator.share(data)}catch{}}else copyGameLink()}
-function shareWhatsapp(){location.href='https://wa.me/?text='+encodeURIComponent('لعبة مراجعات الرياضيات للصف السابع: '+gameUrl())}
-function openInstall(){openModal('تثبيت اللعبة كتطبيق 📲','<h3>على iPhone أو iPad</h3><ol class="install-steps"><li>افتح رابط اللعبة في Safari.</li><li>اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية».</li><li>اضغط «إضافة»؛ ستظهر اللعبة بأيقونتها وتفتح بملء الشاشة.</li></ol><h3>على Android</h3><ol class="install-steps"><li>افتح اللعبة في Chrome.</li><li>افتح القائمة ⋮ واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li></ol>')}
-function changeZoom(delta){let z=1;try{z=Number(localStorage.getItem('grades-zoom')||1)}catch{};z=Math.max(.8,Math.min(1.25,z+delta));document.body.style.zoom=z;try{localStorage.setItem('grades-zoom',String(z))}catch{};toast(`حجم العرض ${digits(Math.round(z*100))}٪`)}
-function resetGame(){if(confirm('إعادة تحميل اللعبة والبدء من جديد؟'))location.reload()}
-let toastTimer;function toast(t){const el=$('toast');el.textContent=t;el.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add('hidden'),1700)}
-const magicThemes=['violet','ocean','rose','emerald','gold'];function cycleMagic(){const current=document.body.dataset.magic||'violet',next=magicThemes[(magicThemes.indexOf(current)+1)%magicThemes.length];document.body.dataset.magic=next;try{localStorage.setItem('grades-magic-theme',next)}catch{};toast('تغيّرت لوحة الألوان ✨')};try{document.body.dataset.magic=localStorage.getItem('grades-magic-theme')||'violet'}catch{document.body.dataset.magic='violet'}
-try{document.body.style.zoom=localStorage.getItem('grades-zoom')||1}catch{}
-const rotatingAyat=[
- {text:'﴿ وَاصْبِرْ عَلَىٰ مَا يَقُولُونَ وَاهْجُرْهُمْ هَجْرًا جَمِيلًا ﴾',ref:'سورة المزمل — الآية ١٠'},
- {text:'﴿ وَلَوْلَا أَنْ ثَبَّتْنَاكَ لَقَدْ كِدْتَ تَرْكَنُ إِلَيْهِمْ شَيْئًا قَلِيلًا ﴾',ref:'سورة الإسراء — الآية ٧٤'},
- {text:'﴿ اللَّهُ الَّذِي أَنْزَلَ الْكِتَابَ بِالْحَقِّ وَالْمِيزَانَ وَمَا يُدْرِيكَ لَعَلَّ السَّاعَةَ قَرِيبٌ ﴾',ref:'سورة الشورى — الآية ١٧'},
- {text:'﴿ وَقُلْ رَبِّ اغْفِرْ وَارْحَمْ وَأَنْتَ خَيْرُ الرَّاحِمِينَ ﴾',ref:'سورة المؤمنون — الآية ١١٨'},
- {text:'﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِمَنْ دَخَلَ بَيْتِيَ مُؤْمِنًا وَلِلْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ وَلَا تَزِدِ الظَّالِمِينَ إِلَّا تَبَارًا ﴾',ref:'سورة نوح — الآية ٢٨'},
- {text:'﴿ رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ ﴾',ref:'سورة إبراهيم — الآية ٤١'}
-];let rotatingAyahIndex=0;function rotateAyah(){if($('home').classList.contains('hidden'))return;const box=$('verseDisplay');box.classList.add('ayah-fade');setTimeout(()=>{rotatingAyahIndex=(rotatingAyahIndex+1)%rotatingAyat.length;$('verseText').textContent=rotatingAyat[rotatingAyahIndex].text;$('verseRef').textContent=rotatingAyat[rotatingAyahIndex].ref;box.classList.remove('ayah-fade')},450)}setInterval(rotateAyah,7000);
-if("serviceWorker" in navigator && location.protocol!=="file:")window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));
-showHome();
-</script>
-</body>
-</html>
+const D={"السادس": {"الوحدة الثانية: الهندسة": [["t", "القطر هو قطعة مستقيمة تمر بالمركز ويقع طرفاها على الدائرة.", 1, "هذا هو تعريف قطر الدائرة."], ["t", "في الشكل المقابل ، ق(ل [h:و] ك) = ١١٥°", 0, "ل [h:و] ك تقابل هـ [h:و] م بالرأس ، إذن ق(ل [h:و] ك) = ٦٥°", "img:q2"], ["t", "مجموع قياسات زوايا الشكل الرباعي = ١٨٠°", 0, "مجموع قياسات زوايا الشكل الرباعي = ٣٦٠°"], ["t", "الشكل المقابل يمثّل مضلعًا.", 0, "المضلع شكل مغلق أضلاعه قطع مستقيمة ، وأركان هذا الشكل منحنية.", "img:q4"], ["t", "الحركة التي أجريت على الشكل (I) لتحصل على الشكل (II) هي إزاحة.", 1, "انتقل الشكل دون أن يتغير اتجاهه أو يدور أو ينقلب.", "img:q5"], ["t", "الشكل المقابل يمثّل شبه منحرف.", 1, "شكل رباعي فيه ضلعان فقط متوازيان.", "img:q6"], ["m", "في الشكل المقابل ق(ل [h:م] هـ) =", ["٢٠°", "٧٠°", "١٦٠°", "١٨٠°"], 2, "ق(ل [h:م] هـ) = ١٨٠° − ٢٠° = ١٦٠° (زاويتان متجاورتان على مستقيم)", "img:q23"], ["m", "في الشكل المقابل ق(س [h:ل] ع) =", ["٩٠°", "٥٥°", "١٣٥°", "٣٥°"], 2, "مجموع زوايا الشكل الرباعي = ٣٦٠° ، ٣٦٠° − (٩٠° + ٩٠° + ٤٥°) = ١٣٥°", "img:q24"], ["m", "الشكل الذي ليس له خط تناظر مما يلي هو:", ["img:q25a", "img:q25b", "img:q25c", "img:q25d"], 3, "متوازي الأضلاع (غير المستطيل وغير المعين) ليس له خط تناظر."], ["m", "الشكل الرباعي الذي لا يمثّل متوازي أضلاع هو:", ["img:q26a", "img:q26b", "img:q26c", "img:q26d"], 1, "شبه المنحرف فيه ضلعان فقط متوازيان."], ["m", "في الشكل المقابل قيمة (أ) =", ["٤٠°", "٥٠°", "٩٠°", "١٨٠°"], 1, "أ + ٤٠° = ٩٠° (لأن ٤٠° تقابل بالرأس الزاوية المجاورة لـ أ) ، إذن أ = ٥٠°", "img:q27"], ["m", "في الشكل المقابل ، إذا كان أ و د هـ متوازي أضلاع ، فإن ق([h:هـ]) =", ["٣٠°", "٤٠°", "٧٠°", "١١٠°"], 3, "في Δ و ب جـ: ق(ب [h:و] جـ) = ١٨٠° − (٣٠° + ٤٠°) = ١١٠° ، ق(أ [h:و] د) = ١١٠° (بالتقابل بالرأس) ، ق([h:هـ]) = ق([h:و]) = ١١٠° (زاويتان متقابلتان في متوازي الأضلاع)", "img:q28"], ["m", "في الشكل المقابل ، [l:أ ب] ، [l:جـ د] متقاطعان في النقطة م. ق(أ [h:م] د) + ق(جـ [h:م] ب) يساوي:", ["٣٠°", "٦٠°", "١٨٠°", "١٠٠°"], 1, "ق(أ [h:م] د) = ١٨٠° − ١٥٠° = ٣٠° ، ق(جـ [h:م] ب) = ٣٠° ، والمجموع = ٦٠°", "img:q29"], ["m", "في الشكل المقابل ، إذا كان ق([h:أ]) = ٦٠° فإن ق([h:ب]) + ق([h:جـ]) يساوي:", ["١٢٠°", "١٨٠°", "٢٢٠°", "٢٤٠°"], 0, "١٨٠° − ٦٠° = ١٢٠° (مجموع قياسات زوايا المثلث = ١٨٠°)", "img:q30"], ["m", "في الشكل المقابل ، إذا كان س ص ع ل متوازي أضلاع ، فإن ق([h:س]) =", ["٣٦٠°", "١٨٠°", "١٠٥°", "٧٥°"], 3, "الزاويتان المتتاليتان في متوازي الأضلاع متكاملتان: ١٨٠° − ١٠٥° = ٧٥°", "img:q31"]], "الوحدة الثالثة: نظرية الأعداد وإدراك مفهوم الكسور": [["t", "(٠,٣)^٢ = ٠,٠٩", 1, "٠,٣ × ٠,٣ = ٠,٠٩"], ["t", "العامل المشترك الأكبر للأعداد ٨ ، ٢٤ ، ٣٦ هو ٨", 0, "العدد ٨ ليس عاملًا للعدد ٣٦ ، والعامل المشترك الأكبر هو ٤"], ["t", "٤^٢ = ٨", 0, "٤^٢ = ٤ × ٤ = ١٦"], ["t", "العدد ٣٣٣ يقبل القسمة على ٩", 1, "مجموع أرقامه ٣ + ٣ + ٣ = ٩ ، وهو يقبل القسمة على ٩"], ["t", "المضاعف المشترك الأصغر للعددين ٩ ، ١٥ في صورة عوامل أولية هو ٥ × ٣^٢", 1, "٩ = ٣^٢ ، ١٥ = ٣ × ٥ ، إذن م.م.أ = ٥ × ٣^٢ = ٤٥"], ["t", "{٢/٣} ، {١٨/٢٧} كسران متكافئان", 1, "{١٨/٢٧} = {١٨ ÷ ٩/٢٧ ÷ ٩} = {٢/٣}"], ["t", "{١٣/٤} = ٣,٢٥", 1, "{١٣/٤} = {٣ ١/٤} = ٣,٢٥"], ["t", "{٤/٥} = ٠,٦", 0, "{٤/٥} = {٨/١٠} = ٠,٨"], ["t", "{٧ ١/٨} = ٧,١٢٥", 1, "{١/٨} = ٠,١٢٥ ، إذن {٧ ١/٨} = ٧,١٢٥"], ["t", "{٩/١٢} < {٣/٤}", 0, "{٩/١٢} = {٣/٤} ، فالكسران متساويان"], ["t", "إذا كانت ٣٦ في صورة عوامل أولية تساوي س × س × ص × ص ، فإن قيم كلٍّ من س ، ص هي ٢ ، ٣", 1, "٣٦ = ٢ × ٢ × ٣ × ٣"], ["m", "العدد ٧٢٨ يقبل القسمة على:", ["٤", "٣", "٦", "٩"], 0, "العدد المكوّن من آخر رقمين ٢٨ يقبل القسمة على ٤ ، ومجموع الأرقام ١٧ لا يقبل القسمة على ٣"], ["m", "١٠ × ١٠ × ١٠ × ١٠ =", ["٤ × ١٠", "١٠^٤", "٤^١٠", "١٠٠"], 1, "العدد ١٠ مضروب في نفسه ٤ مرات = ١٠^٤"], ["m", "المضاعف المشترك الأصغر (م.م.أ) للعددين ٦ ، ٩ هو:", ["٦", "٩", "١٨", "٥٤"], 2, "مضاعفات ٦: ٦ ، ١٢ ، ١٨ ، … ومضاعفات ٩: ٩ ، ١٨ ، …"], ["m", "٤٠ =", ["٥^٢ × ٢", "٢^٣ × ٥", "٥^٣ × ٢^٣", "٣^٥ × ٢"], 1, "٤٠ = ٢ × ٢ × ٢ × ٥ = ٢^٣ × ٥"], ["m", "العدد الأولي فيما يلي هو:", ["٤٩", "١٣", "٣٥", "٢٧"], 1, "١٣ له عاملان فقط هما ١ و ١٣"], ["m", "{٢ ٣/٤} في صورة عدد عشري:", ["٠,٧٥", "٢,٢٥", "٢,٣٤", "٢,٧٥"], 3, "{٣/٤} = ٠,٧٥ ، إذن {٢ ٣/٤} = ٢,٧٥"], ["m", "{٤ ٢/٣} في صورة كسر مركب:", ["{١٠/٣}", "{١١/٣}", "{١٤/٣}", "{٢/١٤}"], 2, "{٤ × ٣ + ٢/٣} = {١٤/٣}"], ["m", "أيّ من الكسور الآتية في أبسط صورة؟", ["{٣/٩}", "{٩/١٢}", "{٧/١٤}", "{٥/٨}"], 3, "ع.م.أ(٥ ، ٨) = ١"], ["m", "الكسر المركب {٢١/٤} في صورة عدد كسري:", ["{٥ ٣/٤}", "{٥ ١/٢}", "٥,٤", "{٥ ١/٤}"], 3, "٢١ ÷ ٤ = ٥ والباقي ١ ، إذن {٢١/٤} = {٥ ١/٤}"], ["m", "العدد الذي له أكبر عدد من العوامل فيما يلي هو:", ["٦", "٨", "١٢", "١٥"], 2, "عوامل ١٢ ستة: ١ ، ٢ ، ٣ ، ٤ ، ٦ ، ١٢ ، ولكلٍّ من الأعداد الأخرى ٤ عوامل فقط"], ["m", "الكسر {١٦/٤٠} في أبسط صورة هو:", ["{٢/٥}", "{٤/١٠}", "{٨/٢٠}", "{١٦/٤٠}"], 0, "{١٦ ÷ ٨/٤٠ ÷ ٨} = {٢/٥}"]], "الوحدة الرابعة: العمليات على الكسور": [["t", "{٢ ٢/١١} + {١ ٩/١١} = ٣", 0, "{٢ ٢/١١} + {١ ٩/١١} = {٣ ١١/١١} = ٤"], ["t", "٧ − {٢ ١/٦} = {٥ ١/٦}", 0, "٧ − {٢ ١/٦} = {٦ ٦/٦} − {٢ ١/٦} = {٤ ٥/٦}"], ["t", "{٢ ١/٢} × {٣ ١/٣} = {٨ ١/٣}", 1, "{٥/٢} × {١٠/٣} = {٥٠/٦} = {٨ ٢/٦} = {٨ ١/٣}"], ["t", "{٦/٧} ÷ {٣/٧} = ٢", 1, "{٦/٧} × {٧/٣} = {٦/٣} = ٢"], ["t", "٣٠ ÷ {٣/٥} = ٥٠", 1, "٣٠ × {٥/٣} = ٥٠"], ["m", "{٢/٥} + {١/١٠} + {١/١٠} =", ["{٣/٥}", "{٢/٥}", "{١/٥}", "{٤/١٠}"], 0, "{٤/١٠} + {١/١٠} + {١/١٠} = {٦/١٠} = {٣/٥}"], ["m", "{٧/٩} − {٢/٣} =", ["{١ ٤/٩}", "{٦/٩}", "{٧/٩}", "{١/٩}"], 3, "{٧/٩} − {٦/٩} = {١/٩}"], ["m", "ناتج {٦/٧} ÷ {١/٣} في صورة عدد كسري هو:", ["{٢ ٤/٧}", "{٤ ٢/٧}", "{٢ ٢/٧}", "{١٨/٧}"], 0, "{٦/٧} × ٣ = {١٨/٧} = {٢ ٤/٧}"], ["m", "أفضل تقدير لناتج {٨ ١/٥} × {١٩ ٦/٧} هو:", ["٨", "٢٠", "١٦٠", "١٦٠٠"], 2, "{٨ ١/٥} ≈ ٨ ، {١٩ ٦/٧} ≈ ٢٠ ، ٨ × ٢٠ = ١٦٠"], ["m", "إذا قرأ محمد {٣/٤} كتاب عدد صفحاته ٢٠٠ صفحة ، فإن عدد الصفحات التي قرأها محمد يساوي:", ["٥٠ صفحة", "٧٥ صفحة", "١٠٠ صفحة", "١٥٠ صفحة"], 3, "{٣/٤} × ٢٠٠ = ٣ × ٥٠ = ١٥٠ صفحة"], ["m", "أيّ مما يلي يوضّح طريقة حساب {١/٣} − {١/٤} ؟", ["{١ − ١/٤ − ٣}", "{٣ − ٤/٣ × ٤}", "{١/٣ − ٤}", "{٤ − ٣/٣ × ٤}"], 3, "{١/٣} − {١/٤} = {٤/١٢} − {٣/١٢} = {٤ − ٣/٣ × ٤}"], ["m", "{١/٣} + {٢/٧} =", ["{١/٤}", "{٢/٢١}", "{١٣/٢١}", "{٣/١٠}"], 2, "{٧/٢١} + {٦/٢١} = {١٣/٢١}"], ["m", "({٣/٥} − {٢/٥}) × {٥/٢٣} =", ["{١/٢٣}", "{٥/٢٣}", "{١٠/٢٣}", "{٢/٢٣}"], 0, "{١/٥} × {٥/٢٣} = {١/٢٣}"], ["m", "{٤ ١/٦} ÷ {١ ٢/٣} =", ["{١٥/٢}", "{٢/٥}", "{٢ ١/٢}", "{٤ ١/٩}"], 2, "{٢٥/٦} × {٣/٥} = {٥/٢} = {٢ ١/٢}"]]}, "السابع": {"الوحدة الثانية: ربط الحساب بالجبر": [["t", "ثلاثة مطروحًا من أربعة أمثال العدد ن يُعبَّر عنه بـ ٤ ن − ٣", 1, "أربعة أمثال العدد ن = ٤ ن ، ونطرح منها ٣"], ["t", "٧١ مليارًا بالصورة العلمية هو ٧,١ × ١٠^٧", 0, "٧١ مليارًا = ٧١٠٠٠٠٠٠٠٠٠ = ٧,١ × ١٠^١٠"], ["t", "(٤٠١٩)^٠ = ١", 1, "أي عدد غير الصفر أسه صفر يساوي ١"], ["t", "٣٦ ÷ ٤ + √[٢٥] = ٤", 0, "٣٦ ÷ ٤ + √[٢٥] = ٩ + ٥ = ١٤"], ["t", "−١٢ ÷ (−٤) = ٣", 1, "قسمة عددين صحيحين لهما الإشارة نفسها ناتجها موجب: ١٢ ÷ ٤ = ٣"], ["t", "إذا كانت {س/٥} = ٢٠ فإن س = ٤", 0, "س = ٢٠ × ٥ = ١٠٠"], ["t", "√[٤٩٠٠٠٠٠٠] = ٧٠٠", 0, "√[٤٩٠٠٠٠٠٠] = ٧٠٠٠ لأن ٧٠٠٠ × ٧٠٠٠ = ٤٩٠٠٠٠٠٠"], ["t", "(−٢)^٢ × ٧ = −٢٨", 0, "(−٢)^٢ = ٤ ، ٤ × ٧ = ٢٨"], ["m", "إذا كانت ن = ١,٤ ، فإن ن يمثّل حلًّا للمعادلة:", ["ن + ٢,٤ = ٤,٠", "ن − ١,٣ = ٠,١", "٠,٨ − ن = ٣,٤", "٠,٦ + ن = ٧,٤"], 1, "١,٤ − ١,٣ = ٠,١"], ["m", "يملك خالد محلًّا لبيع العسل ، وكان لديه ١٦٠ علبة من العسل ، منها ٣٢ علبة من عسل السدر و س علبة من أنواع أخرى. المعادلة الجبرية التي تعبّر عن ذلك هي:", ["س + ٣٢ = ١٦٠", "س − ٣٢ = ١٦٠", "س × ٣٢ = ١٦٠", "{س/٣٢} = ١٦٠"], 0, "عدد علب السدر + عدد علب الأنواع الأخرى = العدد الكلي"], ["m", "قيمة س التي تحقّق المعادلة ٥ س = −١٠ هي:", ["−٥", "−٢", "٢", "٥٠"], 1, "س = −١٠ ÷ ٥ = −٢"], ["m", "طول ضلع مربع مساحته س يساوي:", ["٢ س", "٤ س", "√[س]", "س^٢"], 2, "مساحة المربع = طول الضلع × نفسه ، فطول الضلع = √[س]"], ["m", "٤٥ ÷ (٥ − ٢)^٢ + ٣ =", ["٥", "٨", "٩", "١٨"], 1, "٤٥ ÷ ٣^٢ + ٣ = ٤٥ ÷ ٩ + ٣ = ٥ + ٣ = ٨"], ["m", "(−٣) + (−٨) =", ["+١١", "+٥", "−٥", "−١١"], 3, "جمع عددين سالبين: نجمع ونضع الإشارة السالبة"], ["m", "غاص بدر مسافة ١٢ مترًا تحت سطح البحر ، ثم صعد مسافة ٣ أمتار ، فإن العدد الصحيح الذي يعبّر عن موقع بدر عن سطح البحر يساوي:", ["−٣٦", "−١٥", "−٩", "٩"], 2, "−١٢ + ٣ = −٩"], ["m", "١٠^٦ + ١ =", ["١٠٠٠٠٠٠", "ألف", "مليون وواحد", "١٠٠١"], 2, "١٠^٦ = ١٠٠٠٠٠٠ ، ١٠٠٠٠٠٠ + ١ = ١٠٠٠٠٠١"], ["m", "إذا كان ٢ س + ٨ = −١٢ ، فإن س =", ["٢", "١٠", "−١٠", "−٢"], 2, "٢ س = −١٢ − ٨ = −٢٠ ، س = −١٠"], ["m", "الأعداد المرتّبة تصاعديًا فيما يلي هي:", ["−٣ ، −١ ، ٠ ، ٦", "−٥ ، −٨ ، ٠ ، ٧", "٩ ، ٠ ، −٦ ، −٧", "−٥ ، ٤ ، ١ ، ٠"], 0, "من الأصغر إلى الأكبر: −٣ < −١ < ٠ < ٦"], ["m", "الأعداد الصحيحة الواقعة بين العددين −٣ ، ٢ هي:", ["−١ ، ١", "−١ ، ٠ ، ١", "−٢ ، −١ ، ٠ ، ١", "−١ ، ٠ ، ١ ، ٢"], 2, "الأعداد الأكبر من −٣ والأصغر من ٢"]], "الوحدة الثالثة: القياس والمجسمات": [["t", "إذا كان الشكل المقابل دائرة مركزها م ، فإن المنطقة المظللة تمثّل قطاعًا دائريًا.", 1, "المنطقة محصورة بين نصفي قطرين وقوس من الدائرة", "img:q9"], ["t", "إذا كانت مساحة منطقة مثلثة ٢٠ م^٢ ، فإن مساحة متوازي الأضلاع المشترك معها في القاعدة والارتفاع تساوي ١٠ م^٢", 0, "مساحة متوازي الأضلاع ضعف مساحة المثلث = ٢ × ٢٠ = ٤٠ م^٢"], ["t", "إذا كانت مساحة سطح صندوق هدية على شكل مكعب تساوي ٥٤ سم^٢ ، فإن طول ضلعه = ٣ سم", 1, "مساحة الوجه = ٥٤ ÷ ٦ = ٩ سم^٢ ، وطول الضلع = ٣ سم"], ["t", "المجسم المقابل عدد أوجهه يساوي ٥", 1, "الهرم الرباعي له قاعدة واحدة و ٤ أوجه جانبية: ١ + ٤ = ٥", "img:q12"], ["t", "عدد الأحرف التي يحويها المجسم المعطى يساوي ٥", 0, "المنشور الثلاثي له ٩ أحرف", "img:q13"], ["t", "مساحة المنطقة المثلثة في الشكل المقابل تساوي ٣٠ سم^٢", 1, "{١/٢} × ١٢ × ٥ = ٣٠ سم^٢", "img:q14"], ["t", "مساحة سطح أسطوانة طول نصف قطرها ٧ سم ، وارتفاعها ٣ سم تساوي ٤٤٠ سم^٢ (باعتبار أن π = {٢٢/٧})", 1, "٢ × {٢٢/٧} × ٧ × ٧ + ٢ × {٢٢/٧} × ٧ × ٣ = ٣٠٨ + ١٣٢ = ٤٤٠ سم^٢"], ["t", "مساحة شبه المنحرف في الشكل المقابل تساوي ٣٥٠ مم^٢", 1, "{١/٢} × (٢٢ + ٢٨) × ١٤ = ٢٥ × ١٤ = ٣٥٠ مم^٢", "img:q16"], ["t", "مساحة المنطقة المظللة في الشكل المقابل تساوي ٤٤ م^٢", 0, "٧ × ٥ − ٣ × ٣ = ٣٥ − ٩ = ٢٦ م^٢", "img:q17"], ["m", "في الشكل المقابل: مساحة متوازي الأضلاع تساوي:", ["٢,٨ سم^٢", "١٤,٦ سم^٢", "١١,٥ سم^٢", "١١٥ سم^٢"], 2, "المساحة = القاعدة × الارتفاع = ٥ × ٢,٣ = ١١,٥ سم^٢", "img:q35"], ["m", "محيط شكل ثماني منتظم طول ضلعه ١,٣ سم يساوي:", ["٢ سم", "٩,٢ سم", "٩,٦ سم", "١٠,٤ سم"], 3, "٨ × ١,٣ = ١٠,٤ سم"], ["m", "إذا كان محيط الشكل المجاور يساوي ٢٢ مم ، فإن (س) تساوي:", ["١ مم", "٥ مم", "٣ مم", "٤ مم"], 2, "٥ + ٥ + ٤ + ٥ + س = ٢٢ ، ١٩ + س = ٢٢ ، س = ٣ مم", "img:q37"], ["m", "محيط دائرة طول قطرها ٢٠ سم ، π = ٣,١٤ يساوي:", ["٠,٦٢٨ سم", "٦,٢٨ سم", "٦٢,٨ سم", "٠,٣١٤ سم"], 2, "المحيط = π × القطر = ٣,١٤ × ٢٠ = ٦٢,٨ سم"], ["m", "مساحة المنطقة المثلثة في الشكل المقابل تساوي:", ["٢,٨ سم^٢", "١٥ سم^٢", "٢٨ سم^٢", "٥٦ سم^٢"], 2, "{١/٢} × ٨ × ٧ = ٢٨ سم^٢", "img:q39"], ["m", "مساحة شبه المنحرف المرسوم تساوي:", ["٣٠ وحدة مربعة", "٦٠ وحدة مربعة", "١٩ وحدة مربعة", "٤٢ وحدة مربعة"], 0, "{١/٢} × (٩ + ٦) × ٤ = ٣٠ وحدة مربعة", "img:q40"], ["m", "الشبكة التي يمكن أن تكوّن مكعبًا فيما يلي هي:", ["img:q41a", "img:q41b", "img:q41c", "img:q41d"], 3, "الشبكة (د): أربعة مربعات في صف ومربع فوقه ومربع تحته على جانبين مختلفين ، وعند طيّها تكوّن ٦ أوجه دون تداخل"]], "الوحدة الرابعة: هندسة التحويلات – علم الإحصاء": [["t", "عدد خطوط التماثل للشكل المعطى يساوي ٢", 1, "خط تماثل أفقي وخط تماثل رأسي", "img:q18"], ["t", "قياس الزاوية التي تمثّل {١/٤} دورة كاملة يساوي ٢٧٠°", 0, "{١/٤} × ٣٦٠° = ٩٠°"], ["t", "الشكل المقابل ليس له تماثل دوراني.", 0, "الشكل ينطبق على نفسه عند دورانه ٩٠° حول مركزه ، فله تماثل دوراني", "img:q20"], ["t", "التمثيل البياني الموضّح في الرسم هو التمثيل البياني بالأعمدة.", 0, "الأعمدة متلاصقة وتمثّل فئات ، فهو مدرج تكراري", "img:q21"], ["t", "صورة المثلث ع ل م هي ع′ ل م′ تحت تأثير انعكاس في المحور السيني.", 1, "تغيّرت إشارة الإحداثي الصادي فقط لكل رأس ، والنقطة ل على المحور السيني بقيت مكانها", "img:q22"], ["t", "في مخطط الساق والأوراق المقابل ، المنوال هو ٢٤", 0, "القيمة الأكثر تكرارًا هي ٤٢ (الساق ٤ والورقة ٢ مكررة)", "img:q23"], ["m", "الزوج المرتّب الممثّل للنقطة م هو:", ["(−٢ ، ٣)", "(٢ ، −٣)", "(٢ ، ٣)", "(−٢ ، −٣)"], 3, "النقطة م على يسار المحور الصادي بوحدتين ، وأسفل المحور السيني بثلاث وحدات", "img:q42"], ["m", "متوازي الأضلاع له تماثل دوراني حول مركزه بزاوية قياسها:", ["٩٠°", "١٨٠°", "٢٧٠°", "٣٦٠°"], 1, "ينطبق متوازي الأضلاع على نفسه عند دورانه نصف دورة حول مركزه"], ["m", "عدد خطوط تماثل الشكل المجاور:", ["١", "٢", "٣", "٤"], 0, "له خط تماثل واحد رأسي يمر بالرأس العلوي", "img:q44"], ["m", "إذا كانت أ′(−٣ ، ٥) هي صورة النقطة أ بالانعكاس في محور الصادات ، فإن إحداثيات النقطة أ هي:", ["(٣ ، −٥)", "(٣ ، ٥)", "(−٣ ، ٥)", "(−٣ ، −٥)"], 1, "الانعكاس في محور الصادات يغيّر إشارة الإحداثي السيني فقط"], ["m", "يوضّح الرسم البياني صورة المثلث أ ب جـ ، فإن التغيّر الحاصل هو:", ["إزاحة ٣ وحدات إلى اليسار ثم وحدتين إلى الأعلى", "إزاحة ٣ وحدات إلى اليمين ثم وحدتين إلى الأعلى", "إزاحة وحدتين إلى اليمين ثم ٣ وحدات إلى الأعلى", "إزاحة وحدتين إلى اليسار ثم ٣ وحدات إلى الأعلى"], 2, "أ(١ ، ٠) ← أ′(٣ ، ٣): زاد الإحداثي السيني ٢ والصادي ٣", "img:q46"], ["m", "المدى لمجموعة البيانات الآتية: ٢٤ ، ٢٤ ، ٧٧ ، ٨٠ ، ٩٥ هو:", ["٢٤", "٦٠", "٧١", "٧٧"], 2, "المدى = أكبر قيمة − أصغر قيمة = ٩٥ − ٢٤ = ٧١"], ["m", "إذا كانت مجموعة البيانات مكوّنة من ٥ قيم ، والمتوسط الحسابي لقيم بيانات هذه المجموعة هو ٣٠ ، فإن مجموع هذه القيم هو:", ["٦", "٢٥", "٣٥", "١٥٠"], 3, "مجموع القيم = المتوسط × عددها = ٣٠ × ٥ = ١٥٠"], ["m", "المتوسط الحسابي للأعداد ١٦ ، ٢٤ ، ٢٩ ، ٣١ هو:", ["٤", "١٨", "٢٥", "٣٦,٥"], 2, "(١٦ + ٢٤ + ٢٩ + ٣١) ÷ ٤ = ١٠٠ ÷ ٤ = ٢٥"], ["m", "الوسيط لمجموعة البيانات الآتية: ١٢ ، ٣ ، ٩ ، ٢٥ ، ١٧ هو:", ["٩", "١٢", "١٣", "٢٢"], 1, "نرتب القيم: ٣ ، ٩ ، ١٢ ، ١٧ ، ٢٥ ، والقيمة في المنتصف ١٢"]]}, "الثامن": {"الوحدة الثانية: الأعداد النسبية": [["t", "{٧/١٠} هو المعكوس الضربي للعدد {١ ٣/٧}", 1, "{١ ٣/٧} = {١٠/٧} ، ومعكوسه الضربي {٧/١٠}"], ["t", "٠,٥ + (−٠,١٥) = ٠,٢", 0, "٠,٥ + (−٠,١٥) = ٠,٣٥"], ["t", "٠,٦ = ٠,[o:٦]", 0, "٠,[o:٦] = ٠,٦٦٦… وهو أكبر من ٠,٦"], ["t", "{−٧/١٥} − ({−٣/١٥}) = {−١٠/١٥}", 0, "{−٧/١٥} + {٣/١٥} = {−٤/١٥}"], ["m", "ناتج {٢/٥} × {٥/٧} × {٧/٩} يساوي:", ["{٢/٩}", "{٥/٩}", "{٧/٩}", "{٥/٧}"], 0, "{٢ × ٥ × ٧/٥ × ٧ × ٩} = {٢/٩}"], ["m", "{١/٢} ÷ {١/٤} =", ["{١/٨}", "٢", "٨", "{١/٢}"], 1, "{١/٢} × ٤ = ٢"], ["m", "√[٩٠٠] =", ["٣٠٠", "٣", "٣٠", "٩٠"], 2, "٣٠ × ٣٠ = ٩٠٠"], ["m", "√٣[{٢ ٣/٨}] =", ["{١/٨}", "{٣/٢}", "{٣/٨}", "{٩/٤}"], 1, "{٢ ٣/٨} = {٢٧/٨} ، √٣[{٢٧/٨}] = {٣/٢}"], ["m", "العددان الصحيحان المتتاليان اللذان يقع بينهما √[٧] هما:", ["٦ ، ٨", "٣ ، ٤", "٢ ، ٣", "١ ، ٢"], 2, "√[٤] < √[٧] < √[٩] ، أي ٢ < √[٧] < ٣"], ["m", "الأعداد المرتّبة ترتيبًا تصاعديًا هي:", ["−{١/٩} ، −{٢/٣} ، ٠ ، ٠,٧", "−{٢/٣} ، −{١/٩} ، ٠ ، ٠,٧", "٠,٧ ، ٠ ، −{٢/٣} ، −{١/٩}", "٠ ، ٠,٧ ، −{٢/٣} ، −{١/٩}"], 1, "−{٢/٣} < −{١/٩} < ٠ < ٠,٧"], ["m", "ليكن س ، ص عددين نسبيين على خط الأعداد الموضّح ، س × ص = ل. أيٌّ مما يلي يمثّل موقع العدد ل على خط الأعداد؟", ["img:q21a", "img:q21b", "img:q21c", "img:q21d"], 3, "العددان س ، ص بين ٠ و ١ ، فحاصل ضربهما أصغر من كلٍّ منهما", "img:q21"]], "الوحدة الثالثة: الهندسة والقياس": [["t", "المثلث الذي أطوال أضلاعه ٣ وحدات طول ، ٦ وحدات طول ، ٥ وحدات طول مثلث قائم الزاوية.", 0, "٣^٢ + ٥^٢ = ٣٤ ≠ ٦^٢ = ٣٦ ، فالمثلث ليس قائم الزاوية"], ["t", "إذا كان حجم أسطوانة دائرية قائمة يساوي ٩٩ وحدة مكعبة ، فإن حجم المخروط المشترك معها بالقاعدة والارتفاع يساوي ٣٣ وحدة مكعبة.", 1, "حجم المخروط = {١/٣} حجم الأسطوانة = {١/٣} × ٩٩ = ٣٣"], ["t", "المثلثان في الشكل المقابل متطابقان.", 1, "الزاوية الثالثة في المثلث الأول = ١٨٠° − (٤٠° + ٧٥°) = ٦٥° ، فالمثلثان متطابقان (ز . ض . ز)", "img:q7"], ["t", "في الشكل المقابل: [o:أ ب] ≅ [o:جـ د]", 1, "الشكل متوازي أضلاع ، والضلعان المتقابلان فيه متطابقان", "img:q8"], ["m", "مخروط دائري قائم مساحة قاعدته ٣٣ سم^٢ وارتفاعه ١٠ سم يكون حجمه:", ["٣٣٠ سم^٣", "١١٠ سم^٣", "١١٠٠ سم^٣", "١١,١ سم^٣"], 1, "حجم المخروط = {١/٣} × ٣٣ × ١٠ = ١١٠ سم^٣"], ["m", "في الشكل المقابل ، يتطابق المثلثان بـ:", ["(ض . ض . ض) فقط", "(ض . ز . ض) فقط", "(ز . ض . ز) فقط", "جميع ما سبق"], 3, "المثلث متطابق الضلعين والارتفاع مشترك ، فتتطابق القاعدتان الجزئيتان والزوايا المتناظرة ، وتتحقق جميع الحالات", "img:q23"], ["m", "في الشكل المقابل ، يتطابق المثلثان بـ:", ["(ض . ض . ض)", "(ض . ز . ض)", "(ز . ض . ز)", "(وتر . ضلع)"], 2, "زاويتان متطابقتان (المعلّمتان ، والمتقابلتان بالرأس) والضلع المحصور بينهما متطابق", "img:q24"], ["m", "المثلثان المتطابقان فيما يلي هما:", ["img:q25a", "img:q25b", "img:q25c", "img:q25d"], 0, "زاويتان وضلع متناظرة متطابقة في المثلثين ، فيتطابقان"], ["m", "في الشكل المقابل ، إذا كان Δ أ ب د ≅ Δ و هـ جـ ، فإن:", ["ب جـ = د هـ", "[h:أ] ≅ [h:هـ]", "ب جـ = جـ د", "ق(أ [h:د] جـ) = ق(جـ [h:هـ] و)"], 0, "ب د = هـ جـ ، وبطرح د جـ من كلٍّ منهما: ب جـ = د هـ", "img:q26"], ["m", "في الشكل المقابل: المثلثان أ ب جـ ، هـ د و متطابقان. فإن قياس (هـ [h:س] جـ) =", ["١٢٠°", "٦٠°", "١٤٠°", "١٠٠°"], 3, "ق([h:د]) = ٤٠° ، ق([h:جـ]) = ٦٠° ، ق(د [h:س] جـ) = ٨٠° ، ق(هـ [h:س] جـ) = ١٨٠° − ٨٠° = ١٠٠°", "img:q27"]], "الوحدة الرابعة: النسبة والتناسب – التحويلات الهندسية": [["t", "إذا كانت سلمى تتقاضى ٢٥,٥٠٠ دينارًا في العمل لمدة ٥ ساعات ، فإن ما تتقاضاه مقابل ساعة عمل واحدة تساوي ٥,١٠٠ دنانير.", 1, "٢٥,٥٠٠ ÷ ٥ = ٥,١٠٠ دنانير"], ["t", "تستهلك سيارة ٣٠ لترًا من البنزين لتقطع مسافة ١٨٠ كم ، إذا استهلكت ١٦٠ لترًا من البنزين عند قطعها مسافة ٩٦٠ كم ، فإن نوع التناسب بين هذه القيم هو تناسب عكسي.", 0, "{٣٠/١٨٠} = {١٦٠/٩٦٠} = {١/٦} ، فالتناسب طردي"], ["t", "إذا قرأ بدر ٢٠٠ صفحة في زمن قدره ٦ ساعات ، فإن الزمن الذي يستغرقه لقراءة ٥٠٠ صفحة بالمعدل نفسه هو ١٥ ساعة.", 1, "{٢٠٠/٦} = {٥٠٠/س} ⟸ س = {٥٠٠ × ٦/٢٠٠} = ١٥ ساعة"], ["t", "المربع متناظر حول نقطة ملتقى قطريه.", 1, "قطرا المربع ينصّف كلٌّ منهما الآخر ، فنقطة تقاطعهما مركز تناظر"], ["t", "صورة النقطة أ(٢ ، ٣) بالانعكاس في نقطة الأصل يكافئ إزاحة النقطة أ حسب القاعدة (س − ٤ ، ص − ٦).", 1, "الانعكاس في نقطة الأصل: (−٢ ، −٣) ، والإزاحة: (٢ − ٤ ، ٣ − ٦) = (−٢ ، −٣)"], ["t", "في الشكل المجاور ، الشكل متناظر حول نقطة تلاقي قطريه.", 0, "القطران لا ينصّف أحدهما الآخر ، فنقطة تقاطعهما ليست مركز تناظر", "img:q14"], ["m", "سعر لعبة كمبيوتر ٤ دنانير. إذا كانت خدمة التوصيل ٦٪ ، فإن ثمن التكلفة الكلية بالدينار يساوي:", ["٤ × ٠,٠٦", "٤ + ٠,٠٦", "٤ + ٠,٢٤", "٤ × ٠,٢٤"], 2, "خدمة التوصيل = ٤ × ٠,٠٦ = ٠,٢٤ ، التكلفة = ٤ + ٠,٢٤"], ["m", "إذا كان {س/٩٠} = {٧٥/١٥٠} ، فإن س =", ["٤٥", "٤,٥", "٠,٤٥", "١٨٠"], 0, "س = {٧٥ × ٩٠/١٥٠} = ٤٥"], ["m", "عدد ما ٣٠٪ منه هو ٤٥ ، فإن العدد هو:", ["١٥", "٧٥", "١٥٠", "٢٥٠"], 2, "٤٥ ÷ ٠,٣ = ١٥٠"], ["m", "النسبة المئوية للزيادة في مساحة الشكل (ب) عن مساحة الشكل (أ) هي:", ["٨٠٪", "١٢٥٪", "٥٠٪", "٥٥,٥٪"], 1, "المساحتان ١٦ ، ٣٦ سم^٢ ، الزيادة = ٢٠ ، {٢٠/١٦} × ١٠٠٪ = ١٢٥٪", "img:q31"], ["m", "إذا كانت قيمة التذكرة العادية لحضور أمسية شعرية هي ٧ دنانير ، ويُمنح المتعلمون تخفيضًا قدره ٢٥٪ من ثمن التذكرة ، فإن ثمن التذكرة بعد التخفيض:", ["٨,٧٥ دنانير", "٧ دنانير", "٥,٢٥٠ دنانير", "١,٧٥٠ دينار"], 2, "التخفيض = ٧ × ٠,٢٥ = ١,٧٥ ، الثمن = ٧ − ١,٧٥ = ٥,٢٥ دنانير"], ["m", "أجاب أحمد عن ٦٠٪ من أسئلة امتحان إجابة صحيحة وأخطأ في عشرة أسئلة فقط ، فكم كان عدد أسئلة الامتحان؟", ["١٥", "٢٠", "٢٥", "٣٠"], 2, "الأسئلة الخاطئة تمثّل ٤٠٪ ، ١٠ ÷ ٠,٤ = ٢٥ سؤالًا"], ["m", "يقطع متسابق ١٥٪ من مسافة السباق في ٣ دقائق ، فكم سيلزمه ليقطع مسافة السباق؟", ["١٥ دقيقة", "١٨ دقيقة", "٢٠ دقيقة", "٣٠ دقيقة"], 2, "{١٥/٣} = {١٠٠/س} ⟸ س = ٢٠ دقيقة"], ["m", "إذا كان م محور تناظر للشكل المرسوم ، فإن قياس (ب [h:جـ] د) =", ["٣٠°", "٥٠°", "٦٠°", "٧٠°"], 2, "ق([h:هـ]) = ١٣٠° ، ق([h:د]) = ١١٠° ، مجموع زوايا الخماسي ٥٤٠° ، ٥٤٠° − (١٣٠° + ١٣٠° + ١١٠° + ١١٠°) = ٦٠°", "img:q35"], ["m", "صورة النقطة ع(−٢ ، −٤) بالانعكاس في نقطة الأصل (و) هي:", ["(٢ ، −٤)", "(−٢ ، ٤)", "(٢ ، ٤)", "(٤ ، ٢)"], 2, "الانعكاس في نقطة الأصل يغيّر إشارتي الإحداثيين"], ["m", "صورة النقطة هـ(−٤ ، −١) باستخدام قاعدة الإزاحة (س ، ص) ← (س + ٥ ، ص − ٤) هي:", ["هـ′(١ ، ٣)", "هـ′(١ ، −٥)", "هـ′(٩ ، −٥)", "هـ′(٩ ، ٥)"], 1, "(−٤ + ٥ ، −١ − ٤) = (١ ، −٥)"], ["m", "إذا كانت م′(−٥ ، ٩) هي صورة النقطة م(٢ ، ٥) تحت تأثير إزاحة في المستوى الإحداثي ، فإن قاعدة هذه الإزاحة هي:", ["(س ، ص) ← (س + ٧ ، ص − ٤)", "(س ، ص) ← (س − ٧ ، ص + ٤)", "(س ، ص) ← (س + ٤ ، ص + ٧)", "(س ، ص) ← (س − ٤ ، ص − ٧)"], 1, "−٥ − ٢ = −٧ ، ٩ − ٥ = ٤"]]}, "التاسع": {"الوحدة الثانية: التحليل والمعادلات": [["t", "س^٣ − {١/٢٧} = (س − {١/٣})(س^٢ + {١/٣} س + {١/٩})", 1, "فرق بين مكعبين: أ = س ، ب = {١/٣}"], ["t", "المقدار الثلاثي س^٢ + س + {١/٤} مربع كامل", 1, "س^٢ + س + {١/٤} = (س + {١/٢})^٢"], ["t", "س^٢ + س + ١ = (س + ١)^٢", 0, "(س + ١)^٢ = س^٢ + ٢ س + ١"], ["t", "مجموعة حل المعادلة س^٢ + ٣ س = ٠ ، س ∈ ح هي {٠ ، ٣}", 0, "س(س + ٣) = ٠ ⟸ س = ٠ أو س = −٣ ، مجموعة الحل {٠ ، −٣}"], ["t", "(س + ص)^٢ = س^٢ + ص^٢", 0, "(س + ص)^٢ = س^٢ + ٢ س ص + ص^٢"], ["t", "إذا كان ٤ ص^٢ + جـ ص + ٩ مربعًا كاملًا ، فإن إحدى قيم جـ هي ١٢", 1, "جـ = ± ٢ × ٢ × ٣ = ± ١٢"], ["t", "إذا كان ٢ س^٢ − س − ١٠ = ل (س + ٢) فإن ل = (٢ س − ٥)", 1, "(٢ س − ٥)(س + ٢) = ٢ س^٢ + ٤ س − ٥ س − ١٠ = ٢ س^٢ − س − ١٠"], ["t", "(س + ص)^٣ = س^٣ + ص^٣", 0, "س^٣ + ص^٣ = (س + ص)(س^٢ − س ص + ص^٢)"], ["t", "٠,٠٠١ + أ^٣ = (٠,١ + أ)(أ^٢ − ٠,١ أ + ٠,٠١)", 1, "مجموع مكعبين: ٠,٠٠١ = (٠,١)^٣"], ["t", "إذا كان س − ص = ٥ ، س^٢ + س ص + ص^٢ = ٦ ، فإن س^٣ − ص^٣ = ٣٠", 1, "س^٣ − ص^٣ = (س − ص)(س^٢ + س ص + ص^٢) = ٥ × ٦ = ٣٠"], ["m", "إذا كان أ^٣ = ١٠ ، ب^٣ = ٢ ، فإن (أ + ب)(أ^٢ − أ ب + ب^٢) =", ["−٨", "٨", "١٢", "٢٠"], 2, "(أ + ب)(أ^٢ − أ ب + ب^٢) = أ^٣ + ب^٣ = ١٠ + ٢ = ١٢"], ["m", "س(س − ٣) − ٣ س + ٩ =", ["(س − ٣)(س + ٣)", "(س − ٣)^٢", "(س − ٣)(س + ١)", "(س + ٣)^٢"], 1, "س(س − ٣) − ٣(س − ٣) = (س − ٣)(س − ٣)"], ["m", "إذا كان ل + م = ٣ ، ل^٣ + م^٣ = ٥١ ، فإن ل^٢ − ل م + م^٢ =", ["١٧", "٤٨", "٥٤", "١٥٣"], 0, "ل^٣ + م^٣ = (ل + م)(ل^٢ − ل م + م^٢) ⟸ ٥١ = ٣ × (ل^٢ − ل م + م^٢) ⟸ ١٧"], ["m", "(س − ١)^٢ − ٤ =", ["(س − ٢)(س + ١)", "(س + ٢)(س − ١)", "(س − ١)(س + ٣)", "(س + ١)(س − ٣)"], 3, "(س − ١ − ٢)(س − ١ + ٢) = (س − ٣)(س + ١)"], ["m", "إذا كان ٢ س^٢ + م س − ٧ = (٢ س − ١)(س + ٧) ، فإن م =", ["−١٣", "١٣", "١٤", "١٥"], 1, "(٢ س − ١)(س + ٧) = ٢ س^٢ + ١٤ س − س − ٧ = ٢ س^٢ + ١٣ س − ٧"], ["m", "مجموعة حل المعادلة س(س − ١٢) = ١٣ في ح هي:", ["{١٢ ، −١٣}", "{١ ، −١٣}", "{−١٢ ، ٠}", "{−١ ، ١٣}"], 3, "س^٢ − ١٢ س − ١٣ = ٠ ⟸ (س − ١٣)(س + ١) = ٠"], ["m", "ص^٤ + ٠,٠٢٧ ص =", ["ص(ص + ٠,٣)(ص^٢ + ٠,٣ ص + ٠,٠٩)", "ص(ص − ٠,٣)(ص^٢ − ٠,٣ ص − ٠,٠٩)", "ص(ص + ٠,٣)(ص^٢ − ٠,٣ ص + ٠,٠٩)", "ص(ص + ٠,٣)(ص^٢ − ٠,٦ ص + ٠,٠٩)"], 2, "ص(ص^٣ + ٠,٠٢٧) ، ثم تحليل مجموع مكعبين"], ["m", "(س − ١)^٣ + ١ =", ["س(س^٢ − ٣ س + ٣)", "س(س^٢ + ٣ س + ٣)", "س(س^٢ + ٣ س − ٣)", "س(س^٢ − ٣ س − ٣)"], 0, "(س − ١ + ١)((س − ١)^٢ − (س − ١) + ١) = س(س^٢ − ٣ س + ٣)"], ["m", "قيمة جـ التي تجعل الحدودية الثلاثية س^٢ − ٦ س + جـ مربعًا كاملًا هي:", ["−٩", "٣", "٩", "٣٦"], 2, "جـ = ({٦/٢})^٢ = ٩"], ["m", "اختر من القائمة (٢) ما يناسب: ٦ س^٢ − ١١ س + ٤ =", ["(٣ س − ١)(س + ٢)", "٣(٣ س − ٢)(س + ١)", "(٢ س − ١)(٣ س − ٤)", "(٢ س + ١)(٣ س − ٤)", "(٢ س − ١)(٣ س + ٤)"], 2, ""], ["m", "اختر من القائمة (٢) ما يناسب: ٦ س^٢ − ٥ س − ٤ =", ["(٣ س − ١)(س + ٢)", "٣(٣ س − ٢)(س + ١)", "(٢ س − ١)(٣ س − ٤)", "(٢ س + ١)(٣ س − ٤)", "(٢ س − ١)(٣ س + ٤)"], 3, ""], ["m", "اختر من القائمة (٢) ما يناسب: ٩ س^٢ + ٣ س − ٦ =", ["(٣ س − ١)(س + ٢)", "٣(٣ س − ٢)(س + ١)", "(٢ س − ١)(٣ س − ٤)", "(٢ س + ١)(٣ س − ٤)", "(٢ س − ١)(٣ س + ٤)"], 1, ""], ["m", "اختر من القائمة (٢) ما يناسب: س(٣ س + ٥) − ٢ =", ["(٣ س − ١)(س + ٢)", "٣(٣ س − ٢)(س + ١)", "(٢ س − ١)(٣ س − ٤)", "(٢ س + ١)(٣ س − ٤)", "(٢ س − ١)(٣ س + ٤)"], 0, ""]], "الوحدة الثالثة: الحدوديات النسبية – الهندسة الإحداثية": [["t", "{س − ص/ص − س} = −١", 1, "{س − ص/−(س − ص)} = −١"], ["t", "{٢/س + ١} + {٣/س + ٣} = {٥/٢ س + ٤}", 0, "لا نجمع البسطين والمقامين ، بل نوحّد المقامات"], ["t", "{٥ س/٣ س − ٢} − {٢ س/٣ س − ٢} = {٣ س/٣ س − ٢}", 1, "المقامات متساوية: ٥ س − ٢ س = ٣ س"], ["t", "{ص + ٢/ص + ٣} ÷ (ص + ٢) = {١/ص + ٣}", 1, "{ص + ٢/ص + ٣} × {١/ص + ٢} = {١/ص + ٣}"], ["t", "إذا كانت جـ منتصف [o:أ ب] وكانت جـ(٣ ، ٥) ، أ(−١ ، ٣) فإن ب(١ ، ٤).", 0, "{−١ + س/٢} = ٣ ⟸ س = ٧ ، {٣ + ص/٢} = ٥ ⟸ ص = ٧ ، ب(٧ ، ٧)"], ["t", "إذا كانت أ(١ ، ٣) ، ب(١ ، −٥) فإن [l:أ ب] توازي محور السينات.", 0, "للنقطتين الإحداثي السيني نفسه ، فالمستقيم يوازي محور الصادات"], ["m", "{٣ م/م − ١} ÷ {٦ م/م − ٢} =", ["{م − ٢/م − ١}", "{١٨ م^٢/(م − ١)(م − ٢)}", "{م − ٢/٢(م − ١)}", "{م − ١/٢(م − ٢)}"], 2, "{٣ م/م − ١} × {م − ٢/٦ م} = {م − ٢/٢(م − ١)}"], ["m", "{س^٢/س − ٢} − {٤/س − ٢} =", ["س − ٢", "س + ٢", "س^٢ − ٤", "١"], 1, "{(س − ٢)(س + ٢)/س − ٢} = س + ٢"], ["m", "الحدودية النسبية التي في أبسط صورة هي:", ["{ص + ١/ص^٢ − ١}", "{٢ ن − ١/ن^٢ + ٤}", "{س − ٧/٧ − س}", "{٣ م − ٣/م − ١}"], 1, "لا يوجد عامل مشترك بين البسط والمقام في {٢ ن − ١/ن^٢ + ٤}"], ["m", "{٢ س/س + ٢} + {٤/س + ٢} =", ["{٦ س/س + ٢}", "٢ س", "٢", "١"], 2, "{٢ س + ٤/س + ٢} = {٢(س + ٢)/س + ٢} = ٢"], ["m", "{٢ س/س + ٢} × {٣ س + ٦/س^٢} =", ["{٦/س}", "{س/٦}", "٦ س", "{٣/س}"], 0, "{٢ س/س + ٢} × {٣(س + ٢)/س^٢} = {٦/س}"], ["m", "{٢ ص/ص + ١} − {ص/ص + ١} + {١/ص + ١} =", ["ص + ١", "{ص + ١/٣ ص + ٣}", "{٣ ص + ١/ص + ١}", "١"], 3, "{٢ ص − ص + ١/ص + ١} = {ص + ١/ص + ١} = ١"], ["m", "{س/س − ١} + {١/١ − س} =", ["صفر", "١", "−١", "{س + ١/س − ١}"], 1, "{س/س − ١} − {١/س − ١} = {س − ١/س − ١} = ١"], ["m", "إذا كانت ق(٣ ، ٠) ، ك(١ ، ٠) ، فإن: ق ك = ………… وحدة طول.", ["٤", "٢", "√[٢]", "−٢"], 1, "النقطتان على محور السينات: ق ك = ٣ − ١ = ٢"]], "الوحدة الرابعة: هندسة التحويلات – الإحصاء والاحتمال": [["t", "د(و ، −٣٠°) يكافئ د(و ، ٣٣٠°)", 1, "−٣٠° + ٣٦٠° = ٣٣٠°"], ["t", "الدوران تحويل هندسي لا يحافظ على الأبعاد.", 0, "الدوران يحافظ على الأبعاد"], ["t", "التكبير تحويل هندسي لا يحوي نقاطًا صامدة.", 0, "مركز التكبير نقطة صامدة"], ["t", "مثلث أطوال أضلاعه ٥ سم ، ٦ سم ، ٣ سم ، فإن محيط صورته تحت تأثير تكبير ت(و ، ٢) هو ٢٨ سم.", 1, "المحيط = ١٤ سم ، محيط الصورة = ٢ × ١٤ = ٢٨ سم"], ["t", "طول الفئة (٤ − ٩) هو ٥", 1, "٩ − ٤ = ٥"], ["t", "أسلوب التمثيل في الشكل المجاور هو: المدرج التكراري.", 0, "الشكل مضلع تكراري", "img:q22"], ["t", "في مخطط الصندوق ذي العارضتين المقابل ، الأرباعي الأعلى لهذه البيانات هو ٢٠", 0, "الأرباعي الأعلى ٢٩ ، أما ٢٠ فهو الأرباعي الأدنى", "img:q23"], ["t", "عند رمي مكعب منتظم مرقم من ١ إلى ٦ ، يفوز عيد بنقطة إذا ظهر عدد أولي ، ويفوز فهيد بنقطة إذا ظهر عدد زوجي ، فإن هذه اللعبة عادلة.", 1, "الأعداد الأولية {٢ ، ٣ ، ٥} والزوجية {٢ ، ٤ ، ٦} ، واحتمال كلٍّ منهما {٣/٦}"], ["m", "شكل هندسي مساحته ٢ سم^٢ ومساحة صورته تحت تأثير تكبير ما هي ٥٠ سم^٢ ، فإن معامل التكبير هو:", ["٢٥", "١٢,٥", "٥", "١٠٠"], 2, "مربع معامل التكبير = {٥٠/٢} = ٢٥ ، إذن المعامل = ٥"], ["m", "أ ب جـ د مربع تقاطع قطراه في النقطة م ، صورة Δ أ ب م بدوران د(م ، −٢٧٠°) هي:", ["Δ ب جـ م", "Δ أ ب م", "Δ جـ د م", "Δ د أ م"], 3, "د(م ، −٢٧٠°) يكافئ دورانًا بزاوية ٩٠° عكس اتجاه عقارب الساعة: أ ← د ، ب ← أ", "img:q43"], ["m", "في الشكل المقابل: إذا كانت [o:س ص] صورة [o:أ ب] بتكبير مركزه جـ ، فإن معامله هو:", ["{٢/٣}", "{٣/٢}", "{١/٢}", "٢"], 0, "المعامل = {جـ س/جـ أ} = {٤/٦} = {٢/٣}", "img:q44"], ["m", "إذا كانت النقطة جـ(١ ، ٢) هي صورة النقطة أ بتصغير ت(و ، {١/٣}) ، فإن أ هي:", ["({١/٣} ، {٢/٣})", "(١ ، ٣)", "(٣ ، ٦)", "(٣ ، ٥)"], 2, "أ = (١ × ٣ ، ٢ × ٣) = (٣ ، ٦)"], ["m", "مركز الفئة الثالثة هو:", ["١٨", "٢٠", "٢٢", "٢٤"], 3, "الفئة الثالثة (٢٢ − ٢٦) ، مركزها = {٢٢ + ٢٦/٢} = ٢٤", "img:q46"], ["m", "في البيانات الإحصائية ، إذا كان مركزا فئتين متتاليتين هما ١٥ ، ٢٥ على الترتيب ، فإن طول الفئة يساوي:", ["١٠", "١٥", "٢٠", "٢٥"], 0, "طول الفئة = الفرق بين مركزي فئتين متتاليتين = ٢٥ − ١٥ = ١٠"], ["m", "في مخطط الصندوق ذي العارضتين التالي ، المدى لهذه البيانات هو:", ["٥٠", "٤٣", "٤٠", "٢٠"], 3, "المدى = ٥٥ − ٣٥ = ٢٠", "img:q48"], ["m", "إذا كان الترجيح لحدث ما يساوي ٢ : ٣ ، فإن احتمال وقوع هذا الحدث يساوي:", ["{٢/٥}", "{٢/٣}", "{٣/٢}", "{٣/٥}"], 0, "الاحتمال = {٢/٢ + ٣} = {٢/٥}"], ["m", "إذا كان احتمال وقوع حدث ما {٥/١٣} ، فإن ترجيح هذا الحدث هو:", ["٨ : ١٣", "٥ : ١٨", "٨ : ٥", "٥ : ٨"], 3, "عدد مرات عدم الوقوع = ١٣ − ٥ = ٨ ، الترجيح = ٥ : ٨"], ["m", "ترجيح ظهور عدد يقبل القسمة على ٣ عند رمي مكعب منتظم مرقم من ١ إلى ٦ مرة واحدة هو:", ["١ : ٣", "١ : ٢", "٢ : ١", "٣ : ١"], 1, "العددان ٣ ، ٦ من ٦ نواتج ، الترجيح = ٢ : ٤ = ١ : ٢"]]}};
+const H=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const DG='[0-9٠-٩]';
+function R(s){
+s=String(s)
+.replace(/ ([=+−×÷<>≈≠≅⟸←±]) /g,'\u00a0$1\u00a0')
+.replace(new RegExp(`(${DG}) ([سصنملأبع])(?=[\\s)^,،]|$)`,'g'),'$1\u00a0$2')
+.replace(new RegExp(`(?<![0-9٠-٩,.])${DG}{1,3}(?: ${DG}{3})+(?![0-9٠-٩])`,'g'),m=>`<span class="ng">${m.split(' ').map(x=>`<span>${x}</span>`).join('')}</span>`)
+.replace(new RegExp(`(${DG})[.٫](${DG})`,'g'),'$1,$2')
+.replace(new RegExp(`\\{(${DG}+) (${DG}+)\\/(${DG}+)\\}`,'g'),'<span class="mx"><b>$1</b><span class="fr"><i>$2</i><i>$3</i></span></span>')
+.replace(/\{([^\/}]+)\/([^}]+)\}/g,'<span class="fr"><i>$1</i><i>$2</i></span>')
+.replace(new RegExp(`√(${DG})\\[([^\\]]+)\\]`,'g'),'<span class="rt"><sup class="ri">$1</sup><span class="rs">√</span><span class="rad">$2</span></span>')
+.replace(/√\[([^\]]+)\]/g,'<span class="rt"><span class="rs">√</span><span class="rad">$1</span></span>')
+.replace(new RegExp(`\\^(−?${DG}+)`,'g'),'<sup>$1</sup>')
+.replace(/\[o:([^\]]+)\]/g,'<span class="ov">$1</span>')
+.replace(/\[h:([^\]]+)\]/g,'<span class="hat">$1</span>')
+.replace(/\[l:([^\]]+)\]/g,'<span class="ln">$1</span>');
+return H(s)}
+const TF=['صحيحة','خاطئة'],L=['أ','ب','جـ','د','هـ'];
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5L2.5 9.4l6.6-.8z" stroke-linejoin="round"/></svg>';
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem('hmr:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('hmr:'+k,JSON.stringify(v))}catch(e){}}};
+const S={g:null,u:null,Q:[],i:0,a:[],st:0,best:0,pts:0,snd:store.get('snd',true),z:store.get('z',1),theme:store.get('theme',''),order:store.get('order','book')};
+function applyPrefs(){const r=document.documentElement;r.style.setProperty('--z',S.z);S.theme?r.dataset.theme=S.theme:delete r.dataset.theme}
+function tone(f,d=.15,t='sine'){if(!S.snd)return;try{const c=S.ac=S.ac||new(window.AudioContext||window.webkitAudioContext)();const o=c.createOscillator(),g=c.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.12,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d)}catch(e){}}
+function boom(n=80){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=$('cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cl=['#ffd23f','#ec4899','#22c55e','#38bdf8','#a855f7','#fb923c'];
+const p=Array.from({length:n},()=>({x:innerWidth/2,y:innerHeight*.4,vx:(Math.random()-.5)*14,vy:-Math.random()*13-3,r:Math.random()*5+3,c:cl[Math.random()*6|0]}));let k=0;
+(function f(){x.clearRect(0,0,c.width,c.height);p.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=.4;x.fillStyle=q.c;x.fillRect(q.x,q.y,q.r,q.r*1.6)});if(++k<70)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),1800)}
+function owl(cls=''){return `<div class="owlbox ${cls}" id="owl"><img class="bdg" src="img/badge.webp" alt="Hameed Math"></div>`}
+function mood(m){const o=$('owl');if(!o)return;o.classList.remove('happy','sad');void o.offsetWidth;o.classList.add(m)}
+function topbar(){return `<div class="top">
+<button class="icon" id="tSnd" aria-label="الصوت" title="الصوت">${S.snd?'🔊':'🔇'}</button>
+<button class="icon" id="tTh" aria-label="الوضع الليلي" title="الوضع الليلي">${S.theme=='dark'?'☀️':'🌙'}</button>
+<button class="icon" id="tZi" aria-label="تكبير الخط" title="تكبير">أ+</button>
+<button class="icon" id="tZo" aria-label="تصغير الخط" title="تصغير">أ−</button>
+<button class="icon" id="tSh" aria-label="مشاركة" title="مشاركة">↗</button>
+${document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen?'<button class="icon" id="tFs" aria-label="ملء الشاشة" title="ملء الشاشة">⛶</button>':''}</div>`}
+function bindTop(redraw){
+$('tSnd').onclick=()=>{S.snd=!S.snd;store.set('snd',S.snd);redraw()};
+$('tTh').onclick=()=>{S.theme=S.theme=='dark'?'light':'dark';store.set('theme',S.theme);applyPrefs();redraw()};
+$('tZi').onclick=()=>{S.z=Math.min(1.4,+(S.z+.1).toFixed(1));store.set('z',S.z);applyPrefs()};
+$('tZo').onclick=()=>{S.z=Math.max(.8,+(S.z-.1).toFixed(1));store.set('z',S.z);applyPrefs()};
+$('tSh').onclick=async()=>{const d={title:document.title,url:location.href};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);toast('تم نسخ الرابط')}}catch(e){}};
+if($('tFs'))$('tFs').onclick=()=>{const de=document.documentElement;try{document.fullscreenElement?document.exitFullscreen():(de.requestFullscreen||de.webkitRequestFullscreen).call(de)}catch(e){}}}
+const count=g=>Object.values(D[g]).reduce((a,x)=>a+x.length,0);
+function home(){S.g=null;
+$('app').innerHTML=topbar()+`<div class="hero">${owl()}<div class="htxt"><div class="chan">قناة Hameed Math</div><h1>لعبة مراجعة الرياضيات</h1><p class="sub">الأسئلة الموضوعية: صح وخطأ واختيار من متعدد</p><div class="hfoot">أ. حميد خلف العجة</div></div></div>
+<h2 class="dia">اختر صفّك</h2><div class="grades">${Object.keys(D).map(g=>`<button class="grade" data-g="${g}"><span class="hex">${H(GN[g])}</span><b>الصف ${g}</b><span>${H(count(g))} سؤالًا</span></button>`).join('')}</div>`;
+bindTop(home);document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{tone(520,.08);units(b.dataset.g)})}
+function stars(p){return p>=90?3:p>=70?2:p>=50?1:0}
+function units(g){S.g=g;const U=Object.keys(D[g]);
+$('app').innerHTML=topbar()+`<button class="back" id="bk">→ الصفوف</button><h2 class="uhead dia">الصف ${g}</h2>
+<div class="seg" role="group" aria-label="ترتيب الأسئلة"><button data-o="book" class="${S.order=='book'?'on':''}">ترتيب الكتاب</button><button data-o="mix" class="${S.order=='mix'?'on':''}">ترتيب عشوائي</button></div>
+${U.map((u,i)=>{const m=u.match(/^(الوحدة \S+)\s*:\s*(.*)$/),b=store.get('best:'+g+':'+u,null),s=b==null?0:stars(b);
+return `<button class="unit" data-u="${i}"><span class="n">${H(i+2)}</span><span class="t"><b>${m?m[2]:u}</b><small>${m?m[1]+' · ':''}${H(D[g][u].length)} سؤالًا${b!=null?' · أفضل نتيجة '+H(b)+'٪':''}</small></span><span class="st">${[0,1,2].map(k=>STAR.replace('<svg','<svg class="'+(k<s?'on':'')+'"')).join('')}</span></button>`}).join('')}`;
+bindTop(()=>units(g));$('bk').onclick=home;
+document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{S.order=b.dataset.o;store.set('order',S.order);units(g)});
+document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{tone(520,.08);start(U[+b.dataset.u])})}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(u,list){S.u=u;const Q=list||D[S.g][u];S.Q=S.order=='mix'&&!list?shuffle(Q):Q.slice();S.i=0;S.a=S.Q.map(()=>null);S.st=0;S.best=0;S.pts=0;quiz()}
+const CI=q=>q[0]=='t'?(q[2]?0:1):q[3];
+const IMG=(g,k)=>`<img src="img/${GN[g]}/${k}.webp" alt="الشكل" loading="lazy">`;
+const GN={'السادس':6,'السابع':7,'الثامن':8,'التاسع':9};
+const fig=q=>{const l=q[q.length-1];if(typeof l!='string')return '';if(l.startsWith('<svg'))return `<div class="fig">${l}</div>`;if(l.startsWith('img:'))return `<div class="fig pic">${IMG(S.g,l.slice(4))}</div>`;return ''};
+const OV=o=>String(o).startsWith('img:')?`<span class="oimg">${IMG(S.g,o.slice(4))}</span>`:R(o);
+function quiz(fresh){const q=S.Q[S.i],n=S.Q.length,a=S.a[S.i],tf=q[0]=='t',opts=tf?TF:q[2],ci=CI(q),ex=tf?q[3]:q[4];
+const sc=S.a.filter((v,k)=>v!==null&&v==CI(S.Q[k])).length,two=tf||opts.every(o=>!o.startsWith('img:')&&o.replace(/<[^>]+>/g,'').length<=12);
+$('app').innerHTML=`<div class="hud"><button class="icon" id="bk" aria-label="الوحدات" title="الوحدات">☰</button><span class="pill"><small>السؤال</small>${H(S.i+1)} <small>من</small> ${H(n)}</span><span class="pill">⭐ ${H(S.pts)}</span>${S.st>1?`<span class="pill fire">🔥 ${H(S.st)}</span>`:''}<span class="sp"></span><button class="icon" id="hm" aria-label="الواجهة" title="الواجهة">⌂</button></div>
+<div class="track"><div class="bar" style="width:${(S.i+(a!==null))/n*100}%"></div></div>
+<div class="qcard ${a===null?'':a==ci?'good':'bad'}" id="qc"><div class="qtop">${owl()}<div class="qmain"><span class="kind">${tf?'صح أم خطأ؟':'اختر الإجابة الصحيحة'}</span><div class="q">${R(q[1])}</div></div></div>${fig(q)}</div>
+<div class="choices ${two?'two':''}">${opts.map((o,k)=>`<button class="opt ${a===null?'':k==ci?'right':k==a?'wrong':'dim'}" data-k="${k}" ${a!==null?'disabled':''}><span class="k">${L[k]}</span><span class="v">${tf?o:OV(o)}</span></button>`).join('')}</div>
+${a!==null?`<div class="fb ${a==ci?'ok':'no'}"><b>${a==ci?'أحسنت! إجابة صحيحة 🎉':'إجابة خاطئة'}</b><br>${a==ci?'':`الإجابة الصحيحة: (${L[ci]})${tf?' '+opts[ci]:String(opts[ci]).startsWith('img:')?'':' <span class="nw">'+R(opts[ci])+'</span>'}<br>`}${ex?R(ex):''}</div>
+<div class="nav" style="margin-top:1rem"><button class="btn soft" id="pv" ${S.i?'':'disabled'}>السابق</button><button class="btn" id="nx">${S.i==n-1?'النتيجة 🏁':'التالي ←'}</button></div>`:`<div class="nav" style="margin-top:1.1rem"><button class="btn soft" id="pv" ${S.i?'':'disabled'}>السابق</button><span></span></div>`}`;
+$('bk').onclick=()=>units(S.g);$('hm').onclick=home;$('pv').onclick=()=>{S.i--;quiz()};
+if($('nx'))$('nx').onclick=()=>{S.i==n-1?result():(S.i++,quiz(),scrollTo({top:0,behavior:'smooth'}))};
+if(fresh!==undefined){mood(fresh?'happy':'sad');if(fresh){const p=document.createElement('div');p.className='pts';p.textContent='+'+H(fresh);$('qc').appendChild(p)}}
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(S.a[S.i]!==null)return;S.a[S.i]=k;let gain=0;
+if(k==ci){S.st++;S.best=Math.max(S.best,S.st);gain=10+Math.min(S.st-1,4)*2;S.pts+=gain;boom(S.st>2?110:70);tone(660);setTimeout(()=>tone(880),110)}else{S.st=0;tone(200,.25,'square')}
+quiz(gain)})}
+function result(){const n=S.Q.length,ok=S.a.filter((v,k)=>v==CI(S.Q[k])).length,p=Math.round(ok/n*100),s=stars(p),key='best:'+S.g+':'+S.u,old=store.get(key,null),rec=old==null||p>old;
+if(rec&&n==D[S.g][S.u].length)store.set(key,p);if(p>=70){boom(130);[523,659,784].forEach((f,i)=>setTimeout(()=>tone(f,.18),i*120))}
+const miss=S.Q.map((q,k)=>[q,S.a[k]]).filter(([q,v])=>v!=CI(q));
+$('app').innerHTML=`<div class="card end">${owl(p>=50?'happy':'sad')}<div class="stars">${[0,1,2].map(k=>STAR.replace('<svg','<svg class="'+(k<s?'on':'')+'" style="animation-delay:'+(k*.18)+'s"')).join('')}</div>
+<p class="etitle">${p>=90?'ممتاز! 🏆':p>=70?'جيد جدًا 🌟':p>=50?'جيد، واصل 💪':'راجع وأعد المحاولة 💪'}</p>
+${rec&&old!=null&&n==D[S.g][S.u].length?'<span class="rec">رقم قياسي جديد!</span>':''}
+<div class="stats"><div class="stat"><b>${H(ok)} <small style="font-size:.55em">من</small> ${H(n)}</b><span>الإجابات الصحيحة</span></div><div class="stat"><b>${H(p)}٪</b><span>النسبة</span></div><div class="stat"><b>${H(S.pts)}</b><span>النقاط</span></div><div class="stat"><b>${H(S.best)}</b><span>أطول سلسلة</span></div></div>
+<div class="btns">${miss.length?`<button class="btn" id="rm">أعد الأسئلة الخاطئة فقط (${H(miss.length)})</button>`:''}<button class="btn ${miss.length?'deep':''}" id="rt">إعادة الوحدة</button><button class="btn soft" id="ix">الوحدات</button></div></div>
+${miss.length?`<div class="card rev"><h2>راجع أخطاءك</h2>${miss.map(([q])=>{const tf=q[0]=='t',o=tf?TF:q[2],c=CI(q);return `<div class="it"><div>${R(q[1])}</div>${fig(q)}<div class="a">✔ (${L[c]})${tf?' '+o[c]:String(o[c]).startsWith('img:')?'':' <span class="nw">'+R(o[c])+'</span>'}</div>${!tf&&String(o[c]).startsWith('img:')?OV(o[c]):''}${(tf?q[3]:q[4])?`<div>${R(tf?q[3]:q[4])}</div>`:''}</div>`}).join('')}</div>`:''}`;
+if($('rm'))$('rm').onclick=()=>start(S.u,miss.map(x=>x[0]));$('rt').onclick=()=>start(S.u);$('ix').onclick=()=>units(S.g);scrollTo({top:0})}
+applyPrefs();home();
+if('serviceWorker' in navigator&&window.top===window&&location.protocol=='https:')addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').then(r=>r.update()).catch(()=>{}));
+</script></body></html>
