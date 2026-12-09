@@ -155,6 +155,9 @@ sup{font-size:.62em;line-height:0;unicode-bidi:isolate}
 @keyframes starIn{from{transform:scale(0) rotate(-40deg)}}
 @media(max-width:560px){.stats{grid-template-columns:1fr 1fr}.hero{gap:.6rem}}
 @media(max-width:380px){.choices.two{grid-template-columns:1fr}}
+.resume-card{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:1rem;padding:1rem;margin:0 0 1.4rem;box-shadow:0 3px 0 var(--lineD)}
+.resume-card small,.resume-card span{display:block;color:var(--muted);font-size:.9rem;font-weight:700}.resume-card b{display:block;line-height:1.5}.resume-card .btn{flex:none;font-size:1rem;min-height:2.8rem;padding:.5rem .8rem}.mini-track{height:.35rem;border-radius:1rem;background:var(--lineD);overflow:hidden;margin-top:.4rem}.mini-track i{display:block;height:100%;background:var(--gold)}.grade span.grade-progress{font-size:.85rem;color:var(--ink)}.opt .k{border-radius:.65rem}
+@media(max-width:380px){.hero{flex-direction:column;align-items:flex-start;box-shadow:4px 5px 0 var(--gold)}.hero .owlbox{width:5rem}.grade{padding:.8rem;min-height:8rem}.grade b{white-space:normal}.resume-card{flex-wrap:wrap}.resume-card .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body>
@@ -183,6 +186,7 @@ const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.8-4.9 4.6 1.3 6.
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('hmr:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('hmr:'+k,JSON.stringify(v))}catch(e){}}};
 const S={g:null,u:null,Q:[],i:0,a:[],st:0,best:0,pts:0,snd:store.get('snd',true),z:store.get('z',1),theme:store.get('theme',''),bg:store.get('bg',0),order:store.get('order','book')};
+S.z=typeof S.z==='number'&&Number.isFinite(S.z)?Math.min(1.4,Math.max(.8,S.z)):1;S.theme=['light','dark'].includes(S.theme)?S.theme:'';S.order=S.order==='mix'?'mix':'book';
 const BGS=[['أبيض','#ffffff'],['كريمي','#f3e9cf'],['أزرق','#d6e6fb'],['أخضر','#d3eedc'],['وردي','#f8d9e4'],['بنفسجي','#e2d9f7'],['ذهبي','#f5e3a8'],['رمادي','#e1e5ec']];
 function isDark(){return S.theme=='dark'||(!S.theme&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}
 function applyPrefs(){const r=document.documentElement;r.style.setProperty('--z',S.z);S.theme?r.dataset.theme=S.theme:delete r.dataset.theme;const c=(BGS[S.bg]||BGS[0])[1];r.style.setProperty('--bgL',c);document.body.style.backgroundColor=isDark()?'':c}
@@ -210,33 +214,49 @@ $('tZo').onclick=()=>{S.z=Math.max(.8,+(S.z-.1).toFixed(1));store.set('z',S.z);a
 $('tSh').onclick=async()=>{const d={title:document.title,url:location.href};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);toast('تم نسخ الرابط')}}catch(e){}};
 if($('tFs'))$('tFs').onclick=()=>{const de=document.documentElement;try{document.fullscreenElement?document.exitFullscreen():(de.requestFullscreen||de.webkitRequestFullscreen).call(de)}catch(e){}}}
 const count=g=>Object.values(D[g]).reduce((a,x)=>a+x.length,0);
+function bankStamp(bank){let h=2166136261;for(const c of JSON.stringify(bank)){h=Math.imul(h^c.charCodeAt(0),16777619)}return (h>>>0).toString(16)}
+function readSession(){
+ const v=store.get('round-v1',null);
+ if(!v||!Object.prototype.hasOwnProperty.call(D,v.g)||!Object.prototype.hasOwnProperty.call(D[v.g],v.u))return null;
+ const bank=D[v.g][v.u];
+ if(v.stamp!==bankStamp(bank)||!Array.isArray(v.ids)||!v.ids.length||v.ids.length>bank.length||new Set(v.ids).size!==v.ids.length||!v.ids.every(i=>Number.isInteger(i)&&i>=0&&i<bank.length)||!Array.isArray(v.a)||v.a.length!==v.ids.length||!Number.isInteger(v.i)||v.i<0||v.i>=v.ids.length)return null;
+ if(!v.a.every((a,k)=>a===null||Number.isInteger(a)&&a>=0&&a<(bank[v.ids[k]][0]==='t'?2:bank[v.ids[k]][2].length)))return null;
+ if(v.a.some((a,k)=>a!==null&&v.a.slice(0,k).includes(null))||v.a.slice(0,v.i).includes(null))return null;
+ return v;
+}
+function saveSession(){const bank=D[S.g]?.[S.u];if(!bank||!S.Q.length)return;const ids=S.Q.map(q=>bank.indexOf(q));if(ids.some(i=>i<0))return;store.set('round-v1',{g:S.g,u:S.u,stamp:bankStamp(bank),ids,a:S.a.slice(),i:S.i})}
+function scoreAnswers(Q,a){let st=0,best=0,pts=0;for(let k=0;k<a.length;k++){if(a[k]===null)break;if(a[k]===CI(Q[k])){st++;best=Math.max(best,st);pts+=10+Math.min(st-1,4)*2}else st=0}return {st,best,pts}}
+function resumeSession(){const v=readSession();if(!v){home();return}S.g=v.g;S.u=v.u;S.Q=v.ids.map(i=>D[v.g][v.u][i]);S.a=v.a.slice();S.i=v.i;Object.assign(S,scoreAnswers(S.Q,S.a));quiz()}
+function resumeCard(){const v=readSession();if(!v)return '';const n=v.a.filter(x=>x!==null).length;return `<section class="resume-card" aria-label="الجولة المحفوظة"><div><small>أكمل من حيث توقفت</small><b>الصف ${v.g} · ${v.u.split(':').pop().trim()}</b><span>${H(n)} من ${H(v.ids.length)} سؤالًا</span><div class="mini-track" role="progressbar" aria-label="تقدم الجولة" aria-valuemin="0" aria-valuemax="${v.ids.length}" aria-valuenow="${n}"><i style="width:${n/v.ids.length*100}%"></i></div></div><button class="btn" id="resume">متابعة ←</button></section>`}
+function bindResume(){const b=$('resume');if(b)b.onclick=resumeSession}
+function gradeProgress(g){const units=Object.keys(D[g]),done=units.filter(u=>store.get('best:'+g+':'+u,null)!=null).length;return `<span class="grade-progress">${H(done)} من ${H(units.length)} وحدات مكتملة</span>`}
 function home(){S.g=null;
 $('app').innerHTML=topbar()+`<div class="hero">${owl()}<div class="htxt"><div class="chan">قناة Hameed Math</div><h1>لعبة مراجعة الرياضيات</h1><p class="sub">الأسئلة الموضوعية: صح وخطأ واختيار من متعدد</p><div class="hfoot">أ. حميد خلف العجة</div></div></div>
-<h2 class="dia">اختر صفّك</h2><div class="grades">${Object.keys(D).map(g=>`<button class="grade" data-g="${g}"><span class="hex">${H(GN[g])}</span><b>الصف ${g}</b><span>${H(count(g))} سؤالًا</span></button>`).join('')}</div>`;
-bindTop(home);document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{tone(520,.08);units(b.dataset.g)})}
+${resumeCard()}<h2 class="dia">اختر صفّك</h2><div class="grades">${Object.keys(D).map(g=>`<button class="grade" data-g="${g}"><span class="hex">${H(GN[g])}</span><b>الصف ${g}</b><span>${H(count(g))} سؤالًا</span>${gradeProgress(g)}</button>`).join('')}</div>`;
+bindTop(home);bindResume();document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{tone(520,.08);units(b.dataset.g)})}
 function stars(p){return p>=90?3:p>=70?2:p>=50?1:0}
 function units(g){S.g=g;const U=Object.keys(D[g]);
 $('app').innerHTML=topbar()+`<button class="back" id="bk">→ الصفوف</button><h2 class="uhead dia">الصف ${g}</h2>
-<div class="seg" role="group" aria-label="ترتيب الأسئلة"><button data-o="book" class="${S.order=='book'?'on':''}">ترتيب الكتاب</button><button data-o="mix" class="${S.order=='mix'?'on':''}">ترتيب عشوائي</button></div>
+${resumeCard()}<div class="seg" role="group" aria-label="ترتيب الأسئلة"><button data-o="book" class="${S.order=='book'?'on':''}">ترتيب الكتاب</button><button data-o="mix" class="${S.order=='mix'?'on':''}">ترتيب عشوائي</button></div>
 ${U.map((u,i)=>{const m=u.match(/^(الوحدة \S+)\s*:\s*(.*)$/),b=store.get('best:'+g+':'+u,null),s=b==null?0:stars(b);
 return `<button class="unit" data-u="${i}"><span class="n">${H(i+2)}</span><span class="t"><b>${m?m[2]:u}</b><small>${m?m[1]+' · ':''}${H(D[g][u].length)} سؤالًا${b!=null?' · أفضل نتيجة '+H(b)+'٪':''}</small></span><span class="st">${[0,1,2].map(k=>STAR.replace('<svg','<svg class="'+(k<s?'on':'')+'"')).join('')}</span></button>`}).join('')}`;
-bindTop(()=>units(g));$('bk').onclick=home;
+bindTop(()=>units(g));bindResume();$('bk').onclick=home;
 document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{S.order=b.dataset.o;store.set('order',S.order);units(g)});
 document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{tone(520,.08);start(U[+b.dataset.u])})}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
-function start(u,list){S.u=u;const Q=list||D[S.g][u];S.Q=S.order=='mix'&&!list?shuffle(Q):Q.slice();S.i=0;S.a=S.Q.map(()=>null);S.st=0;S.best=0;S.pts=0;quiz()}
+function start(u,list){const saved=readSession();if(saved&&!confirm('بدء جولة جديدة سيستبدل الجولة المحفوظة. هل تريد المتابعة؟'))return;S.u=u;const Q=list||D[S.g][u];S.Q=S.order=='mix'&&!list?shuffle(Q):Q.slice();S.i=0;S.a=S.Q.map(()=>null);S.st=0;S.best=0;S.pts=0;saveSession();quiz()}
 const CI=q=>q[0]=='t'?(q[2]?0:1):q[3];
 const IMG=(g,k)=>`<img src="img/${GN[g]}/${k}.webp" alt="الشكل" loading="lazy">`;
 const GN={'السادس':6,'السابع':7,'الثامن':8,'التاسع':9};
 const fig=q=>{const l=q[q.length-1];if(typeof l!='string')return '';if(l.startsWith('<svg'))return `<div class="fig">${l}</div>`;if(l.startsWith('img:'))return `<div class="fig pic">${IMG(S.g,l.slice(4))}</div>`;return ''};
 const OV=o=>String(o).startsWith('img:')?`<span class="oimg">${IMG(S.g,o.slice(4))}</span>`:R(o);
-function quiz(fresh){const q=S.Q[S.i],n=S.Q.length,a=S.a[S.i],tf=q[0]=='t',opts=tf?TF:q[2],ci=CI(q),ex=tf?q[3]:q[4];
+function quiz(fresh){saveSession();const q=S.Q[S.i],n=S.Q.length,a=S.a[S.i],tf=q[0]=='t',opts=tf?TF:q[2],ci=CI(q),ex=tf?q[3]:q[4];
 const sc=S.a.filter((v,k)=>v!==null&&v==CI(S.Q[k])).length,two=tf||opts.every(o=>!o.startsWith('img:')&&o.replace(/<[^>]+>/g,'').length<=12);
 $('app').innerHTML=`<div class="hud"><button class="icon" id="bk" aria-label="الوحدات" title="الوحدات">☰</button><span class="pill"><small>السؤال</small>${H(S.i+1)} <small>من</small> ${H(n)}</span><span class="pill">⭐ ${H(S.pts)}</span>${S.st>1?`<span class="pill fire">🔥 ${H(S.st)}</span>`:''}<span class="sp"></span><button class="icon" id="hm" aria-label="الواجهة" title="الواجهة">⌂</button></div>
-<div class="track"><div class="bar" style="width:${(S.i+(a!==null))/n*100}%"></div></div>
+<div class="track" role="progressbar" aria-label="عدد الأسئلة المجاب عنها" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${S.a.filter(x=>x!==null).length}"><div class="bar" style="width:${S.a.filter(x=>x!==null).length/n*100}%"></div></div>
 <div class="qcard ${a===null?'':a==ci?'good':'bad'}" id="qc"><div class="qtop">${owl()}<div class="qmain"><span class="kind">${tf?'صح أم خطأ؟':'اختر الإجابة الصحيحة'}</span><div class="q">${R(q[1])}</div></div></div>${fig(q)}</div>
 <div class="choices ${two?'two':''}">${opts.map((o,k)=>`<button class="opt ${a===null?'':k==ci?'right':k==a?'wrong':'dim'}" data-k="${k}" ${a!==null?'disabled':''}><span class="k">${L[k]}</span><span class="v">${tf?o:OV(o)}</span></button>`).join('')}</div>
-${a!==null?`<div class="fb ${a==ci?'ok':'no'}"><b>${a==ci?'أحسنت! إجابة صحيحة 🎉':'إجابة خاطئة'}</b><br>${a==ci?'':`الإجابة الصحيحة: (${L[ci]})${tf?' '+opts[ci]:String(opts[ci]).startsWith('img:')?'':' <span class="nw">'+R(opts[ci])+'</span>'}<br>`}${ex?R(ex):''}</div>
+${a!==null?`<div role="status" class="fb ${a==ci?'ok':'no'}"><b>${a==ci?'أحسنت! إجابة صحيحة 🎉':'إجابة خاطئة'}</b><br>${a==ci?'':`الإجابة الصحيحة: (${L[ci]})${tf?' '+opts[ci]:String(opts[ci]).startsWith('img:')?'':' <span class="nw">'+R(opts[ci])+'</span>'}<br>`}${ex?R(ex):''}</div>
 <div class="nav" style="margin-top:1rem"><button class="btn soft" id="pv" ${S.i?'':'disabled'}>السابق</button><button class="btn" id="nx">${S.i==n-1?'النتيجة 🏁':'التالي ←'}</button></div>`:`<div class="nav" style="margin-top:1.1rem"><button class="btn soft" id="pv" ${S.i?'':'disabled'}>السابق</button><span></span></div>`}`;
 $('bk').onclick=()=>units(S.g);$('hm').onclick=home;$('pv').onclick=()=>{S.i--;quiz()};
 if($('nx'))$('nx').onclick=()=>{S.i==n-1?result():(S.i++,quiz(),scrollTo({top:0,behavior:'smooth'}))};
@@ -244,7 +264,7 @@ if(fresh!==undefined){mood(fresh?'happy':'sad');if(fresh){const p=document.creat
 document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(S.a[S.i]!==null)return;S.a[S.i]=k;let gain=0;
 if(k==ci){S.st++;S.best=Math.max(S.best,S.st);gain=10+Math.min(S.st-1,4)*2;S.pts+=gain;boom(S.st>2?110:70);tone(660);setTimeout(()=>tone(880),110)}else{S.st=0;tone(200,.25,'square')}
 quiz(gain)})}
-function result(){const n=S.Q.length,ok=S.a.filter((v,k)=>v==CI(S.Q[k])).length,p=Math.round(ok/n*100),s=stars(p),key='best:'+S.g+':'+S.u,old=store.get(key,null),rec=old==null||p>old;
+function result(){store.set('round-v1',null);const n=S.Q.length,ok=S.a.filter((v,k)=>v==CI(S.Q[k])).length,p=Math.round(ok/n*100),s=stars(p),key='best:'+S.g+':'+S.u,old=store.get(key,null),rec=old==null||p>old;
 if(rec&&n==D[S.g][S.u].length)store.set(key,p);if(p>=70){boom(130);[523,659,784].forEach((f,i)=>setTimeout(()=>tone(f,.18),i*120))}
 const miss=S.Q.map((q,k)=>[q,S.a[k]]).filter(([q,v])=>v!=CI(q));
 $('app').innerHTML=`<div class="card end">${owl(p>=50?'happy':'sad')}<div class="stars">${[0,1,2].map(k=>STAR.replace('<svg','<svg class="'+(k<s?'on':'')+'" style="animation-delay:'+(k*.18)+'s"')).join('')}</div>
